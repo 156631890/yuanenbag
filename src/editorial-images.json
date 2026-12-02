@@ -711,6 +711,14 @@
       "es": "Bolsa azul abierta con una bandeja tapada; dos dispositivos grises desconectados y una tarjeta aparte."
     }
   },
+  "pallet-cover-carton-access-refitting-trial": {
+    "file": "images/editorial/2026-12-02/pallet-access-cover.webp",
+    "alt": {
+      "en": "Worker beside exposed cartons on a pallet and a removed silver hood resting on a table",
+      "zh": "工作人员站在露出的托盘纸箱旁，取下的银色罩体暂放在工作台上",
+      "es": "Operaria junto a cajas expuestas sobre un palé y cubierta plateada retirada sobre una mesa"
+    }
+  },
   "pallet-cover-removal-point-air-cargo-handover": {
     "file": "images/editorial/2026-11-23/pallet-handover-record.webp",
     "alt": {

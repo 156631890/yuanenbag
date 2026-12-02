@@ -1411,6 +1411,21 @@
   },
   {
     "kind": "guide",
+    "slug": "pallet-cover-carton-access-refitting-trial",
+    "publishedAt": "2026-12-02",
+    "title": {
+      "en": "Can the Pallet Hood Be Refitted After Carton Inspection?",
+      "zh": "托盘罩取箱检查后，能否正确重新套回？",
+      "es": "¿Puede recolocarse la cubierta tras inspeccionar las cajas?"
+    },
+    "description": {
+      "en": "Check complete hood removal, temporary storage and refitting during a pallet handover. Use observed problems to revise the workflow or sample specification.",
+      "zh": "在托盘交接中检查整罩移开、暂放和重新套罩，根据实际问题调整操作流程或样品规格。",
+      "es": "Compruebe retirada completa, almacenamiento temporal y recolocación de la cubierta. Use los problemas observados para revisar el proceso o la muestra."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "pallet-cover-removal-point-air-cargo-handover",
     "publishedAt": "2026-11-23",
     "title": {
