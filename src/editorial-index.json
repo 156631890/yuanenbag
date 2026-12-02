@@ -1315,6 +1315,21 @@
   },
   {
     "kind": "industry",
+    "slug": "new-york-target-nonwoven-bag-settlement",
+    "publishedAt": "2026-12-02",
+    "title": {
+      "en": "New York Announces Target Settlement over Plastic Carryout Bags",
+      "zh": "纽约州公布Target塑料购物袋和解",
+      "es": "Nueva York anuncia un acuerdo con Target por bolsas de plástico"
+    },
+    "description": {
+      "en": "The December 1 settlement concerns nonwoven polypropylene carryout bags. Buyers must separate material identity, intended use and future packaging commitments.",
+      "zh": "12月1日和解涉及无纺聚丙烯购物袋。采购需分清材料身份、实际用途与未来包装减塑承诺。",
+      "es": "El acuerdo del 1 de diciembre afecta a bolsas de polipropileno no tejido. Separe material, uso previsto y compromisos futuros de embalaje."
+    }
+  },
+  {
+    "kind": "industry",
     "slug": "nfinite-paper-barrier-pilot-run",
     "publishedAt": "2026-10-15",
     "updatedAt": "2026-11-12",

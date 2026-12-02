@@ -18930,5 +18930,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-02/nonwoven-bag-material-review.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/3aaf41a4ec96-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/555e32fb19fe-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/e1bf90ad4f77-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/5d1ebb08537a-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/f4c29849aa3c-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/a959280258e3-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/1706ca44b28d-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
