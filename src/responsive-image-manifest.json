@@ -19032,5 +19032,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-03/packaging-component-weight-record.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/1efff214ccc1-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/523e6f5b23ea-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/057cfb2fd8ac-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/d2863c0c0a58-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/9ddeb82a0de8-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d4caecb26dbe-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/010da03ad3bd-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

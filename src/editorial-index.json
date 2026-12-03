@@ -585,6 +585,21 @@
   },
   {
     "kind": "industry",
+    "slug": "eu-small-packaging-representative-provisional-deal",
+    "publishedAt": "2026-12-03",
+    "title": {
+      "en": "EU Reaches Provisional Deal on Representatives for Small Packaging Volumes",
+      "zh": "欧盟就小批量包装授权代表要求达成临时协议",
+      "es": "La UE logra un acuerdo provisional sobre representantes para pequeños volúmenes de envases"
+    },
+    "description": {
+      "en": "The December 1 deal targets one EPR administrative requirement. Check establishment, destination-country packaging records and formal adoption before changing arrangements.",
+      "zh": "12月1日协议针对一项生产者责任行政要求。调整安排前，应核对主体所在地、目的国包装记录及正式通过进度。",
+      "es": "El acuerdo del 1 de diciembre afecta a un requisito administrativo de RAP. Revise establecimiento, registros por país y adopción formal antes de cambiar acuerdos."
+    }
+  },
+  {
+    "kind": "industry",
     "slug": "eurostat-2024-plastic-packaging-waste-data",
     "publishedAt": "2026-10-26",
     "updatedAt": "2026-11-10",
