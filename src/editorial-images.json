@@ -503,6 +503,14 @@
       "es": "Bolsa térmica vertical azul con asas y ribetes dorados junto a una tarjeta doblada en blanco"
     }
   },
+  "insulated-bag-infrared-surface-reading-review": {
+    "file": "images/editorial/2026-12-03/infrared-bag-exterior.webp",
+    "alt": {
+      "en": "Hand aiming an infrared thermometer at a closed navy bag front panel",
+      "zh": "手持红外测温仪对准海军蓝袋子闭合的前面板",
+      "es": "Mano apuntando un termómetro infrarrojo al panel frontal cerrado de una bolsa azul marino"
+    }
+  },
   "insulated-bag-odor-review-record": {
     "file": "images/editorial/2026-11-13-batch10/yellow-sample-unpacking-history.webp",
     "alt": {

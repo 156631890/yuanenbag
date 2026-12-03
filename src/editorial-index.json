@@ -998,6 +998,21 @@
   },
   {
     "kind": "guide",
+    "slug": "insulated-bag-infrared-surface-reading-review",
+    "publishedAt": "2026-12-03",
+    "title": {
+      "en": "What an Infrared Reading Can Tell You About an Insulated Bag",
+      "zh": "红外读数能说明保温袋的哪些问题？",
+      "es": "Qué puede decir una lectura infrarroja sobre una bolsa térmica"
+    },
+    "description": {
+      "en": "Review the target surface, emissivity and measurement method before using infrared readings to compare insulated catering bag samples.",
+      "zh": "用红外读数比较餐盘保温袋样品前，先核对目标表面、发射率和测量方法，并按结果决定复测或调整方案。",
+      "es": "Revise superficie, emisividad y método antes de comparar muestras de bolsas térmicas para catering mediante lecturas infrarrojas."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "insulated-bag-odor-review-record",
     "publishedAt": "2026-11-02",
     "updatedAt": "2026-11-13",

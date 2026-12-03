@@ -18964,5 +18964,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-03/infrared-bag-exterior.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/92103ea5d547-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/692ccc691544-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/f8b6699e3e45-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/90498aa0cb79-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/7cef5b7e1329-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/0db593483419-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/3f8e691b660f-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-03/infrared-bag-target-surfaces.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/e3b5c5311e7b-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/6d4cec2035ae-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/3c4b091fa5a5-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/8c446d7b28ab-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/797e8ffdd20e-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d4743e7b3512-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/03a926ecfcb0-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
