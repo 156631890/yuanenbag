@@ -1060,6 +1060,21 @@
   },
   {
     "kind": "guide",
+    "slug": "insulated-bag-rubbing-colour-transfer-review",
+    "publishedAt": "2026-12-04",
+    "title": {
+      "en": "Check Colour Transfer Separately on Bag Panels and Handles",
+      "zh": "保温袋袋面与提手的摩擦染色，要分开检查",
+      "es": "Compruebe por separado la transferencia de color del panel y las asas"
+    },
+    "description": {
+      "en": "Plan colour-transfer sample checks for an insulated catering bag. Separate panels, handles and prints, record contact conditions, and choose the right retest.",
+      "zh": "餐盘保温袋验样时，分别检查袋面、提手与印刷区，记录接触条件和染色情况，再决定补充检测、改样或更换配置。",
+      "es": "Planifique la revisión de transferencia de color de una bolsa térmica para catering. Separe paneles, asas e impresión y defina condiciones y repetición."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "insulated-bag-thermal-report-comparison",
     "publishedAt": "2026-10-31",
     "updatedAt": "2026-11-13",

@@ -19066,5 +19066,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-04/bag-panel-colour-contact.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/06649856e98c-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/aab7fe59327b-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/82b88ba548ee-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/36a34f6be51e-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/ae6fb5db10e9-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/b84e95847ae2-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/33c9ceedb819-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-04/bag-handle-colour-contact.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/6884d5ed4c40-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/f3a5d2c928e0-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/003b74b01023-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/9ea552f10bd4-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/8e097afda7f9-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d25bf16932f8-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/8348338c57f4-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
