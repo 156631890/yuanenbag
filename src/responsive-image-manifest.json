@@ -19134,5 +19134,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-04/nested-fiber-box-bases-lids.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/56fed642987e-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/7e0e3a0dbceb-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/5a293f786f49-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/0f0fc63c5335-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/3a188ef249eb-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/fb23badea002-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/bfb14c07981d-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

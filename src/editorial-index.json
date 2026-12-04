@@ -1657,6 +1657,21 @@
     }
   },
   {
+    "kind": "industry",
+    "slug": "renw-fiber-box-north-american-preorders",
+    "publishedAt": "2026-12-04",
+    "title": {
+      "en": "RENW Opens North American Pre-orders for PAPACKS Fiber Box",
+      "zh": "RENW开放PAPACKS Fiber Box北美预订",
+      "es": "RENW abre pedidos anticipados de Fiber Box de PAPACKS en Norteamérica"
+    },
+    "description": {
+      "en": "The December 3 launch offers a route to sample orders, with shipments planned for February 2027. Check delivery timing, complete box quantities and cold-chain conditions.",
+      "zh": "12月3日发布的预订渠道提供试样采购路径，计划2027年2月开始发货。采购前核对交期、完整盒套数量及冷链条件。",
+      "es": "El lanzamiento del 3 de diciembre permite pedidos de evaluación, con envíos previstos para febrero de 2027. Revise plazos, juegos completos y condiciones de cadena de frío."
+    }
+  },
+  {
     "kind": "guide",
     "slug": "repeat-order-insulated-bag-change-review",
     "publishedAt": "2026-10-15",

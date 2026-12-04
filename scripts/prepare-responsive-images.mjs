@@ -15,6 +15,7 @@ const sources = [
   "images/editorial/2026-12-04/bag-panel-colour-contact.webp",
   "images/editorial/2026-12-04/bag-handle-colour-contact.webp",
 
+  "images/editorial/2026-12-04/nested-fiber-box-bases-lids.webp",
   "images/editorial/2026-12-03/packaging-component-weight-record.webp",...new Set([
   "images/editorial/2026-12-02/nonwoven-bag-material-review.webp",
   "images/editorial/2026-12-03/infrared-bag-exterior.webp",
