@@ -93,6 +93,160 @@ const content: Pick<EditorialArticle, 'intro' | 'sections' | 'sources' | 'image'
     },
     {
       "heading": {
+        "en": "Break the quantity down by size and artwork",
+        "zh": "按尺寸与图稿分解数量",
+        "es": "Desglose la cantidad por medida y diseño"
+      },
+      "paragraphs": [
+        {
+          "en": "A total order quantity is not enough when several sizes or artwork versions are involved. Give each combination its own line and connect it to the named bag construction. Ask which minimum and pricing basis apply to that line. Reaching a total across the order does not establish that every size, colour or print version satisfies the supplier’s terms.",
+          "zh": "订单涉及多个尺寸或图稿时，只写总数量不够。为每个组合单独列一行，并对应到指定袋款结构。逐行询问适用的起订量与报价口径；整单总量达到某个数字，不代表每个尺寸、颜色或印刷版本都满足供应方条件。",
+          "es": "Una cantidad total no basta cuando hay varias medidas o versiones gráficas. Asigne una línea a cada combinación y relaciónela con la construcción elegida. Pregunte qué mínimo y base de precio corresponden a cada línea. Alcanzar una cantidad global no demuestra que cada medida, color o diseño cumpla las condiciones del proveedor."
+        },
+        {
+          "en": "The table is a fictional planning example, not a YUANEN minimum, packing offer or available assortment. It requests 900 small bags and 600 large bags, split across artwork A and B. The four lines total 1,500 bags; artwork A accounts for 1,000 and artwork B for 500. “Small” and “large” are temporary labels that must be replaced with the required dimensions and specification.",
+          "zh": "下表为虚构采购计划，不是远恩起订量、装箱承诺或现有库存组合。它要求小款900件、大款600件，分别使用图稿A与B。四行合计1500件，其中图稿A为1000件、图稿B为500件。“小款”“大款”只是临时标签，正式询价应换成所需尺寸与规格。",
+          "es": "La tabla es un ejemplo ficticio, no un mínimo de YUANEN, una oferta de empaque ni un surtido disponible. Solicita 900 bolsas pequeñas y 600 grandes, repartidas entre diseños A y B. Las cuatro líneas suman 1.500 bolsas: 1.000 con diseño A y 500 con B. «Pequeña» y «grande» son etiquetas provisionales que deben sustituirse por medidas y especificaciones."
+        }
+      ],
+      "table": {
+        "caption": {
+          "en": "Fictional quantity matrix; all supply terms remain to be confirmed",
+          "zh": "虚构数量矩阵；各项供货条件仍需确认",
+          "es": "Matriz ficticia; las condiciones de suministro siguen pendientes"
+        },
+        "columns": [
+          {
+            "en": "Size reference",
+            "zh": "尺寸参考",
+            "es": "Referencia de medida"
+          },
+          {
+            "en": "Artwork version",
+            "zh": "图稿版本",
+            "es": "Versión gráfica"
+          },
+          {
+            "en": "Requested bags",
+            "zh": "要求件数",
+            "es": "Bolsas solicitadas"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Small",
+              "zh": "小款",
+              "es": "Pequeña"
+            },
+            {
+              "en": "A",
+              "zh": "A",
+              "es": "A"
+            },
+            {
+              "en": "600",
+              "zh": "600",
+              "es": "600"
+            }
+          ],
+          [
+            {
+              "en": "Small",
+              "zh": "小款",
+              "es": "Pequeña"
+            },
+            {
+              "en": "B",
+              "zh": "B",
+              "es": "B"
+            },
+            {
+              "en": "300",
+              "zh": "300",
+              "es": "300"
+            }
+          ],
+          [
+            {
+              "en": "Large",
+              "zh": "大款",
+              "es": "Grande"
+            },
+            {
+              "en": "A",
+              "zh": "A",
+              "es": "A"
+            },
+            {
+              "en": "400",
+              "zh": "400",
+              "es": "400"
+            }
+          ],
+          [
+            {
+              "en": "Large",
+              "zh": "大款",
+              "es": "Grande"
+            },
+            {
+              "en": "B",
+              "zh": "B",
+              "es": "B"
+            },
+            {
+              "en": "200",
+              "zh": "200",
+              "es": "200"
+            }
+          ],
+          [
+            {
+              "en": "Total",
+              "zh": "合计",
+              "es": "Total"
+            },
+            {
+              "en": "A and B",
+              "zh": "A与B",
+              "es": "A y B"
+            },
+            {
+              "en": "1,500",
+              "zh": "1500",
+              "es": "1.500"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "heading": {
+        "en": "Keep sample quantities and proposed changes separate",
+        "zh": "将样品数量与建议变更单列",
+        "es": "Separe muestras y cambios propuestos"
+      },
+      "paragraphs": [
+        {
+          "en": "Record any requested samples separately, including the configuration each sample represents and whether its cost or quantity is included in the quoted order. Do not automatically subtract samples from the bulk quantity or add them to a minimum. The product-specific sample routes described above still apply: a quantity worksheet cannot create a physical custom sample where the chosen method does not offer one.",
+          "zh": "样品要求另行记录，写明每个样品代表的配置，以及费用或数量是否包含在报价订单中。不要自动从大货数量扣除样品，也不要自行把样品计入起订量。上文产品对应的样品路线仍然适用：数量表不能让原本不提供定制实样的工艺变成可提供实样。",
+          "es": "Registre las muestras aparte: qué configuración representa cada una y si su costo o cantidad forma parte del pedido cotizado. No reste muestras automáticamente de la producción ni las sume a un mínimo. Siguen aplicándose las modalidades de muestra de cada producto descritas arriba; la tabla no crea una muestra física personalizada cuando el proceso elegido no la ofrece."
+        },
+        {
+          "en": "If a supplier proposes a different quantity, retain the requested and proposed figures side by side. Ask which line changes, why, and whether the unit price, print setup, sample route, packing or production timing is affected. For the fictional matrix, increasing only the small/A line from 600 to 700 changes the total to 1,600; it does not change the other three lines. This arithmetic does not imply acceptance of the additional 100 bags.",
+          "zh": "供应方建议改数量时，把原要求与建议值并列保留。明确改哪一行、原因是什么，以及是否影响单价、印刷准备、样品路线、装箱或生产时间。在上面的虚构矩阵中，仅把“小款/A”从600改为700，会使总数变成1600，另外三行不变；算出新总数并不代表采购方已经接受多出的100件。",
+          "es": "Si el proveedor propone otra cantidad, conserve la solicitada y la propuesta en columnas distintas. Aclare qué línea cambia, por qué y si afecta precio, preparación de impresión, muestras, empaque o plazo. En el ejemplo, aumentar solo la línea pequeña/A de 600 a 700 lleva el total a 1.600, sin cambiar las otras tres. El cálculo no significa que el comprador acepte las 100 bolsas adicionales."
+        },
+        {
+          "en": "Send the accepted line schedule with the current artwork and construction references when requesting the final written quotation. Keep unresolved items visible and confirm packing from the accepted configuration. The contact form can carry these requirements; preparing a preview or downloading a brief is a separate action from submitting an enquiry.",
+          "zh": "索取最终书面报价时，提交已接受的逐行数量表及当前图稿、结构参考，保留未决事项，并按最终配置确认装箱资料。可通过联系表单提供这些要求；预览或下载需求单与提交询盘是不同动作。",
+          "es": "Al pedir la oferta final escrita, envíe el desglose aceptado con las referencias actuales de diseño y construcción. Mantenga visibles las dudas y confirme el empaque de esa configuración. El formulario de contacto permite incluir estos requisitos; preparar una vista previa o descargar una consulta es distinto de enviarla."
+        }
+      ]
+    },
+    {
+      "heading": {
         "en": "Turn approval and timing into a usable order record",
         "zh": "把确认和交期写成可执行的订单记录",
         "es": "Convierta aprobación y plazos en un registro útil"
