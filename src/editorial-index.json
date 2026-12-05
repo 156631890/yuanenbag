@@ -1407,6 +1407,21 @@
   },
   {
     "kind": "guide",
+    "slug": "nonwoven-insulated-bag-seam-report-scope",
+    "publishedAt": "2026-12-05",
+    "title": {
+      "en": "Does the Seam Report Cover Your Nonwoven Insulated Bag?",
+      "zh": "接缝检测报告适用于你的无纺布保温袋吗？",
+      "es": "¿El informe de costuras cubre su bolsa térmica no tejida?"
+    },
+    "description": {
+      "en": "Match seam-report material, specimen location, method edition and seam shape to the proposed insulated carrier before comparing results or requesting a revision.",
+      "zh": "比较接缝检测结果或要求改样前，先将报告的材料、试样位置、方法版次与接缝形状对应到拟采购保温袋。",
+      "es": "Antes de comparar resultados o revisar una muestra, relacione material, ubicación de probeta, edición del método y forma de costura con la bolsa propuesta."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "packaging-film-puncture-report-probe-scope",
     "publishedAt": "2026-11-06",
     "updatedAt": "2026-11-13",

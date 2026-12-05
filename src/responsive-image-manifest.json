@@ -19168,5 +19168,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-05/carrier-seam-location-review.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/50ba3989655a-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/39aadb2064f0-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/e0aca926e6ff-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/a5dc2dc3713f-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/8bd23708d5ec-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/37c092c3bd6b-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/9b2a677720e1-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-05/carrier-seam-corner-detail.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/4ae038ec9d4f-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/3afc30868bad-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/84199e276bda-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/a7832c5c5b92-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/93c02b887f62-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d15e60d73da7-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/a4e755d1f73e-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
