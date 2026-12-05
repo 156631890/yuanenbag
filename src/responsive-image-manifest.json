@@ -19236,5 +19236,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-05/pizza-box-flat-blanks-closed-sample.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/76327cf47a8b-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/db2b3b73cb52-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/fa2dd597ade5-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/1dd280d32a71-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/93be951b7c26-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d35453870840-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/9e0240ddb4d1-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

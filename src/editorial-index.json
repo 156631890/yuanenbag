@@ -1990,6 +1990,21 @@
   },
   {
     "kind": "industry",
+    "slug": "uchampak-gull-wing-pizza-box-volume-production",
+    "publishedAt": "2026-12-05",
+    "title": {
+      "en": "Uchampak Announces Gull-Wing Pizza Box Volume Production",
+      "zh": "Uchampak宣布鸥翼披萨盒可批量生产",
+      "es": "Uchampak anuncia la producción en volumen de su caja de pizza Gull-Wing"
+    },
+    "description": {
+      "en": "The November 30 announcement introduces a different folding format. Evaluate assembly, closed-box dimensions and the delivery packout before switching a chain’s packaging.",
+      "zh": "11月30日公告带来一种不同的折装结构。连锁餐饮更换包装前，应评估折装操作、闭合外尺寸与完整配送装载。",
+      "es": "El anuncio del 30 de noviembre presenta otro formato de plegado. Evalúe el montaje, las medidas exteriores y el conjunto de reparto antes de cambiar el embalaje."
+    }
+  },
+  {
+    "kind": "industry",
     "slug": "umd-biobased-produce-wrap-research",
     "publishedAt": "2026-10-31",
     "updatedAt": "2026-11-11",
