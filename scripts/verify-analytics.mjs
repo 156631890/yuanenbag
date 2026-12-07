@@ -5,7 +5,7 @@ import { analyticsMeasurementId } from './analytics-config.mjs'
 const id = 'G-TEST123456'
 let caseNumber = 0
 async function fixture({ hostname = 'yuanenbag.com', measurementId = id, noindex = false, saved = null, blockedStorage = false } = {}) {
-  const scripts = [], cookies = [], storage = new Map(saved ? [['yuanen-analytics-choice', saved]] : [])
+  const scripts = [], cookies = [], storage = new Map(saved ? [['yuanen-measurement-choice-v2', saved]] : [])
   globalThis.window = {
     location: { hostname, origin: `https://${hostname}`, pathname: '/contact/', search: '?email=private@example.test#brief' },
     localStorage: {
@@ -40,6 +40,10 @@ try {
     assert.equal(f.scripts.length, 0, `Analytics loaded before consent or outside production: ${JSON.stringify(options)}`)
     assert.equal(f.commands().length, 0)
   }
+  const legacy = await fixture()
+  legacy.storage.set('yuanen-analytics-choice', 'granted')
+  legacy.analytics.startAnalytics()
+  assert.equal(legacy.scripts.length, 0, 'Previous Analytics-only consent must not opt in to Ads.')
   const f = await fixture()
   f.analytics.setAnalyticsChoice('granted')
   assert.equal(f.scripts.length, 1)
@@ -56,11 +60,18 @@ try {
     f.analytics.trackEnquiry(action, { name: 'Private Test', email: 'private@example.test', details: 'private project text' })
   }
   f.analytics.trackEnquiry('generate_lead')
-  assert.equal(f.commands().filter(command => command[0] === 'event').length, 5)
+  assert.equal(f.commands().filter(command => command[0] === 'event').length, 6)
+  const conversions = f.commands().filter(command => command[1] === 'conversion')
+  assert.deepEqual(conversions, [['event', 'conversion', { send_to: 'AW-18619355184/OVe3COrf-cYdELCgs65F' }]])
+  assert(f.commands().some(command => command[0] === 'config' && command[1] === 'AW-18619355184'))
+  assert(f.commands().some(command => command[0] === 'set' && command[1] === 'ads_data_redaction' && command[2] === true))
+  const consent = f.commands().find(command => command[0] === 'consent')[2]
+  for (const key of ['ad_storage', 'ad_user_data', 'ad_personalization']) assert.equal(consent[key], 'denied')
   assert(!JSON.stringify(f.commands()).includes('private'))
   const eventCount = f.commands().filter(command => command[0] === 'event').length
   f.analytics.setAnalyticsChoice('denied')
   f.analytics.trackEnquiry('enquiry_draft_prepared')
+  f.analytics.trackEnquiry('enquiry_sent')
   assert.equal(f.commands().filter(command => command[0] === 'event').length, eventCount)
   assert.equal(window[`ga-disable-${id}`], true)
   assert.equal(f.cookies.length, 6)

@@ -3,7 +3,10 @@ type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
   gtag?: (...args: unknown[]) => void
 }
-const storageKey = 'yuanen-analytics-choice'
+// A new choice is required because measurement now includes Google Ads.
+const storageKey = 'yuanen-measurement-choice-v2'
+const adsId = 'AW-18619355184'
+const enquiryConversion = `${adsId}/OVe3COrf-cYdELCgs65F`
 let choice: AnalyticsChoice | null = null
 let activeId = ''
 let initialized = false
@@ -30,7 +33,7 @@ export function setAnalyticsChoice(value: AnalyticsChoice) {
   if (value === 'granted') startAnalytics()
   else {
     activeId = ''
-    win.gtag?.('consent', 'update', { analytics_storage: 'denied' })
+    win.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
     for (const cookie of document.cookie.split(';')) {
       const name = cookie.split('=')[0].trim()
       if (name === '_ga' || name === `_ga_${id.slice(2)}`) {
@@ -57,8 +60,11 @@ export function startAnalytics() {
   if (!initialized) {
     initialized = true
     win.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+    win.gtag('set', 'ads_data_redaction', true)
+    win.gtag('set', page)
     win.gtag('js', new Date())
     win.gtag('config', id, { ...page, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_domain: 'yuanenbag.com' })
+    win.gtag('config', adsId, { ...page, send_page_view: false, allow_ad_personalization_signals: false })
     const script = document.createElement('script')
     script.async = true
     script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
@@ -79,4 +85,7 @@ export function trackEnquiry(event: typeof enquiryEvents[number]) {
   // Only the action is recorded. No form values, mailto link or generated brief.
   const win = window as AnalyticsWindow
   win.gtag?.('event', event, { send_to: activeId })
+  // The mail service must accept the enquiry before it counts as an Ads lead.
+  // No contact details, project text, invented revenue or click-only actions.
+  if (event === 'enquiry_sent') win.gtag?.('event', 'conversion', { send_to: enquiryConversion })
 }
