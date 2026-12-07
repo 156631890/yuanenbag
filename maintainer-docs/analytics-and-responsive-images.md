@@ -4,16 +4,16 @@ The website is an enquiry preparation site. Preparing a draft or opening an emai
 
 ## GA4 resource
 
-Created on October 2, 2026 in the existing My Analytics account:
+Recreated on December 7, 2026 under yuanenbag@gmail.com (account YUANEN, ID 418777053). The former property 557069828 retains historical data under the old account; it was not deleted or migrated.
 
-- Property: YUANEN - yuanenbag.com; property ID 557069828.
-- Web stream: YUANEN Website; stream ID 15940493920.
+- Property: YUANEN - yuanenbag.com; property ID 567645792.
+- Web stream: YUANEN Website; stream ID 16493902344.
 - Stream URL: https://yuanenbag.com.
-- Public measurement ID: G-TEESSYWLKE.
+- Public measurement ID: G-7V3Z7X6D69.
 - Time zone: China (GMT+8); currency: CNY.
 - Enhanced measurement is disabled. In particular, automatic form and outbound-link tracking must remain disabled because enquiry mailto URLs contain customer details.
 
-Production builds default to the public measurement ID `G-TEESSYWLKE`; no new Vercel login or environment setting is required. `SITE_GA4_MEASUREMENT_ID` may override it; an explicitly empty value disables analytics. Preserve the existing indexing and base-path settings. Preview builds and non-root builds omit the measurement ID. Runtime collection also requires the canonical hostname, an indexable page, and explicit visitor consent.
+Production builds default to the public measurement ID `G-7V3Z7X6D69`; no new Vercel login or environment setting is required. `SITE_GA4_MEASUREMENT_ID` may override it; an explicitly empty value disables analytics. Preserve the existing indexing and base-path settings. Preview builds and non-root builds omit the measurement ID. Runtime collection also requires the canonical hostname, an indexable page, and explicit visitor consent.
 
 The visitor can reject statistics or change their choice on the privacy page. Only after permission does the browser load gtag.js. Ads storage, ads personalization, and Google signals are disabled. Page location excludes query strings and fragments; referrer is reduced to its origin. Manual enquiry events contain only the action and destination measurement ID, never form values or generated mailto URLs.
 
@@ -27,6 +27,10 @@ The visitor can reject statistics or change their choice on the privacy page. On
 Do not label these actions as delivered leads. Actual enquiry delivery would need a separate, verified workflow.
 
 Deployment acceptance requires live HTML and asset checks, consent behavior, and observed receipt of events in the correct GA4 property. Creating the resource or passing local tests alone does not prove receipt.
+
+## Account ownership change (December 7, 2026)
+
+Search Console https://yuanenbag.com/ retains verified owner yuanenbag@gmail.com. Removed messigoat147@gmail.com from its user list and removed that user's HTML meta verification token from index.html. Keep the HTML verification file for the remaining owner. Google Ads onboarding created customer ID 833-963-0947; billing and campaign activation are not completed.
 
 ## Image generation
 

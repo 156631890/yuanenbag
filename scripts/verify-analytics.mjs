@@ -27,7 +27,7 @@ async function fixture({ hostname = 'yuanenbag.com', measurementId = id, noindex
 }
 try {
   assert.equal(analyticsMeasurementId({ VERCEL_ENV: 'production', SITE_GA4_MEASUREMENT_ID: id }), id)
-  assert.equal(analyticsMeasurementId({ VERCEL_ENV: 'production' }), 'G-TEESSYWLKE')
+  assert.equal(analyticsMeasurementId({ VERCEL_ENV: 'production' }), 'G-7V3Z7X6D69')
   assert.equal(analyticsMeasurementId({ VERCEL_ENV: 'production', SITE_GA4_MEASUREMENT_ID: '' }), '')
   for (const env of [{}, { VERCEL_ENV: 'preview' }, { VERCEL_ENV: 'development' }, { VERCEL_ENV: 'production', SITE_BASE_PATH: '/yuanenbag/' }]) {
     assert.equal(analyticsMeasurementId({ SITE_GA4_MEASUREMENT_ID: id, ...env }), '')
