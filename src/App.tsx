@@ -118,7 +118,6 @@ export default function App({path='/'}:{path?:string}){
    if (lang !== 'en' || !(event.target instanceof Element)) return
    const anchor = event.target.closest('a')
    if (!anchor) return
-   if (anchor.hostname === 'wa.me') trackEnquiry('enquiry_whatsapp_open')
-   else if (page.type === 'bag' && anchor.origin === window.location.origin && anchor.pathname === href('/contact/',lang) && new URL(anchor.href).searchParams.has('bag')) trackEnquiry('product_quote_click')
+   if (page.type === 'bag' && anchor.origin === window.location.origin && anchor.pathname === href('/contact/',lang) && new URL(anchor.href).searchParams.has('bag')) trackEnquiry('product_quote_click')
  }}><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}</main><Footer lang={lang}/><BackToTop lang={lang}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
 }

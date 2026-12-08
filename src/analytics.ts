@@ -7,6 +7,7 @@ type AnalyticsWindow = Window & {
 const storageKey = 'yuanen-measurement-choice-v2'
 const adsId = 'AW-18619355184'
 const enquiryConversion = `${adsId}/OVe3COrf-cYdELCgs65F`
+const whatsappConversion = `${adsId}/ViCmCIOAwccdELCgs65F`
 let choice: AnalyticsChoice | null = null
 let activeId = ''
 let initialized = false
@@ -59,6 +60,7 @@ export function startAnalytics() {
   }
   if (!initialized) {
     initialized = true
+    document.addEventListener('click', trackWhatsAppClick, true)
     win.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
     win.gtag('set', 'ads_data_redaction', true)
     win.gtag('set', page)
@@ -88,4 +90,16 @@ export function trackEnquiry(event: typeof enquiryEvents[number]) {
   // The mail service must accept the enquiry before it counts as an Ads lead.
   // No contact details, project text, invented revenue or click-only actions.
   if (event === 'enquiry_sent') win.gtag?.('event', 'conversion', { send_to: enquiryConversion })
+  if (event === 'enquiry_whatsapp_open') win.gtag?.('event', 'conversion', { send_to: whatsappConversion, value: 0, currency: 'CNY' })
+}
+
+function trackWhatsAppClick(event: MouseEvent) {
+  const link = (event.target as Element | null)?.closest?.('a[href]')
+  if (!link) return
+  try {
+    const url = new URL(link.getAttribute('href') || '', window.location.origin)
+    if (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname)) {
+      trackEnquiry('enquiry_whatsapp_open')
+    }
+  } catch { /* Ignore malformed links without interfering with navigation. */ }
 }

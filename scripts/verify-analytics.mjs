@@ -5,6 +5,7 @@ import { analyticsMeasurementId } from './analytics-config.mjs'
 const id = 'G-TEST123456'
 let caseNumber = 0
 async function fixture({ hostname = 'yuanenbag.com', measurementId = id, noindex = false, saved = null, blockedStorage = false } = {}) {
+  const listeners = new Map()
   const scripts = [], cookies = [], storage = new Map(saved ? [['yuanen-measurement-choice-v2', saved]] : [])
   globalThis.window = {
     location: { hostname, origin: `https://${hostname}`, pathname: '/contact/', search: '?email=private@example.test#brief' },
@@ -14,6 +15,7 @@ async function fixture({ hostname = 'yuanenbag.com', measurementId = id, noindex
     },
   }
   globalThis.document = {
+    addEventListener: (event, handler) => listeners.set(event, handler),
     title: 'Request an Insulated Packaging Quote | YUANEN',
     referrer: 'https://example.test/from?email=private@example.test#private',
     querySelector: selector => selector.includes('ga4-measurement-id') ? { content: measurementId } : noindex ? {} : null,
@@ -23,7 +25,7 @@ async function fixture({ hostname = 'yuanenbag.com', measurementId = id, noindex
     set cookie(value) { cookies.push(value) },
   }
   const analytics = await import(`../src/analytics.ts?case=${caseNumber++}`)
-  return { analytics, scripts, cookies, storage, commands: () => (window.dataLayer || []).map(args => Array.from(args)) }
+  return { analytics, scripts, cookies, storage, listeners, commands: () => (window.dataLayer || []).map(args => Array.from(args)) }
 }
 try {
   assert.equal(analyticsMeasurementId({ VERCEL_ENV: 'production', SITE_GA4_MEASUREMENT_ID: id }), id)
@@ -67,11 +69,21 @@ try {
   assert(f.commands().some(command => command[0] === 'set' && command[1] === 'ads_data_redaction' && command[2] === true))
   const consent = f.commands().find(command => command[0] === 'consent')[2]
   for (const key of ['ad_storage', 'ad_user_data', 'ad_personalization']) assert.equal(consent[key], 'denied')
+  const beforeClick = f.commands().length
+  const click = href => f.listeners.get('click')({ target: { closest: () => ({ getAttribute: () => href }) } })
+  click('https://example.test/?text=private')
+  assert.equal(f.commands().length, beforeClick)
+  click('https://wa.me/8618969717999?text=private')
+  assert.deepEqual(f.commands().slice(-2), [
+    ['event', 'enquiry_whatsapp_open', { send_to: id }],
+    ['event', 'conversion', { send_to: 'AW-18619355184/ViCmCIOAwccdELCgs65F', value: 0, currency: 'CNY' }],
+  ])
   assert(!JSON.stringify(f.commands()).includes('private'))
   const eventCount = f.commands().filter(command => command[0] === 'event').length
   f.analytics.setAnalyticsChoice('denied')
   f.analytics.trackEnquiry('enquiry_draft_prepared')
   f.analytics.trackEnquiry('enquiry_sent')
+  click('https://wa.me/8618969717999?text=private')
   assert.equal(f.commands().filter(command => command[0] === 'event').length, eventCount)
   assert.equal(window[`ga-disable-${id}`], true)
   assert.equal(f.cookies.length, 6)
@@ -87,6 +99,7 @@ try {
   assert.equal(blocked.scripts.length, 0)
   blocked.analytics.setAnalyticsChoice('granted')
   assert.equal(blocked.scripts.length, 1)
+  assert(!(await readFile('src/App.tsx', 'utf8')).includes("trackEnquiry('enquiry_whatsapp_open')"), 'Document-level WhatsApp tracking must not be duplicated by React.')
   const enquiry = await readFile('src/Enquiry.tsx', 'utf8')
   assert(!enquiry.includes("trackEnquiry('generate_lead')"), 'A prepared draft must not be counted as a sent lead.')
   console.log('Analytics checks passed: production/consent gates, query redaction, action-only events, opt-out, cookie cleanup and unavailable storage.')
