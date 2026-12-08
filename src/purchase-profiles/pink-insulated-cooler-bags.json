@@ -1,0 +1,81 @@
+{
+  "slug": "pink-insulated-cooler-bags",
+  "family": "zip",
+  "label": {
+    "en": "Closed bakery box and loaded arrangement",
+    "zh": "封盖烘焙盒与装载排列",
+    "es": "Caja de pastelería cerrada y distribución"
+  },
+  "measure": {
+    "en": "Measure the widest closed bakery or meal box, including its board and lid overhang. Lay out all boxes in one load, then check zip access, base support and the handle position against that arrangement.",
+    "zh": "测量封盖烘焙盒或餐盒的最宽处，计入底板和突出盒盖；排列每次全部盒体，再按该布局检查拉链开口、底部支撑与提手位置。",
+    "es": "Mida la caja cerrada más ancha, incluida base y tapa saliente. Distribuya todas las cajas de una carga y revise cremallera, apoyo de base y asas según ese conjunto."
+  },
+  "check": {
+    "en": "Load the intended closed containers, close the zipper and lift using the handles. Check that the lid does not press on the food box and that the base stays supported during handover.",
+    "zh": "装入实际封盖容器，拉好拉链后用提手提起；核对上盖是否挤压餐盒、交接过程中底部是否得到支撑。",
+    "es": "Cargue los envases cerrados, cierre la cremallera y levante por las asas. Revise que la tapa no presione las cajas y que la base quede apoyada durante la entrega."
+  },
+  "scope": {
+    "en": "The quotation covers the specified bag. Food boxes, cake boards, gift packaging and cold packs shown in use are separate items unless the quotation lists them.",
+    "zh": "报价按约定袋体核算；展示中的餐盒、蛋糕底板、礼品包装与冰袋，除非报价列明，否则另行配置。",
+    "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "self-seal-non-woven-delivery-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For stock-size logo printing, review the self-seal non-woven format and its separate order conditions.",
+      "zh": "若优先考虑现有尺寸加印 LOGO，可查看自粘无纺布袋及其独立订购条件。",
+      "es": "Para imprimir logotipos en medidas existentes, revise el formato no tejido autoadhesivo y sus condiciones."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Opening access",
+        "zh": "开口与装取",
+        "es": "Acceso de abertura"
+      },
+      "body": {
+        "en": "Check the zipper opening against the closed box, including hands needed to insert and remove it level.",
+        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
+        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+      }
+    },
+    {
+      "title": {
+        "en": "Base and handles",
+        "zh": "底部与提手",
+        "es": "Base y asas"
+      },
+      "body": {
+        "en": "Review the base and handle positions with the complete load. Agree the carrying layout before fixing finished dimensions.",
+        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
+        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Pink insulated cooler bags with carry handles, a zip lid and a flat base for food, bakery and delivery packaging.",
+    "zh": "粉色保温包采用手提提手、拉链上盖与平底结构，适合食品、烘焙及配送包装。",
+    "es": "Bolsas térmicas rosa con asas, tapa con cremallera y base plana para alimentos, pastelería y reparto."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "insulated-wine-bags",
+  "family": "wine",
+  "label": {
+    "en": "Bottle diameter, capped height and mix",
+    "zh": "酒瓶直径、封帽总高与组合",
+    "es": "Diámetro, altura con tapón y combinación"
+  },
+  "measure": {
+    "en": "Measure the widest diameter and capped height of each bottle type, including gift sleeves. List the bottle mix for one bag so divider cells, finger clearance and lid space can be sized together.",
+    "zh": "分别测量各瓶型最大直径与封帽总高，计入礼套；列出每袋瓶型组合，以便一并确定分隔格、取瓶余量及上盖空间。",
+    "es": "Mida diámetro máximo y altura con tapón de cada botella, incluida funda de regalo. Indique la combinación para dimensionar celdas, extracción y espacio de tapa."
+  },
+  "check": {
+    "en": "Place each intended bottle type in its cell and close the lid without pressing the caps. Check lifting access, divider position, filled weight and the supported base with the actual bottle mix.",
+    "zh": "将各瓶型分别放入分隔格，合盖时不得挤压瓶帽；按实际混装组合检查取瓶空间、隔板位置、装载重量和底部支撑。",
+    "es": "Coloque cada botella en su celda y cierre sin presionar los tapones. Revise extracción, separadores, peso lleno y apoyo de base con la combinación real."
+  },
+  "scope": {
+    "en": "Specify divider layout and base support in the bag quotation. Wine bottles, sleeves and coolant are not included unless listed; bottle count depends on the measured bottle mix.",
+    "zh": "袋体报价中列明分隔布局及底部支撑；未列明的酒瓶、礼套与冰源不包含在内，装瓶数按实测瓶型组合确定。",
+    "es": "Incluya distribución de separadores y base en la cotización. Botellas, fundas y refrigerante no se incluyen salvo indicación; el número depende de las botellas medidas."
+  },
+  "construction": {
+    "en": "Review the outer layer, insulation, lining, divider thickness and base support as one construction. Leave sufficient clearance for bottle shoulders and capped height when approving the sample.",
+    "zh": "将外层、隔热层、内衬、隔板厚度及底部支撑作为整体核对；审样时为瓶肩与封帽总高预留空间。",
+    "es": "Revise exterior, aislamiento, forro, espesor de separadores y base como conjunto. Reserve espacio para hombros y altura con tapón al aprobar la muestra."
+  },
+  "comparison": {
+    "slug": "upright-grocery-cooler",
+    "kind": "product",
+    "reason": {
+      "en": "For mixed groceries rather than separated upright glass bottles, review the grocery bag layout.",
+      "zh": "装载混合商品而非分隔直立酒瓶时，可查看商超袋的装载布局。",
+      "es": "Para compras mixtas en vez de botellas de vidrio separadas, revise la distribución de la bolsa de compras."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Separated bottles",
+        "zh": "酒瓶分隔",
+        "es": "Botellas separadas"
+      },
+      "body": {
+        "en": "Match divider cells to the actual bottle mix, shoulders and capped height.",
+        "zh": "按实际瓶型组合、瓶肩及封帽总高匹配分隔格。",
+        "es": "Adapte celdas a combinación, hombros y altura con tapón."
+      }
+    },
+    {
+      "title": {
+        "en": "Supported base",
+        "zh": "底部支撑",
+        "es": "Base apoyada"
+      },
+      "body": {
+        "en": "Check filled weight and lifting access on a loaded sample.",
+        "zh": "在装载样品上核对总重及取瓶空间。",
+        "es": "Revise peso lleno y extracción con muestra cargada."
+      }
+    },
+    {
+      "title": {
+        "en": "Zip-top access",
+        "zh": "拉链顶盖",
+        "es": "Acceso superior con cremallera"
+      },
+      "body": {
+        "en": "Check lid clearance without pressing the caps or gift sleeves.",
+        "zh": "核对合盖余量，避免挤压瓶帽或礼套。",
+        "es": "Revise cierre sin presionar tapones ni fundas de regalo."
+      }
+    }
+  ],
+  "intro": {
+    "en": "A zip-top insulated carrier for wine shops, winery collections and tasting visits.",
+    "zh": "用于酒类门店自提、酒庄交接与品鉴携带的拉链保温袋，以独立瓶位和底部承托安排直立玻璃瓶。",
+    "es": "Bolsa térmica con cremallera para tiendas de vino, recogidas en bodega y visitas de cata."
+  }
+}

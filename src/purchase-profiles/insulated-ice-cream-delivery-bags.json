@@ -1,0 +1,94 @@
+{
+  "slug": "insulated-ice-cream-delivery-bags",
+  "family": "icecream",
+  "label": {
+    "en": "Closed tub diameter, height and refrigerant",
+    "zh": "封盖桶径、高度与冰源",
+    "es": "Diámetro de tarrina cerrada, altura y refrigerante"
+  },
+  "measure": {
+    "en": "Measure across the closed lid at its widest point and record tub height. Add the selected refrigerant placement and lifting clearance before deciding the usable cylindrical compartment.",
+    "zh": "按封盖后最宽处测量桶径并记录桶高，先加入选定冰源的摆放与取桶余量，再确定圆筒可用内部空间。",
+    "es": "Mida el diámetro máximo de la tapa cerrada y la altura. Añada posición del refrigerante elegido y espacio de extracción antes de definir el compartimento cilíndrico útil."
+  },
+  "check": {
+    "en": "Trial the closed tub with the selected refrigerant in position. Check round-lid clearance, lifting space and handle balance, then test the complete frozen pack-out against the specified route and temperature requirements.",
+    "zh": "将封盖桶体与选定冰源一并试装，检查圆盖余量、取桶空间及提手平衡，再按路线与温度要求测试完整冷冻包装。",
+    "es": "Pruebe la tarrina cerrada con el refrigerante elegido. Revise tapa circular, extracción y equilibrio, y ensaye el embalaje congelado completo según ruta y temperatura requeridas."
+  },
+  "scope": {
+    "en": "Specify the cylindrical bag, round zip lid and body-mounted handles. The ice-cream tub and refrigerant are separate items; describe the selected refrigerant and route for a complete frozen pack-out quotation.",
+    "zh": "列明圆筒袋体、圆形拉链盖及袋身提手；冰淇淋桶和冰源另配，提供选定冰源与路线信息，以便核算完整冷冻装载方案。",
+    "es": "Especifique bolsa cilíndrica, tapa circular y asas en el cuerpo. Tarrina y refrigerante van aparte; indique refrigerante y ruta para cotizar el embalaje congelado completo."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "square-zipper-cake-cooler",
+    "kind": "product",
+    "reason": {
+      "en": "For rectangular closed boxes, compare the square cooler; a cylindrical tub requires diameter-based fit.",
+      "zh": "若内装物为方形封盖盒，可比较方形保温包；圆桶按直径核对。",
+      "es": "Para cajas rectangulares cerradas, compare la bolsa cuadrada; una tarrina cilíndrica se ajusta por diámetro."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Closed tub diameter, height and refrigerant",
+        "zh": "封盖桶径、高度与冰源",
+        "es": "Diámetro de tarrina cerrada, altura y refrigerante"
+      },
+      "body": {
+        "en": "Measure across the closed lid at its widest point and record tub height. Add the selected refrigerant placement and lifting clearance before deciding the usable cylindrical compartment.",
+        "zh": "按封盖后最宽处测量桶径并记录桶高，先加入选定冰源的摆放与取桶余量，再确定圆筒可用内部空间。",
+        "es": "Mida el diámetro máximo de la tapa cerrada y la altura. Añada posición del refrigerante elegido y espacio de extracción antes de definir el compartimento cilíndrico útil."
+      }
+    },
+    {
+      "title": {
+        "en": "Loaded sample check",
+        "zh": "装载样品检查",
+        "es": "Revisión de muestra cargada"
+      },
+      "body": {
+        "en": "Trial the closed tub with the selected refrigerant in position. Check round-lid clearance, lifting space and handle balance, then test the complete frozen pack-out against the specified route and temperature requirements.",
+        "zh": "将封盖桶体与选定冰源一并试装，检查圆盖余量、取桶空间及提手平衡，再按路线与温度要求测试完整冷冻包装。",
+        "es": "Pruebe la tarrina cerrada con el refrigerante elegido. Revise tapa circular, extracción y equilibrio, y ensaye el embalaje congelado completo según ruta y temperatura requeridas."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "quote": {
+    "en": "For a tub carrier, give the diameter across the closed lid, tub height, and size and placement of the refrigerant. Include your required temperature range, route duration and bag quantity. Check closure with that load in place, then test the complete pack on your route before specifying a holding time.",
+    "zh": "提供封盖桶体最大直径、桶高，以及冰源的尺寸和位置，并列出目标温度范围、路线时长与袋体数量。在完整装载状态下检查合盖，再按真实路线测试后确定保温要求。",
+    "es": "Envíe diámetro máximo de tarrina cerrada, altura, medidas y posición del refrigerante, temperatura requerida, duración de ruta y cantidad. Revise cierre cargado y ensaye el conjunto en la ruta antes de definir duración térmica."
+  },
+  "quoteLink": {
+    "path": "/guides/icecream-tub-refrigerant-fit/",
+    "label": {
+      "en": "Measure the tub and refrigerant together",
+      "zh": "一并测量桶体与冰源",
+      "es": "Medir tarrina y refrigerante juntos"
+    }
+  },
+  "intro": {
+    "en": "A made-to-order plum-purple cylindrical carrier with a round zip lid and two body-mounted handles.",
+    "zh": "梅紫色圆筒冰淇淋配送保温包，采用圆形拉链上盖和两侧袋身提手。",
+    "es": "Bolsa a medida cilíndrica morada con tapa circular de cremallera y dos asas en el cuerpo."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "paper-insulated-delivery-bags",
+  "family": "paper",
+  "label": {
+    "en": "Closed containers and open-top loading",
+    "zh": "封盖容器与敞口装载",
+    "es": "Envases cerrados y carga por abertura"
+  },
+  "measure": {
+    "en": "Give the outside dimensions and filled weight of the closed containers in one order. Check the base arrangement and hand space at the open top; a closure must be specified separately if the workflow needs one.",
+    "zh": "提供一单封盖容器的外尺寸和装载重量，核对底部排列及敞口处的手部操作空间；流程需要封口时另行列明。",
+    "es": "Indique medidas exteriores y peso lleno de los envases de un pedido. Revise distribución de base y espacio para manos en la abertura; especifique cierre aparte si se necesita."
+  },
+  "check": {
+    "en": "Load the closed containers and carry the sample through the intended handover. Check the flat base, paper-handle attachment and exposed open top; develop any requested closure as a separate specified option.",
+    "zh": "装入封盖容器，按交接流程提携样品，检查平底、纸提手连接与敞口状态；需要封口时另行确认该配置。",
+    "es": "Cargue los envases cerrados y pruebe el transporte previsto. Revise base, fijación de asas de papel y abertura; cualquier cierre se desarrolla como opción especificada aparte."
+  },
+  "scope": {
+    "en": "The carrier has a paper exterior and a reflective inner layer; it is not described as all-paper. Containers and coolant are separate, and disposal claims depend on the complete supplied laminate.",
+    "zh": "手提袋为纸外层与反射内层，不宣称全纸结构；容器和冰源另配，处理或回收表述需依据完整供货复合层。",
+    "es": "La bolsa tiene exterior de papel e interior reflectante; no se describe como totalmente de papel. Envases y refrigerante van aparte; las declaraciones de eliminación dependen del laminado completo."
+  },
+  "construction": {
+    "en": "Specify paper grade, inner facing, any insulating middle layer, bonding, gussets and paper-handle attachment. Confirm printing on the selected paper rather than assuming the illustrated finish is the supplied material.",
+    "zh": "列明纸种、内层、中间隔热层（如有）、复合、侧褶及纸提手连接；按所选纸材确认印刷，展示效果不能直接作为供货材质。",
+    "es": "Defina papel, cara interior, aislamiento intermedio si procede, adhesión, fuelles y asas. Confirme impresión sobre el papel elegido; la imagen no determina el material suministrado."
+  },
+  "comparison": {
+    "slug": "self-seal-non-woven-delivery-bags",
+    "kind": "product",
+    "reason": {
+      "en": "If an adhesive top closure matters, compare the self-seal non-woven bag and its printing options.",
+      "zh": "需要自粘顶封时，可比较无纺布自封袋及印刷方式。",
+      "es": "Si necesita cierre adhesivo superior, compare la bolsa no tejida y sus opciones de impresión."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Open-top loading",
+        "zh": "敞口装入",
+        "es": "Carga por abertura"
+      },
+      "body": {
+        "en": "Arrange closed containers on the flat base and check hand access at the open top.",
+        "zh": "封盖容器排列在平底上，核对敞口处的手部空间。",
+        "es": "Distribuya envases cerrados en la base y revise acceso de manos por arriba."
+      }
+    },
+    {
+      "title": {
+        "en": "Paper-handle attachment",
+        "zh": "纸提手连接",
+        "es": "Fijación de asas de papel"
+      },
+      "body": {
+        "en": "Review the handle attachment and loaded base using a physical sample.",
+        "zh": "通过实物样品核对纸提手连接与装载底部。",
+        "es": "Revise fijación de asas y base cargada con una muestra física."
+      }
+    },
+    {
+      "title": {
+        "en": "Layer and print choices",
+        "zh": "复合层与印刷",
+        "es": "Capas e impresión"
+      },
+      "body": {
+        "en": "Confirm the paper exterior and reflective inner layer together before choosing the printable area and finish.",
+        "zh": "先一并确认纸外层及反射内层，再确定可印区域与表面处理。",
+        "es": "Confirme papel exterior y cara interior reflectante antes de definir área impresa y acabado."
+      }
+    }
+  ],
+  "intro": {
+    "en": "A made-to-order insulated carry bag with a kraft-paper exterior, a reflective inner layer, a broad flat base and short flat paper handles.",
+    "zh": "按需定制的纸基保温配送袋采用牛皮纸外层、银色反射内层、宽平底与短纸提手。",
+    "es": "Bolsa térmica a medida con exterior de papel kraft, capa interior reflectante, base plana ancha y asas cortas de papel."
+  }
+}

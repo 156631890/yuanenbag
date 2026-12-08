@@ -1,0 +1,81 @@
+{
+  "slug": "foil-insulated-box-liners",
+  "family": "liner",
+  "label": {
+    "en": "Usable box interior and top overlap",
+    "zh": "箱内可用空间与顶部搭接",
+    "es": "Interior útil de caja y solape superior"
+  },
+  "measure": {
+    "en": "Supply usable internal box length, width and height after any existing inserts. Include product layout and coolant space so the liner base and top overlap can be developed inside the box.",
+    "zh": "提供扣除既有内置件后的箱内可用长宽高，加入产品排列与冰源空间，以便确定内衬底部和箱内顶部搭接。",
+    "es": "Indique largo, ancho y alto interiores útiles tras insertos existentes. Añada distribución de productos y refrigerante para definir base y solape superior dentro de la caja."
+  },
+  "check": {
+    "en": "Trial the liner in the actual outer box with the planned products and coolant. Check the corners, top overlap and whether the outer box closes without forcing the liner into the contents.",
+    "zh": "在实际外箱中放入内衬、产品和计划冰源，核对四角、顶部搭接及外箱合盖，避免内衬被强行挤入内装物。",
+    "es": "Pruebe el revestimiento en la caja real con productos y refrigerante. Revise esquinas, solape superior y cierre de la caja sin forzar el revestimiento contra el contenido."
+  },
+  "scope": {
+    "en": "This is the liner quotation. Outer cartons or foam boxes, packed goods and coolant are specified separately; the illustrated box does not establish the supplied scope.",
+    "zh": "本项核算箱内衬；外纸箱或泡沫箱、商品与冰源另行列明，展示箱体不代表随内衬供货。",
+    "es": "Se cotiza el revestimiento. Cajas de cartón o espuma, mercancía y refrigerante se especifican aparte; la caja ilustrada no determina el suministro."
+  },
+  "construction": {
+    "en": "Specify the liner laminate, base folds, joining method and top closure around the usable box interior. Keep the liner dimensions distinct from the box external shipping dimensions.",
+    "zh": "围绕箱体可用内空间确认内衬复合层、底部折叠、连接及顶部闭合；内衬尺寸与外箱运输外尺寸分开标注。",
+    "es": "Defina laminado, pliegues de base, uniones y cierre superior según el interior útil. Distinga las medidas del revestimiento de las exteriores de la caja."
+  },
+  "comparison": {
+    "slug": "insulated-pallet-covers",
+    "kind": "product",
+    "reason": {
+      "en": "For a whole pallet rather than one shipping box, review the open-bottom pallet cover and its loaded dimensions.",
+      "zh": "需要包覆整托而非单箱时，查看底部开放的托盘罩及货堆测量方法。",
+      "es": "Para un palé completo en vez de una caja, revise la funda abierta por abajo y las medidas de carga."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Inside-box fit",
+        "zh": "箱内适配",
+        "es": "Ajuste interior"
+      },
+      "body": {
+        "en": "Match the liner to usable box interior after inserts and coolant, with room for corner folds.",
+        "zh": "扣除内置件及冰源后匹配箱内可用空间，并为角部折叠留量。",
+        "es": "Adapte el revestimiento al interior útil tras insertos y refrigerante, con espacio para pliegues."
+      }
+    },
+    {
+      "title": {
+        "en": "Top overlap",
+        "zh": "顶部搭接",
+        "es": "Solape superior"
+      },
+      "body": {
+        "en": "Trial liner closure and outer-box closure together with the intended load in place.",
+        "zh": "放入计划内装物后，一并试合内衬和外箱。",
+        "es": "Pruebe cierre del revestimiento y de la caja con la carga prevista."
+      }
+    },
+    {
+      "title": {
+        "en": "Separate shipping box",
+        "zh": "外箱单独列明",
+        "es": "Caja exterior aparte"
+      },
+      "body": {
+        "en": "Identify the required outer carton or foam box separately from the liner order.",
+        "zh": "将所需外纸箱或泡沫箱与内衬订单分别列明。",
+        "es": "Especifique caja de cartón o espuma aparte del revestimiento."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Foil-faced insulating bags used as liners inside an outer shipping box.",
+    "zh": "铝箔保温袋作为外箱内衬使用，实拍展示内衬置入泡沫箱后折叠闭合的装箱方式。",
+    "es": "Bolsas aislantes aluminizadas utilizadas como revestimiento interior de una caja de envío."
+  }
+}

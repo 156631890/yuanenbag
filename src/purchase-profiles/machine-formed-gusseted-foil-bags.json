@@ -1,0 +1,81 @@
+{
+  "slug": "machine-formed-gusseted-foil-bags",
+  "family": "foil-gusset",
+  "label": {
+    "en": "Box base, projecting lid and closed height",
+    "zh": "盒底、突出盒盖与封盖高度",
+    "es": "Base de caja, tapa saliente y altura cerrada"
+  },
+  "measure": {
+    "en": "Provide closed-box length, width and height and the number packed together. If the lid projects beyond the base, give both widths; the base can fit while the wider lid still catches the opening.",
+    "zh": "提供封盖盒体长宽高及每袋盒数；盒盖突出盒底时同时提供两处宽度，底部放得下并不意味着宽盒盖能通过袋口。",
+    "es": "Indique largo, ancho y alto de la caja cerrada y cuántas van juntas. Si la tapa sobresale de la base, mida ambas; que la base quepa no asegura que pase la tapa."
+  },
+  "check": {
+    "en": "Set the closed box into the opened base, then check the widest lid as it passes the mouth. Close the top with the box standing level; note any corner that catches, compresses or prevents closure.",
+    "zh": "将封盖盒体放入展开底部，核对最宽盒盖能否通过袋口；保持盒体水平完成封口，记录卡角、挤压或无法合口的位置。",
+    "es": "Coloque la caja cerrada en la base abierta y compruebe que la tapa más ancha pase por la boca. Cierre manteniendo la caja nivelada e identifique esquinas que se atasquen o compriman."
+  },
+  "scope": {
+    "en": "The quotation must identify the selected hand-finished or machine-formed construction, size, thickness and printing. Boxes and cake boards are not part of the bag supply unless listed.",
+    "zh": "报价需列明选定的手工或机械成型结构、尺寸、厚度及印刷；未列明的餐盒和蛋糕底板不属于袋体供货范围。",
+    "es": "La cotización debe identificar fabricación manual o mecanizada, medidas, espesor e impresión. Cajas y bases de tarta no se incluyen salvo indicación."
+  },
+  "construction": {
+    "en": "Check the formed base, corner folds and seal positions on the selected format. Compare hand-finished and machine-formed samples against the same box rather than treating their construction or minimum orders as interchangeable.",
+    "zh": "按选定款式检查成型底部、角部折叠和封边位置。使用同一盒体比较手工与机械成型样品，分别确认结构和起订条件。",
+    "es": "Revise base formada, pliegues de esquina y sellos del formato elegido. Compare muestras manuales y mecanizadas con la misma caja; sus estructuras y mínimos se confirman por separado."
+  },
+  "comparison": {
+    "slug": "self-adhesive-foil-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For a flatter pack, compare the adhesive pouch opening, thickness allowance and flap overlap.",
+      "zh": "包装较扁平时，可比较自粘平袋的袋口、厚度余量与翻边搭接。",
+      "es": "Para paquetes planos, compare abertura, margen de grosor y solape de la bolsa adhesiva."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Formed base",
+        "zh": "成型底部",
+        "es": "Base formada"
+      },
+      "body": {
+        "en": "Review base depth and corner folds with the box standing in the opened bag.",
+        "zh": "盒体放入展开袋后，核对底深和角部折叠。",
+        "es": "Revise profundidad y pliegues con la caja dentro de la bolsa abierta."
+      }
+    },
+    {
+      "title": {
+        "en": "Mouth and top clearance",
+        "zh": "袋口与顶部余量",
+        "es": "Boca y holgura superior"
+      },
+      "body": {
+        "en": "The widest closed lid must pass the opening before the box settles into the base.",
+        "zh": "盒盖最宽处需先通过袋口，盒体才能落入底部。",
+        "es": "La tapa cerrada más ancha debe pasar por la boca antes de asentarse en la base."
+      }
+    },
+    {
+      "title": {
+        "en": "Construction choice",
+        "zh": "成型方式选择",
+        "es": "Elección de fabricación"
+      },
+      "body": {
+        "en": "Specify the chosen manual or machine format, laminate and artwork together; compare like-for-like quotations.",
+        "zh": "将选定手工或机器款、复合层及图稿一并列明，按一致规格比较报价。",
+        "es": "Especifique formato manual o mecanizado, laminado y diseño para comparar cotizaciones equivalentes."
+      }
+    }
+  ],
+  "intro": {
+    "en": "A machine-formed standing foil format shown for grocery packing.",
+    "zh": "目录中的机械成型立体铝箔袋，展示于商超包装场景。",
+    "es": "Formato térmico con base mecanizada para embalaje de supermercado."
+  }
+}

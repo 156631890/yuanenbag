@@ -8,6 +8,8 @@ import { trackEnquiry } from './analytics'
 import { commercialProfile, stockFor } from './commercial-data'
 import { whatsappLink } from './whatsapp'
 import './nonwoven-purchase.css'
+import './product-purchase.css'
+import { usePurchaseProfile } from './usePurchaseProfile'
 
 export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onBagChange:(value:string)=>void}) {
   const t=(en:string,zh:string,es?:string)=>tx(en,zh,es)[lang]
@@ -35,6 +37,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const isRoll=bag==='epe-foam-foil-insulation-rolls'||isBubbleRoll
   const isMaterialProduct=isTrolley||isWine||isDrum||isIBC||isCage||isPallet||isRoll
   const selectedBag=bags.find(item=>item.slug===bag)
+  const purchase=selectedBag?usePurchaseProfile(selectedBag.slug):undefined
   const productUrl=selectedBag?`${brand.site}${href(`/products/${selectedBag.slug}/`,lang)}`:`${brand.site}${href('/contact/',lang)}`
   const whatsappUrl=whatsappLink(lang,productUrl,selectedBag?.name[lang])
   // Keep every existing value available; put common packaging choices first.
@@ -123,6 +126,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
         {orderMethod!=='2'&&<label>{t('Standard size (optional)','常规尺寸（选填）','Medida estándar (opcional)')}<select key={bag} name="stockSize" defaultValue="" aria-describedby="stock-size-hint"><option value="">{t('Help me choose a size','需要尺寸建议','Ayúdenme a elegir medida')}</option>{stockFor(commercial).map(row=><option key={row.dimensions} value={`${row.dimensions} cm`}>{row.sizeLabel?.[lang]} — {row.dimensions} cm</option>)}</select><small id="stock-size-hint">{commercial.dimensions[lang]} {commercial.tolerance?.[lang]}</small></label>}
         <label>{t('Preferred bag colour (optional)','期望袋色（选填）','Color de bolsa preferido (opcional)')}<input name="bagColour" maxLength={80} placeholder={t('State a colour or request the swatch card','填写颜色或索取色卡','Indique color o solicite la carta')}/><small>{commercial.colors?.[lang]}</small></label>
       </details></>}
+      {purchase&&<details className="enquiry-fit-help"><summary>{t('What to measure for this product','此款产品怎样测量','Qué medir para este producto')}</summary><p>{purchase.measure[lang]}</p><a className="text-link" href={href(`/products/${bag}/`,lang)+'#dimensions'}>{t('View product measurements','查看产品测量说明','Ver medidas del producto')}</a></details>}
       <label>{t('Delivery country / region *','交货国家 / 地区 *')}<input name="destination" autoComplete="country-name" required maxLength={100}/></label>
       {(isTrolley||isWine||isRoll||isCage||isIBC||isDrum)&&<label>{dimensionLabel}<input name="dimensions" maxLength={100} placeholder={dimensionExample}/></label>}{isDrum&&<p className="form-note">{t('If you have not measured the drum, leave dimensions blank and tell us the model. Note the bung positions and available clearance in Project details.','尚未测量可留空，先提供桶型。请在详细需求中注明桶塞位置和上方可用取盖空间。','Si aún no tiene medidas, deje el campo en blanco e indique el modelo. Anote la posición de los tapones y el espacio superior en los detalles.')}</p>}{isPallet&&<><label>{dimensionLabel}<input name="dimensions" maxLength={100} placeholder={dimensionExample}/></label><p className="form-note">{t("Include wrapping and overhang. Exclude pallet height. Leave blank if not yet measured; we will confirm fitting clearance separately.","计入缠膜与突出部分，不含托盘本体高度。尚未测量可留空，套入余量另行确认。","Incluya film y salientes, sin la altura del palé. Si aún no tiene medidas, deje en blanco; la holgura se confirma por separado.")}</p></>}<details className="enquiry-optional"><summary>{t('Additional details (optional)','补充资料（选填）','Detalles adicionales (opcionales)')}</summary>
       <label>{t('Delivery postal code (optional)','交货邮编（选填）','Código postal de entrega (opcional)')}<input name="postalCode" autoComplete="postal-code" maxLength={20}/><small>{t('Helps us check freight options; freight is confirmed separately.','用于核算运输方案，运费另行确认。','Ayuda a revisar el transporte; el flete se confirma aparte.')}</small></label>

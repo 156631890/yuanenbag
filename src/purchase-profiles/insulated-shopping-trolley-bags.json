@@ -1,0 +1,81 @@
+{
+  "slug": "insulated-shopping-trolley-bags",
+  "family": "trolley",
+  "label": {
+    "en": "Frame rail and loaded clearance",
+    "zh": "车架横杆与装载余量",
+    "es": "Barra del bastidor y holgura cargada"
+  },
+  "measure": {
+    "en": "Measure rail circumference and clear mounting width, lower attachment position and clearance to wheels and ground. Give bag internal dimensions separately; the frame interface determines whether the bag can be mounted.",
+    "zh": "测量横杆周长、可用安装宽度、下部固定位置以及轮子和地面的间隙；袋体内尺寸另列，车架接口决定能否正确安装。",
+    "es": "Mida perímetro y ancho útil de barra, fijación inferior y holgura con ruedas y suelo. Indique medidas interiores aparte; la conexión determina el montaje."
+  },
+  "check": {
+    "en": "Mount the sample on the actual frame, load the intended groceries and open the lid. Check lower restraint, walking space and wheel clearance while moving and parking; a photograph alone does not establish stable fit.",
+    "zh": "将样品装在实车架上，放入计划商品并开启上盖；移动与停放时核对下部约束、步行空间及轮子余量，照片不能替代安装稳定性检查。",
+    "es": "Monte la muestra en el bastidor real, cargue las compras y abra la tapa. Revise sujeción inferior, espacio para caminar y ruedas en movimiento y parada; una foto no acredita estabilidad."
+  },
+  "scope": {
+    "en": "Specify the bag, mounting straps and base support as an agreed set. The trolley frame, groceries and any coolant are separate; compatibility is checked by frame model and measurements.",
+    "zh": "将袋体、安装绑带与底托作为约定配置列明；车架、商品与冰源另行配置，按车型和实测尺寸确认适配。",
+    "es": "Especifique bolsa, cintas y apoyo de base como conjunto acordado. Bastidor, compras y refrigerante van aparte; compruebe compatibilidad por modelo y medidas."
+  },
+  "construction": {
+    "en": "Review rear wrap straps, lower restraint, zipper, handle attachment and laminate together. Mounting interfaces are part of the specification, rather than a generic bag size.",
+    "zh": "整体核对后部环抱绑带、下部约束、拉链、提手连接与复合层；安装接口属于规格内容，不能仅用袋体尺寸代替。",
+    "es": "Revise cintas traseras, sujeción inferior, cremallera, asas y laminado como conjunto. Las conexiones de montaje forman parte de la especificación."
+  },
+  "comparison": {
+    "slug": "upright-grocery-cooler",
+    "kind": "product",
+    "reason": {
+      "en": "For hand carrying without a frame connection, compare an upright grocery cooler.",
+      "zh": "主要手提且无需连接车架时，可比较立式商超保温包。",
+      "es": "Para transporte a mano sin conexión al bastidor, compare la bolsa vertical de compras."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Frame mounting",
+        "zh": "车架安装",
+        "es": "Montaje al bastidor"
+      },
+      "body": {
+        "en": "Specify the rear wrap straps against rail circumference and clear width.",
+        "zh": "按横杆周长及可用宽度确认后部环抱绑带。",
+        "es": "Especifique cintas traseras según perímetro y ancho de barra."
+      }
+    },
+    {
+      "title": {
+        "en": "Lower restraint",
+        "zh": "下部约束",
+        "es": "Sujeción inferior"
+      },
+      "body": {
+        "en": "Locate the lower strap on the actual frame and trial the loaded position.",
+        "zh": "在实车上确定下部绑带位置，并试装检查。",
+        "es": "Sitúe la cinta inferior en el bastidor y pruebe la posición cargada."
+      }
+    },
+    {
+      "title": {
+        "en": "Handling clearance",
+        "zh": "移动余量",
+        "es": "Holgura de manejo"
+      },
+      "body": {
+        "en": "Leave room for lid opening, wheels, walking and parking movements.",
+        "zh": "为开盖、轮子、步行及停放动作留出空间。",
+        "es": "Reserve espacio para tapa, ruedas, paso y estacionamiento."
+      }
+    }
+  ],
+  "intro": {
+    "en": "A detachable zip-top insulated bag for grocery shopping trolleys.",
+    "zh": "用于购物拉车的可拆卸拉链保温袋，背面环绕绑带连接适配车架，下部绑带限制袋体晃动。",
+    "es": "Bolsa isotérmica desmontable con cremallera para carros de la compra."
+  }
+}

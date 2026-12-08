@@ -1,0 +1,81 @@
+{
+  "slug": "insulated-meal-prep-bags",
+  "family": "meal",
+  "label": {
+    "en": "Container arrangement and cold-pack space",
+    "zh": "餐盒排列与冰袋空间",
+    "es": "Distribución de recipientes y refrigerantes"
+  },
+  "measure": {
+    "en": "Measure each closed meal container and lay out the complete daily set with any separate cold packs. Record the resulting footprint and height rather than choosing by a claimed meal count or bag volume.",
+    "zh": "分别测量封盖餐盒，将整套餐食与另配冰袋实际排列，记录组合后的底面和高度，不仅按餐数或袋体容积选择。",
+    "es": "Mida cada recipiente cerrado y distribuya el conjunto diario con refrigerantes aparte. Registre base y altura resultantes, en vez de elegir solo por número de comidas o volumen."
+  },
+  "check": {
+    "en": "Arrange the actual closed meal containers and separate cold packs in the single compartment. Check lid access and removal of the lower container before closing and lifting the loaded sample.",
+    "zh": "在单仓中放入实际封盖餐盒及另配冰袋，合盖提起前检查顶部操作和取出下层餐盒的空间。",
+    "es": "Coloque recipientes cerrados y refrigerantes aparte en el compartimento único. Revise acceso superior y extracción del recipiente inferior antes de cerrar y levantar la muestra."
+  },
+  "scope": {
+    "en": "The bag has one main compartment. Meal containers and cold packs are separate; dividers and a shoulder strap are not specified by default. List any requested extra items so the quote states the complete supplied set.",
+    "zh": "袋体为单主仓，餐盒和冰袋另配；默认配置不包含隔板或肩带。需要额外配件时逐项列明，使报价覆盖完整供货组合。",
+    "es": "La bolsa tiene un compartimento principal. Recipientes y refrigerantes van aparte; no se especifican separadores ni correa por defecto. Enumere extras para definir el conjunto suministrado."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "compact-insulated-lunch-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For a smaller single lunch-box arrangement, compare the compact lunch cooler with the actual container.",
+      "zh": "较小的单份午餐盒布局，可用实际容器比较小型午餐包。",
+      "es": "Para una sola fiambrera pequeña, compare la bolsa compacta con el recipiente real."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Container arrangement and cold-pack space",
+        "zh": "餐盒排列与冰袋空间",
+        "es": "Distribución de recipientes y refrigerantes"
+      },
+      "body": {
+        "en": "Measure each closed meal container and lay out the complete daily set with any separate cold packs. Record the resulting footprint and height rather than choosing by a claimed meal count or bag volume.",
+        "zh": "分别测量封盖餐盒，将整套餐食与另配冰袋实际排列，记录组合后的底面和高度，不仅按餐数或袋体容积选择。",
+        "es": "Mida cada recipiente cerrado y distribuya el conjunto diario con refrigerantes aparte. Registre base y altura resultantes, en vez de elegir solo por número de comidas o volumen."
+      }
+    },
+    {
+      "title": {
+        "en": "Loaded sample check",
+        "zh": "装载样品检查",
+        "es": "Revisión de muestra cargada"
+      },
+      "body": {
+        "en": "Arrange the actual closed meal containers and separate cold packs in the single compartment. Check lid access and removal of the lower container before closing and lifting the loaded sample.",
+        "zh": "在单仓中放入实际封盖餐盒及另配冰袋，合盖提起前检查顶部操作和取出下层餐盒的空间。",
+        "es": "Coloque recipientes cerrados y refrigerantes aparte en el compartimento único. Revise acceso superior y extracción del recipiente inferior antes de cerrar y levantar la muestra."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Made-to-order upright olive meal prep bag with a zip-around top, body-mounted handles and one silver-lined compartment.",
+    "zh": "橄榄绿直立备餐保温包，搭配环绕拉链上盖、袋身提手及银色内衬单仓。",
+    "es": "Bolsa a medida vertical verde oliva con tapa de cremallera, asas en el cuerpo y un compartimento plateado."
+  }
+}

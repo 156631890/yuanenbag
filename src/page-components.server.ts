@@ -48,3 +48,8 @@ export { default as TrolleyBagSections } from './TrolleyBagSections'
 export { default as BuyerQuestions } from './buyer-questions/buyer-questions'
 
 export { default as NonwovenPurchaseSummary } from './NonwovenPurchaseSummary'
+
+export { default as ProductPurchaseSummary } from './ProductPurchaseSummary'
+export { default as ProductPurchaseDetails } from './ProductPurchaseDetails'
+
+export { default as Privacy } from './Privacy'

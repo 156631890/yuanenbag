@@ -1,0 +1,94 @@
+{
+  "slug": "insulated-pizza-delivery-bags",
+  "family": "pizza",
+  "label": {
+    "en": "Closed box footprint and stack height",
+    "zh": "封盖披萨盒底面与叠层高度",
+    "es": "Base de cajas cerradas y altura apilada"
+  },
+  "measure": {
+    "en": "Measure the largest closed box including projecting tabs, then the full dispatch stack. The opening must pass that box while level; pizza diameter alone does not identify the required bag dimensions.",
+    "zh": "测量最大封盖盒体，计入突出盒舌，再量完整出餐叠层；开口需让盒体水平通过，披萨直径不能代替袋体需求尺寸。",
+    "es": "Mida la caja cerrada mayor con pestañas y la pila completa del envío. Debe pasar nivelada por la abertura; el diámetro de pizza no define las medidas de bolsa."
+  },
+  "check": {
+    "en": "Load the complete dispatch stack, close the zip lid and lift without tilting the boxes. Check the front tabs, corner clearance and the support under the lowest box before agreeing a box count.",
+    "zh": "装入完整出餐叠层，拉好上盖后保持盒体水平提起；确认装盒数前检查前部盒舌、角部余量与最底盒的支撑。",
+    "es": "Cargue toda la pila, cierre la tapa y levante sin inclinar las cajas. Revise pestañas delanteras, esquinas y apoyo de la caja inferior antes de acordar capacidad."
+  },
+  "scope": {
+    "en": "Specify the wide-base zip bag and handle arrangement in the quotation. Pizza boxes and food are not included. This is passive insulation, with no electrical heating; box count and holding time require the agreed packing test.",
+    "zh": "报价中列明宽底拉链包及提手布局，不含披萨盒或食品；本款为无源隔热，不含电加热，装盒数与保温时长按约定装载测试确认。",
+    "es": "Especifique bolsa de base ancha, cremallera y asas. No incluye cajas de pizza ni comida. Es aislamiento pasivo sin calefacción eléctrica; cantidad de cajas y duración requieren el ensayo acordado."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "wide-base-meal-cooler",
+    "kind": "product",
+    "reason": {
+      "en": "Compare the existing wide-base delivery carrier against the same box stack before fixing the custom specification.",
+      "zh": "先以同一叠盒比较现有宽底配送包，再确定定制规格。",
+      "es": "Compare el formato existente de base ancha con la misma pila antes de fijar la especificación."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Closed box footprint and stack height",
+        "zh": "封盖披萨盒底面与叠层高度",
+        "es": "Base de cajas cerradas y altura apilada"
+      },
+      "body": {
+        "en": "Measure the largest closed box including projecting tabs, then the full dispatch stack. The opening must pass that box while level; pizza diameter alone does not identify the required bag dimensions.",
+        "zh": "测量最大封盖盒体，计入突出盒舌，再量完整出餐叠层；开口需让盒体水平通过，披萨直径不能代替袋体需求尺寸。",
+        "es": "Mida la caja cerrada mayor con pestañas y la pila completa del envío. Debe pasar nivelada por la abertura; el diámetro de pizza no define las medidas de bolsa."
+      }
+    },
+    {
+      "title": {
+        "en": "Loaded sample check",
+        "zh": "装载样品检查",
+        "es": "Revisión de muestra cargada"
+      },
+      "body": {
+        "en": "Load the complete dispatch stack, close the zip lid and lift without tilting the boxes. Check the front tabs, corner clearance and the support under the lowest box before agreeing a box count.",
+        "zh": "装入完整出餐叠层，拉好上盖后保持盒体水平提起；确认装盒数前检查前部盒舌、角部余量与最底盒的支撑。",
+        "es": "Cargue toda la pila, cierre la tapa y levante sin inclinar las cajas. Revise pestañas delanteras, esquinas y apoyo de la caja inferior antes de acordar capacidad."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "quote": {
+    "en": "Measure the outside of your largest closed pizza box, including the front tab, then measure the height of the full stack you dispatch together. Send both measurements and the bag quantity. Two shops selling the same pizza diameter can need different bags because their boxes and stack heights differ.",
+    "zh": "测量最大封盖披萨盒，计入前部盒舌，再测量整单出餐叠层高度；询价时同时提供这两组尺寸与数量。同一直径的披萨可能使用不同盒型和叠放高度，所需袋体不能只按饼径确定。",
+    "es": "Mida la caja de pizza cerrada mayor con pestaña delantera y la altura de toda la pila del envío. Envíe ambas medidas y cantidad. Pizzerías con el mismo diámetro pueden necesitar bolsas distintas por cajas y alturas diferentes."
+  },
+  "quoteLink": {
+    "path": "/guides/pizza-delivery-bag-packout-checklist/",
+    "label": {
+      "en": "Check the pizza-box stack before ordering",
+      "zh": "订购前检查披萨叠盒",
+      "es": "Revisar la pila de cajas antes de pedir"
+    }
+  },
+  "intro": {
+    "en": "Plan a low, wide zippered bag around your closed pizza boxes.",
+    "zh": "按披萨盒尺寸和叠放高度规划宽底拉链包，以现有配送包为参考，样品确认结构。",
+    "es": "Bolsa baja y ancha con cremallera, definida según las cajas de pizza cerradas."
+  }
+}

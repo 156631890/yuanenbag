@@ -1,0 +1,81 @@
+{
+  "slug": "open-top-foil-bags",
+  "family": "foil-flat",
+  "label": {
+    "en": "Filled outline and separate closure allowance",
+    "zh": "装载外廓与另行封口余量",
+    "es": "Contorno lleno y margen para cierre aparte"
+  },
+  "measure": {
+    "en": "Measure the filled tray or wrapped product at its widest outline and state the packing orientation. Leave space for the separately agreed closing method; this open-top format does not have an adhesive strip.",
+    "zh": "按装好后的餐盘或包裹最宽外廓测量，注明放入方向，并为另行约定的封口留出空间；平口款不带自粘胶条。",
+    "es": "Mida el contorno máximo de bandeja llena o producto envuelto e indique orientación. Reserve espacio para el cierre acordado aparte; este formato abierto no lleva adhesivo."
+  },
+  "check": {
+    "en": "Insert the full pack without bending its lid, then inspect the edges and the chosen closure. Check whether your workflow also needs an outer carton; a flexible pouch does not define the outer shipping package.",
+    "zh": "装入完整包装，避免挤弯盒盖，再核对边封与约定的封口。根据打包流程另行确认外箱；软袋本身不能代替运输外包装设计。",
+    "es": "Introduzca el paquete sin doblar la tapa y revise bordes y cierre acordado. Determine si necesita caja exterior; la bolsa flexible no define el embalaje de transporte."
+  },
+  "scope": {
+    "en": "The bag and its agreed closure are quoted separately from food containers, coolant and outer cartons. Request the stock size, thickness and printed quantity on separate lines.",
+    "zh": "袋体及约定封口与餐盒、冰源、外箱分别核算；询价时逐项列出现有尺寸、厚度和印刷数量。",
+    "es": "Cotice bolsa y cierre acordado aparte de envases, refrigerantes y cajas exteriores. Separe medida existente, espesor y cantidad impresa en la solicitud."
+  },
+  "construction": {
+    "en": "Confirm the foil-facing composition, foam layer and bonded edges together. State whether dimensions describe the bag body, usable interior or sealing flap so the quoted format matches the loading method.",
+    "zh": "一并确认铝箔面层成分、泡棉层及封边；注明尺寸指袋身、可用内部空间还是封口翻边，使报价规格与装入方式一致。",
+    "es": "Confirme composición de la cara reflectante, espuma y bordes unidos. Aclare si las medidas corresponden al cuerpo, espacio útil o solapa para ajustar formato y carga."
+  },
+  "comparison": {
+    "slug": "hand-finished-gusseted-foil-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For a box needing a defined standing base, compare a gusseted format using the same closed-box measurements.",
+      "zh": "盒体需要明确立体底部时，使用相同封盖盒尺寸比较立体款。",
+      "es": "Si la caja necesita base formada, compare el formato con fuelle usando las mismas medidas."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Flexible pouch format",
+        "zh": "柔性袋身",
+        "es": "Formato flexible"
+      },
+      "body": {
+        "en": "Size the pouch around the filled outline and usable opening rather than copying the outside dimensions of an empty bag.",
+        "zh": "按装载外廓与可用开口选袋，不能直接照抄空袋外尺寸。",
+        "es": "Dimensione por el contorno lleno y abertura útil, no solo por medidas exteriores de la bolsa vacía."
+      }
+    },
+    {
+      "title": {
+        "en": "Closing allowance",
+        "zh": "封口余量",
+        "es": "Margen de cierre"
+      },
+      "body": {
+        "en": "Identify an adhesive flap or separately agreed closure on the selected format and leave the space it needs.",
+        "zh": "按所选款式明确自粘翻盖或另行约定的封口方式，并预留对应空间。",
+        "es": "Identifique solapa adhesiva o cierre acordado del formato y reserve el espacio necesario."
+      }
+    },
+    {
+      "title": {
+        "en": "Packing-system fit",
+        "zh": "完整包装配套",
+        "es": "Ajuste al embalaje"
+      },
+      "body": {
+        "en": "Specify coolant and any outer carton alongside the pouch so the final packing test uses the supplied configuration.",
+        "zh": "将冰源及外箱与袋体一并列明，使最终装箱测试对应真实供货配置。",
+        "es": "Especifique refrigerante y caja exterior junto con la bolsa para ensayar la configuración suministrada."
+      }
+    }
+  ],
+  "intro": {
+    "en": "An open-top foil and foam pouch for barbecue, seafood and takeaway packaging.",
+    "zh": "用于烧烤、海鲜与外卖包装的平口铝箔复合袋。",
+    "es": "Bolsa de aluminio y espuma de boca abierta para parrilla, marisco y comida para llevar."
+  }
+}

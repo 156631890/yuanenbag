@@ -1,0 +1,81 @@
+{
+  "slug": "insulated-drum-covers",
+  "family": "cover",
+  "label": {
+    "en": "Maximum drum diameter and overall height",
+    "zh": "圆桶最大外径与总高",
+    "es": "Diámetro máximo y altura total del bidón"
+  },
+  "measure": {
+    "en": "Measure across the widest drum rim or hoop and record overall height. Mark bungs, fixed projections and overhead cap-removal space; a nominal drum volume does not define the cover fit.",
+    "zh": "按最宽桶沿或加强箍测量外径并记录总高，标出桶塞、固定突出件和上方取盖空间；公称桶容积不能代替罩体适配尺寸。",
+    "es": "Mida el diámetro en el aro más ancho y la altura total. Marque tapones, salientes y espacio superior para retirar la tapa; el volumen nominal no define el ajuste."
+  },
+  "check": {
+    "en": "Fit the sample to the actual loaded equipment, operate the required access points and check clearance during handling. Record any place where the cover catches a fitting or obstructs normal access before approving production.",
+    "zh": "将样品套在实际装载设备上，操作所需接口并检查搬运余量；生产确认前记录罩体是否挂住突出件或阻碍正常操作。",
+    "es": "Instale la muestra en el equipo real cargado, opere los accesos y revise holguras durante el manejo. Registre enganches u obstrucciones antes de aprobar producción."
+  },
+  "scope": {
+    "en": "Agree the side wrap, removable circular cap and fastenings as one specified set. The drum and its contents are not included. This passive cover supplies neither heating nor refrigeration.",
+    "zh": "将侧围、可拆圆顶盖与固定件作为一套配置确认；不包含圆桶及内装物，无源罩体不提供加热或制冷。",
+    "es": "Acuerde envolvente lateral, tapa circular desmontable y fijaciones como conjunto. No incluye bidón ni contenido; la funda pasiva no calienta ni refrigera."
+  },
+  "construction": {
+    "en": "Define the reflective laminate, joins, binding and fastening positions around the actual equipment. Mark service openings and lower edges on a drawing; layer thickness and usable clearances are confirmed for the order.",
+    "zh": "围绕实物设备确认反射复合层、拼接、包边及固定位置，在图上标明操作口与下缘；材料厚度和可用余量按订单确认。",
+    "es": "Defina laminado, uniones, ribetes y fijaciones según el equipo real. Marque accesos y bordes inferiores en un plano; confirme espesor y holguras para el pedido."
+  },
+  "comparison": {
+    "slug": "insulated-pallet-covers",
+    "kind": "product",
+    "reason": {
+      "en": "Choose the cover around the equipment and access it must preserve; pallet and fitted-container dimensions are measured differently.",
+      "zh": "按设备及需保留的操作接口选罩；托盘货堆与适配容器采用不同测量边界。",
+      "es": "Elija la funda según equipo y accesos; la carga de palé y los recipientes ajustados se miden de forma distinta."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Equipment fit",
+        "zh": "设备适配",
+        "es": "Ajuste al equipo"
+      },
+      "body": {
+        "en": "Measure the full equipment or wrapped load, including fixed projections.",
+        "zh": "测量设备或缠膜货堆的完整外廓，计入固定突出件。",
+        "es": "Mida el equipo o carga envuelta completos con salientes fijos."
+      }
+    },
+    {
+      "title": {
+        "en": "Operating access",
+        "zh": "操作接口",
+        "es": "Accesos operativos"
+      },
+      "body": {
+        "en": "Align openings and edges with the equipment access and handling route.",
+        "zh": "按设备操作口及搬运流程对齐开口与下缘。",
+        "es": "Alinee aberturas y bordes con accesos y manejo del equipo."
+      }
+    },
+    {
+      "title": {
+        "en": "Passive insulation",
+        "zh": "无源隔热",
+        "es": "Aislamiento pasivo"
+      },
+      "body": {
+        "en": "The cover does not heat or refrigerate the load; test the complete use conditions.",
+        "zh": "罩体不提供加热或制冷，需按完整使用条件测试。",
+        "es": "La funda no calienta ni refrigera la carga; ensaye las condiciones completas."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Passive insulation for upright closed-head drums.",
+    "zh": "用于直立闭口圆桶的无源保温罩。",
+    "es": "Aislamiento pasivo para bidones verticales de tapa fija."
+  }
+}

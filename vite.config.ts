@@ -26,7 +26,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     }),
   },
   resolve: {
-    alias: { '#page-components': fileURLToPath(new URL(isSsrBuild ? './src/page-components.server.ts' : './src/page-components.ts', import.meta.url)) },
+    alias: { '#purchase-profile': fileURLToPath(new URL(isSsrBuild ? './src/purchase-profile.server.ts' : './src/purchase-profile.client.ts', import.meta.url)), '#page-components': fileURLToPath(new URL(isSsrBuild ? './src/page-components.server.ts' : './src/page-components.ts', import.meta.url)) },
   },
   base: process.env.SITE_BASE_PATH || loadEnv(mode, process.cwd(), 'SITE_').SITE_BASE_PATH || '/',
   server: { port: 5173, strictPort: true },

@@ -1,0 +1,86 @@
+{
+  "slug": "upright-grocery-cooler",
+  "family": "zip",
+  "label": {
+    "en": "Sealed grocery trays, orientation and coolant",
+    "zh": "密封生鲜托盘、朝向与冰源",
+    "es": "Bandejas selladas, orientación y refrigerante"
+  },
+  "measure": {
+    "en": "Describe one typical grocery order, including the widest sealed tray and taller packed items. State their upright or flat orientation and coolant position; check usable bag height and zipper clearance without pressing tray lids.",
+    "zh": "描述一组典型商超订单，计入最宽密封托盘与较高商品；注明直立或平放方向及冰源位置，核对袋内可用高度与拉链余量，避免挤压托盘盖。",
+    "es": "Describa un pedido típico con la bandeja sellada más ancha y artículos altos. Indique orientación vertical o plana y refrigerante; revise altura útil y cierre sin presionar tapas."
+  },
+  "check": {
+    "en": "Pack the actual grocery mix and coolant, close the zipper and carry using the handles. Check that tray seals stay clear of the closure, taller goods remain in the planned orientation and the base supports the full arrangement.",
+    "zh": "放入实际混合商品及冰源，拉好拉链后提起；核对托盘封口不被夹压、较高商品保持计划朝向，以及底部能否承托整组排列。",
+    "es": "Cargue compras y refrigerante reales, cierre y transporte por las asas. Revise sellos alejados del cierre, orientación de artículos altos y apoyo de la base bajo toda la carga."
+  },
+  "scope": {
+    "en": "The quotation covers the specified bag. Food boxes, cake boards, gift packaging and cold packs shown in use are separate items unless the quotation lists them.",
+    "zh": "报价按约定袋体核算；展示中的餐盒、蛋糕底板、礼品包装与冰袋，除非报价列明，否则另行配置。",
+    "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "self-seal-non-woven-delivery-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For stock-size logo printing, review the self-seal non-woven format and its separate order conditions.",
+      "zh": "若优先考虑现有尺寸加印 LOGO，可查看自粘无纺布袋及其独立订购条件。",
+      "es": "Para imprimir logotipos en medidas existentes, revise el formato no tejido autoadhesivo y sus condiciones."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Sealed grocery trays, orientation and coolant",
+        "zh": "密封生鲜托盘、朝向与冰源",
+        "es": "Bandejas selladas, orientación y refrigerante"
+      },
+      "body": {
+        "en": "Describe one typical grocery order, including the widest sealed tray and taller packed items. State their upright or flat orientation and coolant position; check usable bag height and zipper clearance without pressing tray lids.",
+        "zh": "描述一组典型商超订单，计入最宽密封托盘与较高商品；注明直立或平放方向及冰源位置，核对袋内可用高度与拉链余量，避免挤压托盘盖。",
+        "es": "Describa un pedido típico con la bandeja sellada más ancha y artículos altos. Indique orientación vertical o plana y refrigerante; revise altura útil y cierre sin presionar tapas."
+      }
+    },
+    {
+      "title": {
+        "en": "Loaded handling",
+        "zh": "装载与提携",
+        "es": "Manejo cargado"
+      },
+      "body": {
+        "en": "Pack the actual grocery mix and coolant, close the zipper and carry using the handles. Check that tray seals stay clear of the closure, taller goods remain in the planned orientation and the base supports the full arrangement.",
+        "zh": "放入实际混合商品及冰源，拉好拉链后提起；核对托盘封口不被夹压、较高商品保持计划朝向，以及底部能否承托整组排列。",
+        "es": "Cargue compras y refrigerante reales, cierre y transporte por las asas. Revise sellos alejados del cierre, orientación de artículos altos y apoyo de la base bajo toda la carga."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "quote": {
+    "en": "For a grocery delivery order that includes packaged fresh meat, describe one typical load. Give the width of the largest sealed tray, its intended orientation, and where the coolant sits. Try that layout in a sample and check that the zipper closes without pressing the tray lid. Include the bag quantity, logo and delivery destination in your request.",
+    "zh": "商超配送若包含包装鲜肉，请描述一组典型装载，提供最大密封托盘宽度、放置方向及冰源位置。按该布局试装，确认拉链闭合时不压托盘盖，并提供袋体数量、LOGO 和交货目的地。",
+    "es": "Si el reparto incluye carne envasada, describa una carga típica: ancho de la bandeja sellada mayor, orientación y posición del refrigerante. Pruebe esa disposición y cierre sin presionar la tapa. Incluya cantidad, logotipo y destino."
+  },
+  "intro": {
+    "en": "Custom insulated grocery bags with a zipper and carry handles for fresh-food and seafood packing.",
+    "zh": "立式拉链保温购物袋，适用于商超生鲜及包装海鲜。",
+    "es": "Bolsas térmicas personalizadas para la compra, con cremallera, formato vertical y asas."
+  }
+}

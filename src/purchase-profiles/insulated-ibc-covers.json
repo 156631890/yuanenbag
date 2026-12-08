@@ -1,0 +1,81 @@
+{
+  "slug": "insulated-ibc-covers",
+  "family": "cover",
+  "label": {
+    "en": "Tank envelope and cap / valve access",
+    "zh": "吨桶外廓及顶盖／阀门操作",
+    "es": "Contorno del tanque y accesos de tapa/válvula"
+  },
+  "measure": {
+    "en": "Measure the maximum tank-and-cage envelope above the pallet deck. Locate cap, valve and connection space on photos or a drawing; their positions determine flap alignment and operating clearance.",
+    "zh": "测量托盘面以上桶体与框架的最大外廓，在照片或图纸上标出桶盖、阀门及接头空间；这些位置决定操作翻盖能否对齐。",
+    "es": "Mida el contorno máximo de tanque y jaula sobre el palé. Sitúe tapa, válvula y conexiones en fotos o plano; sus posiciones determinan accesos y holguras."
+  },
+  "check": {
+    "en": "Fit the sample to the actual loaded equipment, operate the required access points and check clearance during handling. Record any place where the cover catches a fitting or obstructs normal access before approving production.",
+    "zh": "将样品套在实际装载设备上，操作所需接口并检查搬运余量；生产确认前记录罩体是否挂住突出件或阻碍正常操作。",
+    "es": "Instale la muestra en el equipo real cargado, opere los accesos y revise holguras durante el manejo. Registre enganches u obstrucciones antes de aprobar producción."
+  },
+  "scope": {
+    "en": "List the cage/top cover, cap-access flap and valve-access arrangement for the selected tank. The IBC, cage and contents are not included; confirm the exact openings against the actual equipment before production.",
+    "zh": "按选定吨桶列明框架／顶部罩体、桶盖翻口及阀门操作配置；不含吨桶、框架和内装物，生产前按实物确认开口位置。",
+    "es": "Enumere funda de jaula y parte superior y accesos de tapa y válvula para el tanque elegido. No incluye IBC, jaula ni contenido; confirme aberturas con el equipo real."
+  },
+  "construction": {
+    "en": "Define the reflective laminate, joins, binding and fastening positions around the actual equipment. Mark service openings and lower edges on a drawing; layer thickness and usable clearances are confirmed for the order.",
+    "zh": "围绕实物设备确认反射复合层、拼接、包边及固定位置，在图上标明操作口与下缘；材料厚度和可用余量按订单确认。",
+    "es": "Defina laminado, uniones, ribetes y fijaciones según el equipo real. Marque accesos y bordes inferiores en un plano; confirme espesor y holguras para el pedido."
+  },
+  "comparison": {
+    "slug": "insulated-pallet-covers",
+    "kind": "product",
+    "reason": {
+      "en": "Choose the cover around the equipment and access it must preserve; pallet and fitted-container dimensions are measured differently.",
+      "zh": "按设备及需保留的操作接口选罩；托盘货堆与适配容器采用不同测量边界。",
+      "es": "Elija la funda según equipo y accesos; la carga de palé y los recipientes ajustados se miden de forma distinta."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Equipment fit",
+        "zh": "设备适配",
+        "es": "Ajuste al equipo"
+      },
+      "body": {
+        "en": "Measure the full equipment or wrapped load, including fixed projections.",
+        "zh": "测量设备或缠膜货堆的完整外廓，计入固定突出件。",
+        "es": "Mida el equipo o carga envuelta completos con salientes fijos."
+      }
+    },
+    {
+      "title": {
+        "en": "Operating access",
+        "zh": "操作接口",
+        "es": "Accesos operativos"
+      },
+      "body": {
+        "en": "Align openings and edges with the equipment access and handling route.",
+        "zh": "按设备操作口及搬运流程对齐开口与下缘。",
+        "es": "Alinee aberturas y bordes con accesos y manejo del equipo."
+      }
+    },
+    {
+      "title": {
+        "en": "Passive insulation",
+        "zh": "无源隔热",
+        "es": "Aislamiento pasivo"
+      },
+      "body": {
+        "en": "The cover does not heat or refrigerate the load; test the complete use conditions.",
+        "zh": "罩体不提供加热或制冷，需按完整使用条件测试。",
+        "es": "La funda no calienta ni refrigera la carga; ensaye las condiciones completas."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Passive reflective covers fitted around the cage and top of an intermediate bulk container (IBC).",
+    "zh": "适配中型散装容器（IBC）外框架与顶部的无源反射保温罩。",
+    "es": "Fundas reflectantes pasivas para el bastidor y techo de un contenedor IBC."
+  }
+}

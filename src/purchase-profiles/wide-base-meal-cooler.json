@@ -1,0 +1,81 @@
+{
+  "slug": "wide-base-meal-cooler",
+  "family": "zip",
+  "label": {
+    "en": "Meal-container layout across the wide base",
+    "zh": "宽底餐盒排列与合盖高度",
+    "es": "Distribución de envases en la base ancha"
+  },
+  "measure": {
+    "en": "Arrange the actual closed meal containers across the base before measuring the complete width, depth and height. Include lid rims and any separate coolant; specify the zipper opening needed to load the arrangement without tilting containers.",
+    "zh": "先将实际封盖餐盒沿底部排列，再测组合后的宽、深、高；计入盒盖边缘及另配冰源，并说明水平装入所需的拉链开口。",
+    "es": "Distribuya los recipientes cerrados sobre la base y mida ancho, fondo y alto del conjunto. Incluya bordes y refrigerante aparte; especifique abertura para cargar sin inclinar los envases."
+  },
+  "check": {
+    "en": "Trial the full horizontal meal-box layout, close the zipper and lift using both handles. Check support beneath the outermost containers and whether the packed load remains balanced during handover.",
+    "zh": "按完整横向餐盒布局试装，拉好拉链后用双提手提起；检查最外侧餐盒下方支撑以及交接时的装载平衡。",
+    "es": "Pruebe la distribución horizontal completa, cierre la cremallera y levante con ambas asas. Revise apoyo de envases exteriores y equilibrio al entregar."
+  },
+  "scope": {
+    "en": "The quotation covers the specified bag. Food boxes, cake boards, gift packaging and cold packs shown in use are separate items unless the quotation lists them.",
+    "zh": "报价按约定袋体核算；展示中的餐盒、蛋糕底板、礼品包装与冰袋，除非报价列明，否则另行配置。",
+    "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "self-seal-non-woven-delivery-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For stock-size logo printing, review the self-seal non-woven format and its separate order conditions.",
+      "zh": "若优先考虑现有尺寸加印 LOGO，可查看自粘无纺布袋及其独立订购条件。",
+      "es": "Para imprimir logotipos en medidas existentes, revise el formato no tejido autoadhesivo y sus condiciones."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Meal-container layout across the wide base",
+        "zh": "宽底餐盒排列与合盖高度",
+        "es": "Distribución de envases en la base ancha"
+      },
+      "body": {
+        "en": "Arrange the actual closed meal containers across the base before measuring the complete width, depth and height. Include lid rims and any separate coolant; specify the zipper opening needed to load the arrangement without tilting containers.",
+        "zh": "先将实际封盖餐盒沿底部排列，再测组合后的宽、深、高；计入盒盖边缘及另配冰源，并说明水平装入所需的拉链开口。",
+        "es": "Distribuya los recipientes cerrados sobre la base y mida ancho, fondo y alto del conjunto. Incluya bordes y refrigerante aparte; especifique abertura para cargar sin inclinar los envases."
+      }
+    },
+    {
+      "title": {
+        "en": "Loaded handling",
+        "zh": "装载与提携",
+        "es": "Manejo cargado"
+      },
+      "body": {
+        "en": "Trial the full horizontal meal-box layout, close the zipper and lift using both handles. Check support beneath the outermost containers and whether the packed load remains balanced during handover.",
+        "zh": "按完整横向餐盒布局试装，拉好拉链后用双提手提起；检查最外侧餐盒下方支撑以及交接时的装载平衡。",
+        "es": "Pruebe la distribución horizontal completa, cierre la cremallera y levante con ambas asas. Revise apoyo de envases exteriores y equilibrio al entregar."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "intro": {
+    "en": "A red, wide-base insulated bag shown for meal packaging.",
+    "zh": "目录展示红色宽底保温包，用于餐饮打包选型。",
+    "es": "Bolsa térmica roja de base ancha para comida preparada."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "segmented-ice-sheets",
+  "family": "ice",
+  "label": {
+    "en": "Sheet layout, cell count and approved divisions",
+    "zh": "冰片布局、格数与允许裁切线",
+    "es": "Distribución de lámina, celdas y divisiones"
+  },
+  "measure": {
+    "en": "Select an existing sheet size and cell arrangement. Mark where it sits around the contents; if resizing is planned, agree which divisions may be cut without opening any coolant cell.",
+    "zh": "选择现有冰片尺寸与分格布局，标出围绕内装物的摆放位置；若需裁切，先确认允许裁切的分格线，不能切开蓄冷格。",
+    "es": "Elija medida existente y distribución de celdas y marque su posición alrededor del contenido. Si recorta, acuerde divisiones permitidas sin abrir ninguna celda."
+  },
+  "check": {
+    "en": "Prepare the selected sample using its agreed instructions, measure the filled and frozen profile, and trial its placement in the complete insulated pack. Record initial product temperature, pack count and route conditions for the packing test.",
+    "zh": "按选定样品的约定说明准备冰袋，测量填充及冷冻后的轮廓，并在完整保温包装中试放；测试时记录产品初始温度、冰袋数量与路线条件。",
+    "es": "Prepare la muestra según sus instrucciones, mida el perfil lleno y congelado y pruebe su posición en el embalaje térmico completo. Registre temperatura inicial, número de acumuladores y condiciones de ruta."
+  },
+  "scope": {
+    "en": "The coolant-pack quotation does not include the insulated bag, box or contents. Specify preparation, supplied state, quantity unit and printing separately; printed sample labels do not confirm current stock.",
+    "zh": "冰袋报价不包含保温袋、箱体或内装物；分别确认准备方法、供货状态、计量单位与印刷，样品上的印字不代表当前库存。",
+    "es": "La cotización del refrigerante no incluye bolsa térmica, caja ni contenido. Separe preparación, estado de suministro, unidad y diseño; las etiquetas de muestra no confirman existencias actuales."
+  },
+  "construction": {
+    "en": "Match the pack film, filling or absorbent format, inlet and sealed edges to the selected product. Existing formats and custom printing have different order terms; do not assume a printed order allows a size change.",
+    "zh": "按选定产品核对袋膜、填充或吸水结构、入口及封边；现有规格与定制印刷分别确认订购条件，不能将加印默认理解为可改尺寸。",
+    "es": "Relacione película, relleno o formato absorbente, entrada y bordes con el producto elegido. Formatos existentes e impresión tienen condiciones distintas; imprimir no implica cambiar medidas."
+  },
+  "comparison": {
+    "slug": "ice-pack-selection",
+    "kind": "guide",
+    "reason": {
+      "en": "Compare water-fill, absorbing and segmented formats by preparation and placement before choosing pack quantity.",
+      "zh": "先按准备和摆放方式比较注水、自吸与分格结构，再通过完整包装测试确定用量。",
+      "es": "Compare formatos rellenables, absorbentes y segmentados por preparación y colocación antes de determinar cantidad."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Preparation method",
+        "zh": "准备方法",
+        "es": "Método de preparación"
+      },
+      "body": {
+        "en": "Follow the selected water-fill, absorbing or sheet instructions rather than using one method for every pack.",
+        "zh": "按所选注水、自吸或冰片的说明准备，不能将同一方法用于全部结构。",
+        "es": "Siga las instrucciones del formato rellenable, absorbente o de lámina, sin aplicar un método único."
+      }
+    },
+    {
+      "title": {
+        "en": "Prepared size",
+        "zh": "准备后的尺寸",
+        "es": "Medidas preparadas"
+      },
+      "body": {
+        "en": "Allow for the filled and frozen profile when checking pack placement and lid clearance.",
+        "zh": "核对摆放和合盖空间时计入填充及冷冻后的轮廓。",
+        "es": "Considere perfil lleno y congelado al revisar posición y cierre."
+      }
+    },
+    {
+      "title": {
+        "en": "System-level testing",
+        "zh": "完整包装测试",
+        "es": "Ensayo del conjunto"
+      },
+      "body": {
+        "en": "Choose pack count through testing with the actual contents, insulation and route conditions.",
+        "zh": "结合实际产品、保温包装及路线条件，通过测试确定冰袋用量。",
+        "es": "Determine cantidad mediante pruebas con contenido, aislamiento y ruta reales."
+      }
+    }
+  ],
+  "intro": {
+    "en": "A flexible grid of separate coolant cells for arranging around packed contents.",
+    "zh": "分格蓄冷结构，可围绕内装物布置。",
+    "es": "Lámina flexible de celdas separadas para distribuir alrededor del contenido."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "epe-foam-foil-insulation-rolls",
+  "family": "roll",
+  "label": {
+    "en": "Width, length, foam thickness and unit",
+    "zh": "幅宽、长度、泡棉厚度与单位",
+    "es": "Ancho, longitud, espesor EPE y unidad"
+  },
+  "measure": {
+    "en": "State rolls or cut sheets first. Give usable width and length with units, EPE thickness and quantity in rolls or sheets; agree core and splice requirements for rolls and cut tolerances for sheets.",
+    "zh": "先注明整卷还是裁片，再提供可用幅宽、带单位的长度、EPE 厚度和卷数或片数；整卷约定纸芯与接头，裁片约定裁切公差。",
+    "es": "Indique rollos o láminas, ancho útil, longitud con unidad, espesor EPE y cantidad en rollos o piezas. Acuerde núcleo y empalmes para rollos y tolerancias para cortes."
+  },
+  "check": {
+    "en": "Trial the roll or sheet in the intended cutting and wrapping process. Check usable width, thickness measurement, edge condition and facing adhesion; for rolls, also agree core size, splice policy and unwinding direction.",
+    "zh": "在实际裁切或包覆流程中试用卷材或片材，核对可用幅宽、测厚方法、切边及面层复合；整卷还需约定纸芯、接头与放卷方向。",
+    "es": "Pruebe el material en el corte o envoltura previstos. Revise ancho útil, método de espesor, bordes y adhesión; en rollos acuerde núcleo, empalmes y sentido de desenrollado."
+  },
+  "scope": {
+    "en": "Quote rolls and cut sheets separately with their own units, packing and tolerances. Finished bags, cartons and wrapping equipment are not included in the material quotation.",
+    "zh": "整卷与裁片按各自计量单位、包装和公差分别报价；成品袋、箱体与包覆设备不属于卷材报价。",
+    "es": "Cotice rollos y láminas por separado con sus unidades, embalajes y tolerancias. Bolsas terminadas, cajas y equipos de envoltura no se incluyen."
+  },
+  "construction": {
+    "en": "Specify the reflective facing and the foam or bubble substrate separately. Review the complete laminate and agreed measurement method; a silver surface alone does not identify its composition or thermal performance.",
+    "zh": "分别确认反射面层与泡棉或气泡基材，核对完整复合层及约定的测量方法；银色外观本身不能判断材料成分或温控性能。",
+    "es": "Especifique cara reflectante y base de espuma o burbujas por separado. Revise laminado y método de medición; el aspecto plateado no identifica composición ni prestaciones térmicas."
+  },
+  "comparison": {
+    "slug": "foil-bubble-insulation-rolls",
+    "kind": "product",
+    "reason": {
+      "en": "Compare the foam and bubble substrates separately, including measurement method and conversion process.",
+      "zh": "分别比较泡棉与气泡基材，同时核对测量方法和加工流程。",
+      "es": "Compare bases de espuma y burbujas, método de medición y proceso de transformación."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Substrate selection",
+        "zh": "基材选择",
+        "es": "Elección de base"
+      },
+      "body": {
+        "en": "Specify foam or formed bubbles and the reflective facing separately.",
+        "zh": "泡棉或成型气泡与反射面层分别确认。",
+        "es": "Especifique espuma o burbujas y cara reflectante por separado."
+      }
+    },
+    {
+      "title": {
+        "en": "Converting dimensions",
+        "zh": "加工尺寸",
+        "es": "Medidas de transformación"
+      },
+      "body": {
+        "en": "State usable width, roll length or sheet dimensions and the agreed thickness method.",
+        "zh": "注明可用幅宽、卷长或片材尺寸及约定的测厚方法。",
+        "es": "Indique ancho útil, longitud o medidas de lámina y método de espesor."
+      }
+    },
+    {
+      "title": {
+        "en": "Supply format",
+        "zh": "供货形式",
+        "es": "Formato de suministro"
+      },
+      "body": {
+        "en": "Compare rolls and cut sheets with their own units, packing and tolerances.",
+        "zh": "按各自单位、包装及公差比较整卷与裁片。",
+        "es": "Compare rollos y láminas por sus unidades, embalajes y tolerancias."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Flexible EPE foam with a reflective facing, supplied as rolls or cut sheets for packaging conversion and secondary wrapping.",
+    "zh": "由柔性 EPE 泡棉与反射面层复合，可按卷或裁切片材供货，用于包装加工及外包装包覆。",
+    "es": "Espuma EPE flexible con cara reflectante, en rollos o láminas cortadas para transformación y envoltura secundaria."
+  }
+}

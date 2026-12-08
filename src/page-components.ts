@@ -52,3 +52,8 @@ export const WineBagSections = lazy(() => import('./WineBagSections'))
 export const TrolleyBagSections = lazy(() => import('./TrolleyBagSections'))
 
 export const NonwovenPurchaseSummary = lazy(() => import('./NonwovenPurchaseSummary'))
+
+export const ProductPurchaseSummary = lazy(() => import('./ProductPurchaseSummary'))
+export const ProductPurchaseDetails = lazy(() => import('./ProductPurchaseDetails'))
+
+export const Privacy = lazy(() => import('./Privacy'))

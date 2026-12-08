@@ -1,0 +1,81 @@
+{
+  "slug": "self-seal-non-woven-delivery-bags",
+  "family": "nonwoven",
+  "label": {
+    "en": "Meal-box layout and top closure",
+    "zh": "餐盒布局与顶部封口",
+    "es": "Distribución de envases y cierre superior"
+  },
+  "measure": {
+    "en": "Set out the complete takeaway order with boxes closed. Send its overall footprint and height, then check the adhesive overlap and handle clearance with the same container arrangement.",
+    "zh": "将整单封盖外卖餐盒实际排列，提供组合外廓底面和高度，再按同一排列检查胶口搭接及提手操作空间。",
+    "es": "Distribuya el pedido completo con envases cerrados. Envíe base y altura totales y compruebe solape adhesivo y espacio de asas con esa disposición."
+  },
+  "check": {
+    "en": "Use the closed food box or filled cup carrier to check the opening, standing base and adhesive overlap. Keep the sealing area free of folds and check the bonded handles with the intended packed load.",
+    "zh": "使用封盖餐盒或装好饮品的杯托核对开口、立体底部及胶口搭接；检查封口处是否起褶，并按实际装载检查热合提手。",
+    "es": "Pruebe abertura, base y solape adhesivo con la caja cerrada o el portavasos lleno. Revise pliegues en el cierre y las asas adheridas con la carga prevista."
+  },
+  "scope": {
+    "en": "Specify the bag separately from cup holders, food containers and coolant. Agree the bag colour and print method before approving artwork; a sample colour is not a live stock reservation.",
+    "zh": "将袋体与杯托、餐盒、冰源分开列明；确认袋色与印刷方式后再审核图稿，展示颜色不代表已为订单预留库存。",
+    "es": "Separe bolsa, portavasos, recipientes y refrigerante. Acuerde color y método de impresión antes de aprobar el diseño; un color de muestra no reserva existencias."
+  },
+  "construction": {
+    "en": "Review the non-woven exterior, insulating lining, bonded handles and adhesive flap as one finished bag. On a stock-size print order, keep dimensions unchanged; a different size requires its own production quotation.",
+    "zh": "将无纺布外层、保温内衬、热合提手和自粘翻盖作为成品整体核对。现有尺寸加印时不改尺寸；变更尺寸需另行核算生产报价。",
+    "es": "Revise exterior no tejido, forro aislante, asas adheridas y solapa como una bolsa terminada. La impresión en una medida existente conserva las dimensiones; otra medida requiere cotización de producción."
+  },
+  "comparison": {
+    "slug": "square-zipper-cake-cooler",
+    "kind": "product",
+    "reason": {
+      "en": "For a zip-lid carrier, compare the opening and box clearance of the square cake cooler.",
+      "zh": "需要拉链上盖手提包时，可比较方形蛋糕保温包的开口与盒体余量。",
+      "es": "Si necesita tapa de cremallera, compare abertura y holgura de caja de la bolsa cuadrada."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Self-seal closure",
+        "zh": "自粘封口",
+        "es": "Cierre adhesivo"
+      },
+      "body": {
+        "en": "The adhesive flap closes above the packed contents. Check usable overlap with the actual box or cup carrier in place.",
+        "zh": "自粘翻盖在装载物上方闭合，放入实际盒体或杯托后核对有效搭接。",
+        "es": "La solapa cierra sobre el contenido; compruebe solape útil con la caja o portavasos real."
+      }
+    },
+    {
+      "title": {
+        "en": "Standing shape",
+        "zh": "立体底部",
+        "es": "Base formada"
+      },
+      "body": {
+        "en": "Open the gusset fully and trial the container footprint. A suitable base still needs a mouth wide enough for the lid.",
+        "zh": "充分展开侧褶后试放容器底面；底部合适时仍需核对袋口能否通过盒盖。",
+        "es": "Abra el fuelle y pruebe la base del envase; la boca también debe admitir la tapa."
+      }
+    },
+    {
+      "title": {
+        "en": "Bonded handles",
+        "zh": "热合提手",
+        "es": "Asas adheridas"
+      },
+      "body": {
+        "en": "Check attachment and carrying clearance on the loaded bag; specify print and bag colour separately.",
+        "zh": "在装载袋上核对提手连接和提携空间，并将印刷颜色与袋身颜色分开确认。",
+        "es": "Revise fijación y holgura de transporte cargado; defina color de impresión y bolsa por separado."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Self-seal insulated bags with bonded handles for takeaway meals, tea and coffee.",
+    "zh": "自封口、粘合提手保温袋，适合外卖餐盒、茶饮和咖啡包装。",
+    "es": "Bolsas térmicas con cierre autoadhesivo y asas adheridas para comida, té y café."
+  }
+}

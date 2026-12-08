@@ -1,0 +1,94 @@
+{
+  "slug": "insulated-catering-bags",
+  "family": "catering",
+  "label": {
+    "en": "Lidded tray rim, handles and entry edge",
+    "zh": "带盖餐盘盘沿、把手与装入方向",
+    "es": "Bandeja tapada, bordes, asas y entrada"
+  },
+  "measure": {
+    "en": "Measure a tray with its lid clipped on, including rim and projecting grips. State which edge enters first and how staff support it so the front opening can be assessed against the real loading movement.",
+    "zh": "测量扣好盖的餐盘，计入盘沿和突出把手；说明哪一边先装入以及人员如何托盘，以便按真实动作核对前部开口。",
+    "es": "Mida la bandeja con tapa cerrada, borde y asas salientes. Indique qué lado entra primero y cómo se sostiene para revisar la abertura frontal según la carga real."
+  },
+  "check": {
+    "en": "With tray lids clipped shut, load through the front and lift using the agreed side grips. Check that the tray stays level and that rims or handles do not catch the opening.",
+    "zh": "扣好餐盘盖，从前部装入并使用约定侧握把提起；检查餐盘是否保持水平、盘沿和把手是否卡住开口。",
+    "es": "Cierre las tapas de bandeja, cargue por delante y levante con las asas laterales acordadas. Revise nivelación y que bordes o asas no se atasquen."
+  },
+  "scope": {
+    "en": "Agree the front-opening bag, side grips and base support in the quotation. Catering trays, lids and food are separate; check the loaded handling method before approving a carrying load.",
+    "zh": "报价中确认前开口袋体、侧握把及底部支撑；餐盘、盘盖和食品另行配置，装载提携方式检查后再确认使用载荷。",
+    "es": "Acuerde bolsa frontal, asas laterales y apoyo de base. Bandejas, tapas y comida van aparte; revise el manejo cargado antes de aprobar la carga de uso."
+  },
+  "construction": {
+    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
+    "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
+  },
+  "comparison": {
+    "slug": "insulated-pizza-delivery-bags",
+    "kind": "product",
+    "reason": {
+      "en": "For flat stacked boxes with top access, compare the pizza carrier; tray loading requires its own opening assessment.",
+      "zh": "若为上方装取的扁平叠盒，可比较披萨包；餐盘仍需独立核对开口。",
+      "es": "Para cajas planas apiladas con acceso superior, compare la bolsa de pizza; las bandejas requieren su propia revisión."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Lidded tray rim, handles and entry edge",
+        "zh": "带盖餐盘盘沿、把手与装入方向",
+        "es": "Bandeja tapada, bordes, asas y entrada"
+      },
+      "body": {
+        "en": "Measure a tray with its lid clipped on, including rim and projecting grips. State which edge enters first and how staff support it so the front opening can be assessed against the real loading movement.",
+        "zh": "测量扣好盖的餐盘，计入盘沿和突出把手；说明哪一边先装入以及人员如何托盘，以便按真实动作核对前部开口。",
+        "es": "Mida la bandeja con tapa cerrada, borde y asas salientes. Indique qué lado entra primero y cómo se sostiene para revisar la abertura frontal según la carga real."
+      }
+    },
+    {
+      "title": {
+        "en": "Loaded sample check",
+        "zh": "装载样品检查",
+        "es": "Revisión de muestra cargada"
+      },
+      "body": {
+        "en": "With tray lids clipped shut, load through the front and lift using the agreed side grips. Check that the tray stays level and that rims or handles do not catch the opening.",
+        "zh": "扣好餐盘盖，从前部装入并使用约定侧握把提起；检查餐盘是否保持水平、盘沿和把手是否卡住开口。",
+        "es": "Cierre las tapas de bandeja, cargue por delante y levante con las asas laterales acordadas. Revise nivelación y que bordes o asas no se atasquen."
+      }
+    },
+    {
+      "title": {
+        "en": "Branding area",
+        "zh": "品牌印刷区域",
+        "es": "Área de marca"
+      },
+      "body": {
+        "en": "Locate artwork on the available outer panel. Confirm the print process on the selected fabric and approve the colour reference.",
+        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
+        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+      }
+    }
+  ],
+  "quote": {
+    "en": "Send the dimensions of a tray with its lid clipped on, including the rim and any projecting handles. Tell us which edge enters the bag first and how staff support the tray during loading. Those details determine the front opening you need. Include the number of bags and your destination for pricing.",
+    "zh": "提供扣好盖的餐盘尺寸，计入盘沿及突出把手，说明哪一边先进入袋内、人员如何托住餐盘。这些信息决定前部装入所需空间；询价时附上袋体数量与目的地。",
+    "es": "Envíe medidas de bandeja con tapa cerrada, borde y asas salientes. Indique qué lado entra primero y cómo se sostiene al cargar: esto determina el acceso frontal necesario. Añada cantidad y destino."
+  },
+  "quoteLink": {
+    "path": "/guides/catering-bag-front-opening-tray-fit/",
+    "label": {
+      "en": "Check the front opening against a lidded tray",
+      "zh": "按带盖餐盘核对前部开口",
+      "es": "Revisar abertura frontal con bandeja tapada"
+    }
+  },
+  "intro": {
+    "en": "A made-to-order navy, front-opening insulated carrier for lidded catering trays.",
+    "zh": "面向带盖餐盘的深蓝色前开式保温包。",
+    "es": "Bolsa térmica a medida azul marino con apertura frontal para bandejas con tapa."
+  }
+}

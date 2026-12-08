@@ -1,0 +1,81 @@
+{
+  "slug": "insulated-roll-cage-covers",
+  "family": "cover",
+  "label": {
+    "en": "Cage envelope and castor clearance",
+    "zh": "笼车外廓与脚轮余量",
+    "es": "Contorno del carro y holgura de ruedas"
+  },
+  "measure": {
+    "en": "Include hinges and handles in maximum cage width, depth and height above the deck. Mark front access, brakes and castors so the curtain and lower hem do not obstruct normal handling.",
+    "zh": "最大宽深高计入铰链和把手，高度从底座以上起算；标出前部装卸、刹车与脚轮位置，避免前帘和下缘妨碍操作。",
+    "es": "Incluya bisagras y asas en ancho, fondo y alto máximos sobre la plataforma. Marque acceso frontal, frenos y ruedas para situar cortina y borde inferior."
+  },
+  "check": {
+    "en": "Fit the sample to the actual loaded equipment, operate the required access points and check clearance during handling. Record any place where the cover catches a fitting or obstructs normal access before approving production.",
+    "zh": "将样品套在实际装载设备上，操作所需接口并检查搬运余量；生产确认前记录罩体是否挂住突出件或阻碍正常操作。",
+    "es": "Instale la muestra en el equipo real cargado, opere los accesos y revise holguras durante el manejo. Registre enganches u obstrucciones antes de aprobar producción."
+  },
+  "scope": {
+    "en": "Agree the insulated cover, top-attached front curtain, overlapping side closures and lower-hem position. The roll cage and goods are not included; keep castors and brakes accessible in the fitted specification.",
+    "zh": "确认保温罩、顶部连接的前帘、侧部搭接与下缘位置；不含笼车和商品，适配规格需保留脚轮与刹车操作空间。",
+    "es": "Acuerde funda, cortina frontal unida arriba, cierres laterales solapados y borde inferior. Carro y mercancía no se incluyen; conserve acceso a ruedas y frenos."
+  },
+  "construction": {
+    "en": "Define the reflective laminate, joins, binding and fastening positions around the actual equipment. Mark service openings and lower edges on a drawing; layer thickness and usable clearances are confirmed for the order.",
+    "zh": "围绕实物设备确认反射复合层、拼接、包边及固定位置，在图上标明操作口与下缘；材料厚度和可用余量按订单确认。",
+    "es": "Defina laminado, uniones, ribetes y fijaciones según el equipo real. Marque accesos y bordes inferiores en un plano; confirme espesor y holguras para el pedido."
+  },
+  "comparison": {
+    "slug": "insulated-pallet-covers",
+    "kind": "product",
+    "reason": {
+      "en": "Choose the cover around the equipment and access it must preserve; pallet and fitted-container dimensions are measured differently.",
+      "zh": "按设备及需保留的操作接口选罩；托盘货堆与适配容器采用不同测量边界。",
+      "es": "Elija la funda según equipo y accesos; la carga de palé y los recipientes ajustados se miden de forma distinta."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Equipment fit",
+        "zh": "设备适配",
+        "es": "Ajuste al equipo"
+      },
+      "body": {
+        "en": "Measure the full equipment or wrapped load, including fixed projections.",
+        "zh": "测量设备或缠膜货堆的完整外廓，计入固定突出件。",
+        "es": "Mida el equipo o carga envuelta completos con salientes fijos."
+      }
+    },
+    {
+      "title": {
+        "en": "Operating access",
+        "zh": "操作接口",
+        "es": "Accesos operativos"
+      },
+      "body": {
+        "en": "Align openings and edges with the equipment access and handling route.",
+        "zh": "按设备操作口及搬运流程对齐开口与下缘。",
+        "es": "Alinee aberturas y bordes con accesos y manejo del equipo."
+      }
+    },
+    {
+      "title": {
+        "en": "Passive insulation",
+        "zh": "无源隔热",
+        "es": "Aislamiento pasivo"
+      },
+      "body": {
+        "en": "The cover does not heat or refrigerate the load; test the complete use conditions.",
+        "zh": "罩体不提供加热或制冷，需按完整使用条件测试。",
+        "es": "La funda no calienta ni refrigera la carga; ensaye las condiciones completas."
+      }
+    }
+  ],
+  "intro": {
+    "en": "Flexible insulated covers for wheeled roll cages used in retail replenishment and distribution handovers.",
+    "zh": "用于商超补货与物流交接的带轮周转笼车保温罩。",
+    "es": "Fundas flexibles para carros de jaula con ruedas en reposición comercial y distribución."
+  }
+}

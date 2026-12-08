@@ -1,0 +1,94 @@
+{
+  "slug": "insulated-pallet-covers",
+  "family": "cover",
+  "label": {
+    "en": "Wrapped load including overhang",
+    "zh": "含缠膜和突出部分的货堆",
+    "es": "Carga envuelta incluidos salientes"
+  },
+  "measure": {
+    "en": "Measure the widest wrapped load, including overhang, and height from pallet deck to load top. State where the open lower edge should sit; nominal pallet dimensions alone can understate the cover needed.",
+    "zh": "测量含缠膜和突出部分的最大货堆，记录托盘面至货顶的高度，并说明开放下缘的位置；仅提供托盘名义尺寸可能不足。",
+    "es": "Mida la carga envuelta máxima, incluidos salientes, y altura desde plataforma hasta arriba. Indique dónde termina el borde abierto; las medidas nominales del palé pueden ser insuficientes."
+  },
+  "check": {
+    "en": "Fit the sample to the actual loaded equipment, operate the required access points and check clearance during handling. Record any place where the cover catches a fitting or obstructs normal access before approving production.",
+    "zh": "将样品套在实际装载设备上，操作所需接口并检查搬运余量；生产确认前记录罩体是否挂住突出件或阻碍正常操作。",
+    "es": "Instale la muestra en el equipo real cargado, opere los accesos y revise holguras durante el manejo. Registre enganches u obstrucciones antes de aprobar producción."
+  },
+  "scope": {
+    "en": "The specified cover encloses the top and four sides and remains open at the bottom. Pallet, load, coolant and separate base insulation are not included unless listed. Confirm the lower edge and handling clearance in the quotation.",
+    "zh": "约定罩体覆盖顶部和四侧，底部开放；托盘、货物、冰源及独立底部隔热材料未列明时不包含，报价中确认下缘位置与搬运余量。",
+    "es": "La funda cubre techo y cuatro lados y queda abierta abajo. Palé, carga, refrigerante y aislamiento de base aparte no se incluyen salvo indicación. Confirme borde inferior y holgura de manejo."
+  },
+  "construction": {
+    "en": "Define the reflective laminate, joins, binding and fastening positions around the actual equipment. Mark service openings and lower edges on a drawing; layer thickness and usable clearances are confirmed for the order.",
+    "zh": "围绕实物设备确认反射复合层、拼接、包边及固定位置，在图上标明操作口与下缘；材料厚度和可用余量按订单确认。",
+    "es": "Defina laminado, uniones, ribetes y fijaciones según el equipo real. Marque accesos y bordes inferiores en un plano; confirme espesor y holguras para el pedido."
+  },
+  "comparison": {
+    "slug": "foil-insulated-box-liners",
+    "kind": "product",
+    "reason": {
+      "en": "For individual shipping boxes, compare the liner format and its box-interior measurements.",
+      "zh": "按单个运输箱包装时，可比较箱内衬及箱内测量边界。",
+      "es": "Para cajas individuales, compare el revestimiento y las medidas interiores de caja."
+    }
+  },
+  "features": [
+    {
+      "title": {
+        "en": "Equipment fit",
+        "zh": "设备适配",
+        "es": "Ajuste al equipo"
+      },
+      "body": {
+        "en": "Measure the full equipment or wrapped load, including fixed projections.",
+        "zh": "测量设备或缠膜货堆的完整外廓，计入固定突出件。",
+        "es": "Mida el equipo o carga envuelta completos con salientes fijos."
+      }
+    },
+    {
+      "title": {
+        "en": "Operating access",
+        "zh": "操作接口",
+        "es": "Accesos operativos"
+      },
+      "body": {
+        "en": "Align openings and edges with the equipment access and handling route.",
+        "zh": "按设备操作口及搬运流程对齐开口与下缘。",
+        "es": "Alinee aberturas y bordes con accesos y manejo del equipo."
+      }
+    },
+    {
+      "title": {
+        "en": "Passive insulation",
+        "zh": "无源隔热",
+        "es": "Aislamiento pasivo"
+      },
+      "body": {
+        "en": "The cover does not heat or refrigerate the load; test the complete use conditions.",
+        "zh": "罩体不提供加热或制冷，需按完整使用条件测试。",
+        "es": "La funda no calienta ni refrigera la carga; ensaye las condiciones completas."
+      }
+    }
+  ],
+  "quote": {
+    "en": "For a reflective insulated pallet cover, measure the widest wrapped load, including any overhang. Give the height from the deck to the top of the load and say where the bottom edge of the cover should sit. Include the handover location, exposure time, quantity and destination so the quote reflects how the cover will be fitted.",
+    "zh": "反射式托盘罩需测量含缠膜与突出部分的货堆最大外廓，高度从托盘面量至货顶，并说明罩体下缘应停在哪里。提供交接位置、暴露时间、数量和目的地，使报价对应实际套装方式。",
+    "es": "Para una funda reflectante de palé, mida la carga envuelta más ancha con salientes y la altura desde plataforma hasta arriba. Indique dónde termina el borde inferior, lugar de entrega, exposición, cantidad y destino para cotizar el ajuste real."
+  },
+  "quoteLink": {
+    "path": "/guides/insulated-pallet-cover-overhang-installation-clearance/",
+    "label": {
+      "en": "Measure overhang and fitting clearance",
+      "zh": "测量突出部分与套装余量",
+      "es": "Medir salientes y holgura de colocación"
+    }
+  },
+  "intro": {
+    "en": "Five-sided covers for palletized goods, with a closed top, four sides and an open bottom.",
+    "zh": "用于整托货物包装的五面保温罩，覆盖顶部和四侧，底部开放，从货物上方套入。",
+    "es": "Fundas de cinco caras para mercancía paletizada, con techo cerrado, cuatro laterales y base abierta."
+  }
+}
