@@ -119,5 +119,5 @@ export default function App({path='/'}:{path?:string}){
    const anchor = event.target.closest('a')
    if (!anchor) return
    if (page.type === 'bag' && anchor.origin === window.location.origin && anchor.pathname === href('/contact/',lang) && new URL(anchor.href).searchParams.has('bag')) trackEnquiry('product_quote_click')
- }}><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}</main><Footer lang={lang}/><BackToTop lang={lang}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
+ }}><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}</main><Footer lang={lang}/><BackToTop lang={lang} pageUrl={`${brand.site}${href(page.type==='404'?'/':page.path,lang)}`}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
 }

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { tx, type Lang } from './data'
+import { brand, tx, type Lang } from './data'
 import './back-to-top.css'
 
-export default function BackToTop({ lang }: { lang: Lang }) {
+export default function BackToTop({ lang, pageUrl }: { lang: Lang; pageUrl: string }) {
   const [visible, setVisible] = useState(false)
   const label = tx('Back to top', '返回顶部', 'Volver arriba')[lang]
 
@@ -22,11 +22,23 @@ export default function BackToTop({ lang }: { lang: Lang }) {
     })
   }
 
-  return <button type="button" className="back-to-top" hidden={!visible}
+  const whatsappLabel = tx('Chat on WhatsApp (opens in a new tab)', '通过 WhatsApp 咨询（新标签页打开）', 'Consultar por WhatsApp (abre otra pestaña)')[lang]
+  const message = tx('Hello YUANEN, I would like a packaging quote for this page:', '您好，远恩，我想咨询此页面产品的包装报价：', 'Hola YUANEN, quisiera una cotización del embalaje de esta página:')[lang]
+  const whatsappUrl = `https://wa.me/${brand.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(`${message} ${pageUrl}`)}`
+
+  return <>
+    {brand.whatsapp && <a className="floating-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={whatsappLabel} title={whatsappLabel}>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M21 11.5a9 9 0 0 1-13.1 8L3 21l1.5-4.9A9 9 0 1 1 21 11.5Z" />
+        <path d="M8.1 6.9c-.5 0-1.2.7-1.2 1.8 0 2.7 4 6.7 6.8 6.7 1.1 0 1.8-.7 1.8-1.2 0-.3-1.7-1.3-2-1.3-.4 0-.7.8-1.1.8-.8 0-3.1-2.3-3.1-3.1 0-.4.8-.7.8-1.1 0-.3-1.1-2.6-2-2.6Z" />
+      </svg>
+    </a>}
+    <button type="button" className="back-to-top" hidden={!visible}
     aria-label={label} title={label} onClick={backToTop}>
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 21V3M5.5 9.5 12 3l6.5 6.5" />
     </svg>
   </button>
+  </>
 }

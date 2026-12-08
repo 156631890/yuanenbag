@@ -22,3 +22,28 @@
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+.floating-whatsapp {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right, 0px));
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  background: #128c4a;
+  color: white;
+  box-shadow: 0 3px 12px #102f4c26;
+}
+.floating-whatsapp:hover { background: #0d713b; color: white; }
+.floating-whatsapp:focus-visible, .back-to-top:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+body:has(.analytics-consent) .floating-whatsapp { display: none; }
+@media (max-width: 650px) {
+  .floating-whatsapp {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
