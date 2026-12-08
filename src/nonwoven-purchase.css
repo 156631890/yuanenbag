@@ -1,0 +1,15 @@
+.purchase-summary{margin:18px 0;color:var(--navy)}
+.purchase-summary dl{margin:0 0 8px;border-top:1px solid var(--line)}
+.purchase-summary dl>div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.55}
+.purchase-summary dt{color:var(--muted)}
+.purchase-summary dd{margin:0;font-weight:600}
+.purchase-summary>a{font-size:12px;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}
+.purchase-summary p{font-size:11px;line-height:1.65;margin:6px 0 0;color:var(--muted)}
+.enquiry-product-options{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:20px}
+.enquiry-product-options p,.enquiry-product-options small{font-size:12px;line-height:1.7;font-weight:400}
+.enquiry-product-options p{margin:0 0 16px}
+.enquiry-product-options small{display:block;color:var(--muted)}
+.enquiry-product-link{font-size:13px;text-decoration:underline}
+.enquiry-whatsapp{margin:18px 0 0}
+@media(max-width:650px){.product-intro:has(.purchase-summary) .lead{font-size:14px;line-height:1.7;margin-block:14px}.product-intro:has(.purchase-summary) h1{font-size:30px}.product-intro:has(.purchase-summary) .product-quick-contact{margin-top:16px}.purchase-summary dl>div{grid-template-columns:100px 1fr}.purchase-summary{margin-block:14px}}
+@media(max-width:650px){.product-intro:has(.purchase-summary) .product-quick-contact>.button{flex:1 1 0;padding-inline:12px;font-size:12px;gap:8px}}

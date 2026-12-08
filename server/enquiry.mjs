@@ -3,7 +3,7 @@ import nodemailer from 'nodemailer'
 
 const maxBytes = 24_000
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/
-const fields = { name: 80, email: 160, company: 140, bag: 120, style: 100, usage: 100, dimensions: 100, destination: 100, details: 3000 }
+const fields = { name: 80, email: 160, company: 140, bag: 120, style: 100, usage: 100, dimensions: 100, destination: 100, postalCode: 20, orderMethod: 20, stockSize: 80, bagColour: 80, details: 3000 }
 
 function validate(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null
@@ -15,6 +15,8 @@ function validate(body) {
     result[key] = value
   }
   if (!result.name || !emailPattern.test(result.email) || !/^[a-z0-9-]+$/.test(result.bag) || !result.destination || result.details.length < 10) return null
+  if (result.orderMethod && !['0','1','2'].includes(result.orderMethod)) return null
+  if (result.orderMethod) result.orderMethod = ['Stock bag + screen printing', 'Stock size + digital colour print', 'Fully custom production'][Number(result.orderMethod)]
   if (body.consent !== true || !['en', 'zh', 'es'].includes(body.lang) || body.website) return null
   const quantity = String(body.quantity ?? '')
   if (!/^\d{1,9}$/.test(quantity) || Number(quantity) < 1 || Number(quantity) > 100000000) return null

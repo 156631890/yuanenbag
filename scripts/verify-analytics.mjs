@@ -21,7 +21,7 @@ async function fixture({ hostname = 'yuanenbag.com', measurementId = id, noindex
     querySelector: selector => selector.includes('ga4-measurement-id') ? { content: measurementId } : noindex ? {} : null,
     createElement: () => ({}),
     head: { append: script => scripts.push(script) },
-    get cookie() { return `_ga=123; _ga_TEST123456=456; unrelated=kept` },
+    get cookie() { return `_ga=123; _ga_TEST123456=456; _gcl_aw=789; unrelated=kept` },
     set cookie(value) { cookies.push(value) },
   }
   const analytics = await import(`../src/analytics.ts?case=${caseNumber++}`)
@@ -86,7 +86,7 @@ try {
   click('https://wa.me/8618969717999?text=private')
   assert.equal(f.commands().filter(command => command[0] === 'event').length, eventCount)
   assert.equal(window[`ga-disable-${id}`], true)
-  assert.equal(f.cookies.length, 6)
+  assert.equal(f.cookies.length, 12)
   assert(f.cookies.every(cookie => !cookie.startsWith('unrelated=')))
   f.analytics.setAnalyticsChoice('granted')
   assert.equal(f.scripts.length, 1)
@@ -94,6 +94,33 @@ try {
   const remembered = await fixture({ saved: 'granted' })
   remembered.analytics.startAnalytics()
   assert.equal(remembered.scripts.length, 1)
+  // Old statistics consent must not silently enable ad storage or expose click IDs.
+  window.location.search = '?utm_source=google&utm_medium=cpc&utm_campaign=au_nonwoven&gclid=Test_Click-123&email=private@example.test&utm_content=private@example.test#private'
+  remembered.analytics.setAnalyticsChoice('granted')
+  assert.equal(remembered.commands().filter(c => c[0] === 'consent').at(-1)[2].ad_storage, 'denied')
+  assert(!JSON.stringify(remembered.commands()).includes('Test_Click-123'))
+  const beforeUpgradeViews = remembered.commands().filter(c => c[1] === 'page_view').length
+  remembered.analytics.setAnalyticsChoice('ads-granted')
+  const adConsent = remembered.commands().filter(c => c[0] === 'consent').at(-1)[2]
+  assert.equal(adConsent.ad_storage, 'granted')
+  assert.equal(adConsent.ad_user_data, 'granted')
+  assert.equal(adConsent.ad_personalization, 'denied')
+  const adsLocation = remembered.commands().filter(c => c[0] === 'config' && c[1] === 'AW-18619355184').at(-1)[2].page_location
+  assert.equal(adsLocation, 'https://yuanenbag.com/contact/?utm_source=google&utm_medium=cpc&utm_campaign=au_nonwoven&gclid=Test_Click-123')
+  assert(!JSON.stringify(remembered.commands()).includes('private'))
+  assert.equal(remembered.commands().filter(c => c[1] === 'page_view').length, beforeUpgradeViews)
+  assert.equal(remembered.scripts.length, 1, 'Consent changes must not load another Google tag')
+  remembered.analytics.setAnalyticsChoice('granted')
+  const downgraded = remembered.commands().filter(c => c[0] === 'config').slice(-2)
+  assert(downgraded.every(c => !c[2].page_location.includes('gclid')))
+  assert.equal(remembered.commands().filter(c => c[0] === 'consent').at(-1)[2].ad_storage, 'denied')
+  const savedAds = await fixture({ saved: 'ads-granted' })
+  savedAds.analytics.startAnalytics()
+  assert.equal(savedAds.commands().find(c => c[0] === 'consent')[2].ad_storage, 'granted')
+  savedAds.analytics.setAnalyticsChoice('denied')
+  const afterWithdrawal = savedAds.commands().filter(c => c[0] === 'event').length
+  savedAds.analytics.trackEnquiry('enquiry_sent')
+  assert.equal(savedAds.commands().filter(c => c[0] === 'event').length, afterWithdrawal)
   const blocked = await fixture({ blockedStorage: true })
   blocked.analytics.startAnalytics()
   assert.equal(blocked.scripts.length, 0)

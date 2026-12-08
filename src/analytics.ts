@@ -1,9 +1,9 @@
-export type AnalyticsChoice = 'granted' | 'denied'
+export type AnalyticsChoice = 'granted' | 'ads-granted' | 'denied'
 type AnalyticsWindow = Window & {
   dataLayer?: IArguments[]
   gtag?: (...args: unknown[]) => void
 }
-// A new choice is required because measurement now includes Google Ads.
+// Existing 'granted' choices permit statistics only. Ads cookies require a separate opt-in.
 const storageKey = 'yuanen-measurement-choice-v2'
 const adsId = 'AW-18619355184'
 const enquiryConversion = `${adsId}/OVe3COrf-cYdELCgs65F`
@@ -20,9 +20,23 @@ export function analyticsId() {
 export function analyticsChoice(): AnalyticsChoice | null {
   try {
     const saved = window.localStorage.getItem(storageKey)
-    choice = saved === 'granted' || saved === 'denied' ? saved : null
+    choice = saved === 'granted' || saved === 'ads-granted' || saved === 'denied' ? saved : null
   } catch { /* A denied storage permission must not interrupt the enquiry form. */ }
   return choice
+}
+function consentSettings() {
+  const ads = choice === 'ads-granted' ? 'granted' : 'denied'
+  return { analytics_storage: choice && choice !== 'denied' ? 'granted' : 'denied', ad_storage: ads, ad_user_data: ads, ad_personalization: 'denied' }
+}
+function clearMeasurementCookies(id: string, analytics: boolean) {
+  for (const cookie of document.cookie.split(';')) {
+    const name = cookie.split('=')[0].trim()
+    if ((analytics && (name === '_ga' || name === `_ga_${id.slice(2)}`)) || /^_gcl_/.test(name)) {
+      for (const domain of ['', '; Domain=yuanenbag.com', '; Domain=.yuanenbag.com']) {
+        document.cookie = `${name}=; Max-Age=0; Path=/${domain}; SameSite=Lax; Secure`
+      }
+    }
+  }
 }
 export function setAnalyticsChoice(value: AnalyticsChoice) {
   choice = value
@@ -30,38 +44,51 @@ export function setAnalyticsChoice(value: AnalyticsChoice) {
   const id = analyticsId()
   if (!id) return
   const win = window as AnalyticsWindow
-  Object.assign(win, { [`ga-disable-${id}`]: value !== 'granted' })
-  if (value === 'granted') startAnalytics()
-  else {
+  Object.assign(win, { [`ga-disable-${id}`]: value === 'denied' })
+  if (value !== 'ads-granted') clearMeasurementCookies(id, value === 'denied')
+  if (value === 'denied') {
     activeId = ''
-    win.gtag?.('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
-    for (const cookie of document.cookie.split(';')) {
-      const name = cookie.split('=')[0].trim()
-      if (name === '_ga' || name === `_ga_${id.slice(2)}`) {
-        for (const domain of ['', '; Domain=yuanenbag.com', '; Domain=.yuanenbag.com']) {
-          document.cookie = `${name}=; Max-Age=0; Path=/${domain}; SameSite=Lax; Secure`
-        }
-      }
-    }
+    win.gtag?.('consent', 'update', consentSettings())
+    win.gtag?.('set', 'page_location', safePageLocation())
+  } else if (activeId) {
+    win.gtag?.('consent', 'update', consentSettings())
+    win.gtag?.('set', 'page_location', safePageLocation())
+    // Update both destinations so an earlier consent choice cannot leave a stale URL.
+    for (const target of [id, adsId]) win.gtag?.('config', target, { page_location: safePageLocation(), send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+  } else startAnalytics()
+}
+// Never forward enquiry query values, fragments, free-text UTMs or arbitrary URLs.
+function safePageLocation() {
+  const page = new URL(`${window.location.origin}${window.location.pathname}`)
+  const query = new URLSearchParams(window.location.search)
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id']) {
+    const value = query.get(key)
+    if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) page.searchParams.set(key, value)
   }
+  if (choice === 'ads-granted') for (const key of ['gclid', 'gbraid', 'wbraid']) {
+    const value = query.get(key)
+    if (value && /^[a-zA-Z0-9_-]{1,256}$/.test(value)) page.searchParams.set(key, value)
+  }
+  return page.href
 }
 export function startAnalytics() {
   const id = analyticsId()
-  if (!id || analyticsChoice() !== 'granted' || activeId) return
+  const permission = analyticsChoice()
+  if (!id || !permission || permission === 'denied' || activeId) return
   const win = window as AnalyticsWindow
   activeId = id
   Object.assign(win, { [`ga-disable-${id}`]: false })
   win.dataLayer ||= []
   win.gtag ||= function (..._args: unknown[]) { win.dataLayer!.push(arguments) }
   const page = {
-    page_location: `${window.location.origin}${window.location.pathname}`,
+    page_location: safePageLocation(),
     page_title: document.title,
     page_referrer: safeReferrer(),
   }
   if (!initialized) {
     initialized = true
     document.addEventListener('click', trackWhatsAppClick, true)
-    win.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
+    win.gtag('consent', 'default', consentSettings())
     win.gtag('set', 'ads_data_redaction', true)
     win.gtag('set', page)
     win.gtag('js', new Date())
@@ -72,7 +99,10 @@ export function startAnalytics() {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`
     script.referrerPolicy = 'origin'
     document.head.append(script)
-  } else win.gtag('consent', 'update', { analytics_storage: 'granted' })
+  } else {
+    win.gtag('consent', 'update', consentSettings())
+    for (const target of [id, adsId]) win.gtag('config', target, { ...page, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false })
+  }
   win.gtag('event', 'page_view', { ...page, send_to: id })
 }
 function safeReferrer() {
@@ -82,7 +112,7 @@ const enquiryEvents = ['enquiry_sent', 'enquiry_draft_prepared', 'enquiry_brief_
   'product_quote_click', 'enquiry_form_start', 'enquiry_whatsapp_open'] as const
 
 export function trackEnquiry(event: typeof enquiryEvents[number]) {
-  if (!activeId || choice !== 'granted') return
+  if (!activeId || !choice || choice === 'denied') return
   if (!enquiryEvents.includes(event)) return
   // Only the action is recorded. No form values, mailto link or generated brief.
   const win = window as AnalyticsWindow

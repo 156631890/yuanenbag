@@ -50,3 +50,5 @@ export const ExpandedIceGuide = lazy(() => import('./ExpandedIceGuide'))
 export const WineBagSections = lazy(() => import('./WineBagSections'))
 
 export const TrolleyBagSections = lazy(() => import('./TrolleyBagSections'))
+
+export const NonwovenPurchaseSummary = lazy(() => import('./NonwovenPurchaseSummary'))
