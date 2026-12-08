@@ -19270,5 +19270,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-08/lining-flex-scope.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/53e313c9591d-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/168cee95ba51-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/5f0142af1a52-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/3275628c8e77-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/6a994275b1b8-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/41c62d5e6661-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/31bd466032f5-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-08/lining-flap-bend.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/6fc4115bda96-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/c6f4d86b0205-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/4ae10823f470-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/766b604e155e-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/c999b0338ec2-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/01df787b7fb9-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/131033f49b1e-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

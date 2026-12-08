@@ -1028,6 +1028,21 @@
   },
   {
     "kind": "guide",
+    "slug": "insulated-bag-lining-flex-report-scope",
+    "publishedAt": "2026-12-08",
+    "title": {
+      "en": "Match Lining Flex Reports to the Bag You Are Buying",
+      "zh": "保温袋内衬耐挠曲报告，要对应实际采购结构",
+      "es": "Vincule el informe de flexión del forro con la bolsa que compra"
+    },
+    "description": {
+      "en": "Separate film conditioning, post-flex evaluation and finished-bag handling before accepting a lining durability claim for an insulated catering bag.",
+      "zh": "验收餐盘保温包内衬耐折说法前，分开核对薄膜调理、调理后评估和整袋操作，并记录改样与复验条件。",
+      "es": "Distinga acondicionamiento de película, evaluación posterior y manejo de la bolsa antes de aceptar una afirmación de durabilidad del forro."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "insulated-bag-odor-review-record",
     "publishedAt": "2026-11-02",
     "updatedAt": "2026-11-13",
