@@ -19406,5 +19406,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/catering-bag-vehicle-opening.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/5499358f5d6b-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/b8e81802397c-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/a8fac9d2a6fa-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/18abc3acbac3-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/bf0eb6f0c18e-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/c50a125b551d-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/24c1871972cc-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/catering-bag-withdrawal-space.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/e6792b37c55a-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/b8f3d037c8fa-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/0ecef4d52f4a-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/5078b47d75a5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/ec545671dcfc-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/2cb0246e0993-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/d2e10f9680b3-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

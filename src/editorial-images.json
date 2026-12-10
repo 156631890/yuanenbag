@@ -127,6 +127,14 @@
       "es": "Bolsa azul marino apoyada completamente sobre un carro de acero con ruedas y manillar visibles"
     }
   },
+  "catering-bag-vehicle-access": {
+    "file": "images/catering-bag-vehicle-opening.webp",
+    "alt": {
+      "en": "A closed navy catering carrier inside an open van with a measuring stick held across the rear opening",
+      "zh": "开放车厢内的闭合海军蓝餐盘包，上方横持测量杆对照后门开口",
+      "es": "Una bolsa azul marino cerrada dentro de una furgoneta abierta y una regla sostenida sobre la abertura trasera"
+    }
+  },
   "catering-tray-corner-lining-contact": {
     "file": "images/editorial/2026-10-30-cover-repairs/catering-tray-corner-lining-contact.webp",
     "alt": {

@@ -250,6 +250,21 @@
   },
   {
     "kind": "guide",
+    "slug": "catering-bag-vehicle-access",
+    "publishedAt": "2026-12-10",
+    "title": {
+      "en": "Will the loaded catering bag fit the delivery route?",
+      "zh": "装好餐盘的配送袋，能通过整条搬运路线吗？",
+      "es": "¿Cabe la bolsa de catering cargada en todo el recorrido?"
+    },
+    "description": {
+      "en": "Check a loaded catering bag against vehicle openings, hand clearance and front-panel withdrawal space. Use sample observations to choose a format or change the route.",
+      "zh": "将装载后的餐盘袋与车辆入口、手部净空和前开取盘空间逐项核对，用样品演练决定改袋型还是调整路线。",
+      "es": "Compare la bolsa de catering cargada con la entrada del vehículo, el espacio para las manos y la extracción frontal. Decida el formato mediante un ensayo."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "catering-tray-corner-lining-contact",
     "publishedAt": "2026-10-19",
     "updatedAt": "2026-11-12",

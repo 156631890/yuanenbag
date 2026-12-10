@@ -14,6 +14,8 @@ const standardized = JSON.parse(await readFile('src/standardized-product-images.
 const sources = [
   "images/henkel-bopfingen-carton-bond.webp",
   "images/catering-bag-fleet-states.webp",
+  "images/catering-bag-vehicle-opening.webp",
+  "images/catering-bag-withdrawal-space.webp",
   "images/editorial/2026-12-08/lining-flex-scope.webp",
   "images/editorial/2026-12-08/lining-flap-bend.webp",
   "images/editorial/2026-12-05/pizza-box-flat-blanks-closed-sample.webp",
