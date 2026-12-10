@@ -19338,5 +19338,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/henkel-bopfingen-carton-bond.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/ecc24c9406a7-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/7830af0290e9-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/c38881bae992-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/2c93e1cf1c94-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/4f53313396f2-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/b62f6dc3a837-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/a7ad3f60ac48-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

@@ -807,6 +807,21 @@
   },
   {
     "kind": "industry",
+    "slug": "henkel-bopfingen-packaging-hot-melt-expansion",
+    "publishedAt": "2026-12-10",
+    "title": {
+      "en": "Henkel expands Bopfingen capacity for carton-sealing hot melts",
+      "zh": "Henkel扩建Bopfingen封箱热熔胶产能",
+      "es": "Henkel amplía la capacidad de termofusibles para cerrar cajas en Bopfingen"
+    },
+    "description": {
+      "en": "Henkel’s December 2 announcement concerns non-PSA carton-sealing adhesives. Buyers still need grade, destination and delivery confirmation before changing supply plans.",
+      "zh": "Henkel 12月2日公告涉及非压敏封箱热熔胶。买家调整供应计划前，仍需确认具体牌号、目的地和交付条件。",
+      "es": "El anuncio de Henkel del 2 de diciembre se refiere a adhesivos no sensibles a la presión para cajas. Confirme grado, destino y entrega antes de cambiar el suministro."
+    }
+  },
+  {
+    "kind": "industry",
     "slug": "henkel-wwf-packaging-circularity-partnership",
     "publishedAt": "2026-11-27",
     "title": {
