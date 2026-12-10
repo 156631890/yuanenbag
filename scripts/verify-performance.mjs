@@ -29,7 +29,7 @@ for (const article of seoAudit.editorialArticles) {
 for (const file of imageCandidates) {
   assert(!entry.includes(file), 'The initial script must reuse page image attributes instead of embedding the global image manifest.')
 }
-const routeModules = ['src/TrolleyBagSections.tsx','src/WineBagSections.tsx','src/DrumCoverSections.tsx','src/IBCCoverSections.tsx','src/CageCoverSections.tsx','src/BubbleRollSections.tsx','src/PalletCoverSections.tsx','src/InsulationRollSections.tsx','src/CatalogBrowser.tsx','src/Enquiry.tsx','src/ProductSections.tsx','src/ExpandedOrderGuide.tsx','src/ExpandedComparisonGuide.tsx','src/ExpandedIceGuide.tsx']
+const routeModules = ['src/ContainerLinerSections.tsx','src/TrolleyBagSections.tsx','src/WineBagSections.tsx','src/DrumCoverSections.tsx','src/IBCCoverSections.tsx','src/CageCoverSections.tsx','src/BubbleRollSections.tsx','src/PalletCoverSections.tsx','src/InsulationRollSections.tsx','src/CatalogBrowser.tsx','src/Enquiry.tsx','src/ProductSections.tsx','src/ExpandedOrderGuide.tsx','src/ExpandedComparisonGuide.tsx','src/ExpandedIceGuide.tsx']
 for (const key of routeModules) {
   assert(manifest[key]?.isDynamicEntry, `Missing separate page module: ${key}`)
   assert.notEqual(manifest[key].file, manifest['index.html'].file)
@@ -62,7 +62,8 @@ for (const path of [...paths,...notFoundPaths]) {
     const bodyModule = manifest[`src/articles/${candidate.slug}.ts`].file
     assert.equal([...initialScripts].some(source => source.endsWith(`/${bodyModule}`)), candidate === article, `Incorrect article body preload: ${path} (${candidate.slug})`)
   }
-  const needed = path.endsWith('/products/') ? 'src/CatalogBrowser.tsx'
+  const needed = path.endsWith('/products/insulated-shipping-container-liners/') ? 'src/ContainerLinerSections.tsx'
+    : path.endsWith('/products/') ? 'src/CatalogBrowser.tsx'
     : path.endsWith('/products/insulated-pallet-covers/') ? 'src/PalletCoverSections.tsx'
     : path.endsWith('/products/insulated-shopping-trolley-bags/') ? 'src/TrolleyBagSections.tsx'
     : path.endsWith('/products/insulated-wine-bags/') ? 'src/WineBagSections.tsx'

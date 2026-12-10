@@ -19474,5 +19474,243 @@
         "width": 1200
       }
     ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/01.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/9493662676db-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/ae7ea3717412-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/449a37975393-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/39d7ddabd411-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/d8cba3f2497d-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/c9f5da16c914-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/08c436ca0899-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/02.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/4ec583bf03e6-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/c51d054e6f84-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/7b54205d466f-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/45be8883c812-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/aa4d78dbd04d-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/80966810b028-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/81f3ec5509ae-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/03.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/48a277c42474-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/76be689e3d7c-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/6995a25a6f14-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/9a79f88a23ef-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/e0fe8112c486-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/37da4aa7db7e-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/7ee50d5c4057-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/04.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/fd0c15bc2e5f-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/cb2d08239fda-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/e8201de7cb52-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/bf3798ce78bd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/8146a9111011-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/458ae291f117-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/8058bf64c7f9-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/05.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/1b1828ebe576-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/7b19ccb0b608-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/6645d1a2249a-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/a34b598ca731-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/cc56831b7c9d-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/42e7f1f6a381-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/47024223f2fd-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/06.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/1bc782787493-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/5881450b96bb-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/53d152f6a078-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/382e66f7ec2c-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/4807a514bd5e-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/4db8a7c188b7-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/78eb82591c3f-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/products/standardized/insulated-shipping-container-liners/07.webp": {
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "file": "images/responsive/b7e28019a4e0-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/ede6c58f666b-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/0f88acfab6ab-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/98f05783f314-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/089abf5c959e-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/76cac407c45c-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/83bec787c4ba-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

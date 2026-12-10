@@ -18,6 +18,8 @@ export const productMaterials = [
 ] as const
 // Product form, material and use are separate axes. New active products require an explicit entry.
 export const productClassifications:Record<string,{family:ProductFamily;material:string}> = {
+ // NP20: suspended container liner; outer composition pending sample.
+ "insulated-shipping-container-liners": {family:"liners-covers",material:"to-confirm"},
  "insulated-shopping-trolley-bags": {family:"coolers",material:"nonwoven-faced"},
  "insulated-wine-bags": {family:"coolers",material:"nonwoven-faced"},
  "insulated-drum-covers":{family:"liners-covers",material:"foil-faced"},

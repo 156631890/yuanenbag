@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dimensions",
+    "title": {
+      "en": "Container fit & dimensions",
+      "zh": "箱体适配与尺寸",
+      "es": "Ajuste y medidas"
+    },
+    "heading": {
+      "en": "Measure the clear interior and fixing points",
+      "zh": "测净空间，也测固定点",
+      "es": "Mida el interior y las fijaciones"
+    },
+    "body": {
+      "zh": "先确认箱型及实测内长、内宽、内高，再提供固定点位置、门口净空和货物装载图。标称箱型不能代替测量。 L 从后端内壁测至闭门平面，W 测两侧内壁之间，H 从地板测至最低顶部障碍物。安装后另核对货物可用净空间，图片不代表标准尺寸。",
+      "en": "Provide the container type, measured internal length, width and height, attachment-point locations, clear door opening and loading layout. Nominal container size is not a substitute for measurement. Record L from the inside rear wall to the closed door plane, W between the side walls and H from the floor to the lowest roof obstruction. Measure usable cargo space separately after installation; the image provides no standard dimensions.",
+      "es": "Indique el tipo de contenedor, su largo, ancho y alto interiores medidos, la ubicación de los puntos de fijación, el hueco libre de entrada y la distribución de la carga. El tamaño nominal no sustituye la medición. Mida L desde la pared interior del fondo al plano de puerta cerrada, W entre paredes y H desde el suelo al obstáculo superior más bajo. Verifique aparte el espacio útil tras instalar; la imagen no fija medidas."
+    },
+    "image": 4,
+    "caption": {
+      "en": "L / W / H refer to the container clear interior, not the liner cutting dimensions.",
+      "zh": "L / W / H 指箱内净空间，不是内衬裁切尺寸。",
+      "es": "L / W / H indican el interior libre, no las medidas de corte."
+    }
+  },
+  {
+    "id": "applications",
+    "title": {
+      "en": "Cargo & loading access",
+      "zh": "货物与装卸空间",
+      "es": "Carga y acceso"
+    },
+    "heading": {
+      "en": "Keep the handling route clear",
+      "zh": "为装卸保留完整通道",
+      "es": "Mantenga libre la ruta de carga"
+    },
+    "body": {
+      "en": "For packaged goods moved as a full container load, first check pallet positions, protruding edges and the door opening. Secure the raised curtain outside the handling path; keep packages from dragging or pushing against the side panels. Cargo restraint is a separate system: suspension straps support the liner, not the freight.",
+      "zh": "整箱运输包装货物时，先核对托盘位置、突出边缘和门口尺寸。卷起门帘应固定在装卸通道之外，避免包装擦碰或挤压内衬侧面。货物系固另行安排：悬挂带承托内衬，不承担货物固定。",
+      "es": "Para mercancía embalada en carga completa, revise palés, salientes y entrada. Sujete la cortina recogida fuera de la ruta y evite rozar o presionar los paneles. La sujeción de la mercancía es independiente: las cintas sostienen el revestimiento, no la carga."
+    },
+    "image": 6,
+    "caption": {
+      "en": "Generic packaged cargo illustrates clearance only; quantities and loads are not ratings.",
+      "zh": "通用包装货物仅说明空间关系，数量与装载不代表额定能力。",
+      "es": "La carga genérica ilustra holguras, no capacidad nominal."
+    }
+  },
+  {
+    "id": "materials",
+    "title": {
+      "en": "Panels, seams & door curtain",
+      "zh": "材料、拼缝与门帘",
+      "es": "Paneles, uniones y cortina"
+    },
+    "heading": {
+      "en": "Confirm the complete laminate and opening",
+      "zh": "确认完整复合层与开合",
+      "es": "Confirme el laminado y la apertura"
+    },
+    "body": {
+      "en": "The illustration uses a silver reflective flexible composite with reinforced dark edges and a roll-up entrance curtain. The curtain opens along both side edges; its lower edge remains above the container floor in this open-bottom version. Agree laminate composition, thickness, seam method and closure with the sample. Appearance alone establishes no barrier, fire or thermal rating.",
+      "zh": "图示采用银色反射面柔性复合材料、深色加强边与上卷门帘。门帘沿两侧开启，本版开放底部，下缘位于箱内地板上方。复合层组成、厚度、拼缝方式及封口通过样品确认；外观不证明阻隔、防火或温控等级。",
+      "es": "La ilustración muestra un compuesto reflectante flexible, bordes oscuros reforzados y cortina enrollable. Se abre por ambos laterales y termina sobre el suelo en esta versión de base abierta. Confirme capas, espesor, uniones y cierre con la muestra; el aspecto no demuestra prestaciones térmicas, de barrera o de fuego."
+    },
+    "image": 2,
+    "caption": {
+      "en": "A closed curtain is not a hermetic seal; this version leaves the floor exposed.",
+      "zh": "闭合门帘不等于气密密封，本版保留裸露箱底。",
+      "es": "Cerrar la cortina no crea un sello hermético; el suelo queda expuesto."
+    }
+  },
+  {
+    "id": "features",
+    "title": {
+      "en": "Suspension & lower edge",
+      "zh": "悬挂连接与底部边界",
+      "es": "Suspensión y borde inferior"
+    },
+    "heading": {
+      "en": "Separate liner support from cargo support",
+      "zh": "内衬悬挂与货物承托分开",
+      "es": "Separe suspensión y apoyo de carga"
+    },
+    "body": {
+      "zh": "先核对可用固定点及其允许用途，再连接内衬加强边上的悬挂带。门帘应能完整开启并固定在装卸路径之外；关闭后不得夹入集装箱门封。固定件和连接方式按箱况及样品确认。 底部结构与装卸设备共同确认。未确认的软内衬不得直接作为叉车行驶面；托盘、货物及叉车载荷由集装箱地板承担。",
+      "en": "Confirm permitted attachment points before connecting suspension straps at reinforced liner edges. Secure the open curtain clear of the handling route; the closed curtain must stay clear of the container door seal. Hardware and attachment details depend on the container and approved sample. Confirm the floor arrangement with the handling equipment. Do not drive a forklift directly on an unverified soft liner. The container floor supports pallets, cargo and handling loads.",
+      "es": "Confirme los puntos de fijación permitidos antes de conectar las cintas a los bordes reforzados. Sujete la cortina abierta fuera de la ruta de carga; al cerrarla, manténgala alejada de la junta de la puerta. Los accesorios y las uniones se definen según el contenedor y la muestra aprobada. Confirme la configuración del suelo con el equipo de manipulación. No circule con una carretilla elevadora directamente sobre un revestimiento flexible sin verificar. El suelo del contenedor soporta los palés, la mercancía y las cargas de manipulación."
+    },
+    "image": 3,
+    "caption": {
+      "en": "Illustrated connection geometry requires a sample check against permitted container fixing points.",
+      "zh": "图示连接关系须对照实际箱体允许使用的固定点进行样品核对。",
+      "es": "La fijación ilustrada requiere comprobación con los puntos permitidos del contenedor."
+    }
+  }
+]

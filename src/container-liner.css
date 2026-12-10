@@ -1,0 +1,1 @@
+.container-liner-specification .detail-columns:has(.product-editorial-figure){grid-template-columns:var(--product-body-columns);gap:var(--product-body-gap);align-items:start}

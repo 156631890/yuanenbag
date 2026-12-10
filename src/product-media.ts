@@ -1,3 +1,4 @@
+import { containerLiner, containerLinerImages } from './container-liner-product'
 import { trolleyBag, trolleyImages } from './trolley-product'
 import { wineBag, wineImages } from './wine-product'
 import { drumCover, drumCoverImages } from './drum-cover-product'
@@ -23,6 +24,7 @@ export const isMeasurementPhoto=(file:string)=>foilMeasurementImages.includes(fi
 const sampleImage=(file:string):ProductImage=>({file,kind:isMeasurementPhoto(file)?'measurement':'photograph'})
 // Accepted product visualizations go here after comparison with the catalog source.
 export const productPresentations: Record<string, string> = {
+ [containerLiner.slug]:containerLinerImages[0].file,
  [trolleyBag.slug]:trolleyImages[0].file,
  [wineBag.slug]:wineImages[0].file,
  [insulationRoll.slug]:insulationRollImages[0].file,
@@ -58,6 +60,7 @@ export const productPresentations: Record<string, string> = {
 }
 const detailImages = new Set(['404','405','407','446','449','450','451','495','496','497','498','534','538','539','540','541'])
 export function productImages(bag: Bag): ProductImage[] {
+ if(bag.slug===containerLiner.slug)return containerLinerImages
  if(bag.slug===trolleyBag.slug)return trolleyImages
  if(bag.slug===wineBag.slug)return wineImages
  if(bag.slug===drumCover.slug)return drumCoverImages

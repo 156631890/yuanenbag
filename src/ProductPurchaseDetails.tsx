@@ -17,6 +17,6 @@ export default function ProductPurchaseDetails({ bag, lang }: { bag: Bag; lang: 
       <article><h3>{t('What the quotation covers', '报价包含什么', 'Qué cubre la cotización')}</h3><p>{profile.scope[lang]}</p></article>
       <article><h3>{t('Before approving production', '确认生产前怎么检查', 'Antes de aprobar producción')}</h3><p>{profile.check[lang]}</p></article>
     </div>
-    <div className="purchase-comparison"><h3>{t('Check the format before comparing prices', '比较价格前先核对袋型', 'Revise el formato antes de comparar precios')}</h3><p>{profile.comparison.reason[lang]} {alternative && <a className="text-link" href={href(alternativePath, lang)}>{alternative}</a>}</p></div>
+    <div className="purchase-comparison"><h3>{t('Check the format before comparing prices', '比较价格前先核对产品结构', 'Revise el formato antes de comparar precios')}</h3><p>{profile.comparison.reason[lang]} {alternative && <a className="text-link" href={href(alternativePath, lang)}>{alternative}</a>}</p></div>
   </section>
 }

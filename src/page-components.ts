@@ -57,3 +57,4 @@ export const ProductPurchaseSummary = lazy(() => import('./ProductPurchaseSummar
 export const ProductPurchaseDetails = lazy(() => import('./ProductPurchaseDetails'))
 
 export const Privacy = lazy(() => import('./Privacy'))
+export const ContainerLinerSections = lazy(() => import('./ContainerLinerSections'))

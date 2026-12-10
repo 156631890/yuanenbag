@@ -53,3 +53,4 @@ export { default as ProductPurchaseSummary } from './ProductPurchaseSummary'
 export { default as ProductPurchaseDetails } from './ProductPurchaseDetails'
 
 export { default as Privacy } from './Privacy'
+export { default as ContainerLinerSections } from './ContainerLinerSections'
