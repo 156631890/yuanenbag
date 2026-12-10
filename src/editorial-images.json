@@ -103,6 +103,14 @@
       "es": "Manos con guantes separan cartones de bebidas junto a una bandeja de tapones"
     }
   },
+  "catering-bag-fleet-quantity": {
+    "file": "images/catering-bag-fleet-states.webp",
+    "alt": {
+      "en": "An empty navy front-opening carrier and a closed matching carrier on separate metal tables",
+      "zh": "空置前开式海军蓝配送包与同款闭合包，分别放在两张金属台上",
+      "es": "Una bolsa azul marino frontal vacía y otra igual cerrada en mesas metálicas separadas"
+    }
+  },
   "catering-bag-front-opening-tray-fit": {
     "file": "images/editorial/2026-11-10-batch02/catering-level-entry-cover.webp",
     "alt": {

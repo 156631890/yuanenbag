@@ -203,6 +203,21 @@
   },
   {
     "kind": "guide",
+    "slug": "catering-bag-fleet-quantity",
+    "publishedAt": "2026-12-10",
+    "title": {
+      "en": "How many catering delivery bags does a shift need?",
+      "zh": "一个班次需要采购多少餐盘配送袋？",
+      "es": "¿Cuántas bolsas de catering necesita un turno?"
+    },
+    "description": {
+      "en": "Calculate catering bag quantities from overlapping loading, delivery and return-to-service periods. Use sample observations to compare extra stock with a revised workflow.",
+      "zh": "按装载、配送和回收后重新放行的重叠时段核算餐盘配送袋数量，用样品记录判断应加购还是先调整周转流程。",
+      "es": "Calcule las bolsas de catering por los periodos superpuestos de carga, reparto y puesta de nuevo en servicio. Compare compras adicionales y cambios de proceso."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "catering-bag-front-opening-tray-fit",
     "publishedAt": "2026-10-12",
     "updatedAt": "2026-11-10",

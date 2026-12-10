@@ -19372,5 +19372,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/catering-bag-fleet-states.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/43b7b43be7c7-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/30dcfefb4af1-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/d0d250b94182-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/e098f905f9ee-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/789be1133ca6-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/7e71e0268400-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/8d1f6a934c9b-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
