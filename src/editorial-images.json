@@ -543,6 +543,14 @@
       "es": "Mano apuntando un termómetro infrarrojo al panel frontal cerrado de una bolsa azul marino"
     }
   },
+  "insulated-bag-inspection-lot-sampling": {
+    "file": "images/insulated-mailer-lot-sample-identity.webp",
+    "alt": {
+      "en": "Two open cartons hold silver pouches, with one pouch and blank cards placed on the table",
+      "zh": "两个敞口纸箱装有银色袋，桌上另放一只袋与空白卡片",
+      "es": "Dos cajas abiertas contienen sobres plateados, con un sobre y tarjetas en blanco sobre la mesa"
+    }
+  },
   "insulated-bag-lining-flex-report-scope": {
     "file": "images/editorial/2026-12-08/lining-flex-scope.webp",
     "alt": {

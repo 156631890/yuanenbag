@@ -1073,6 +1073,21 @@
   },
   {
     "kind": "guide",
+    "slug": "insulated-bag-inspection-lot-sampling",
+    "publishedAt": "2026-12-11",
+    "title": {
+      "en": "Define the inspection lot before sampling a mixed insulated-bag order",
+      "zh": "混合保温袋订单，先划分验收批再抽样",
+      "es": "Defina el lote de inspección antes de muestrear un pedido mixto de bolsas térmicas"
+    },
+    "description": {
+      "en": "Map bag revisions to cartons, agree which units form each inspection lot and make selected units accessible before applying an agreed acceptance sampling plan.",
+      "zh": "先把袋款版本与外箱对应，约定哪些货组成一个验收批，并确保被抽中的单位可取到，再执行约定的抽样方案。",
+      "es": "Relacione revisiones y cajas, acuerde qué unidades forman cada lote y asegure el acceso a las unidades seleccionadas antes de aplicar el plan de muestreo."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "insulated-bag-lining-flex-report-scope",
     "publishedAt": "2026-12-08",
     "title": {

@@ -19814,5 +19814,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/insulated-mailer-lot-sample-identity.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/91f29420c763-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/bc7c43706392-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/1b1ee636e685-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/62d0615c5471-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/68efd3bd30c8-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/f2c957af53a5-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/6f39fa3cbe49-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
