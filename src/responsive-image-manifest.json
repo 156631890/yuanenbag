@@ -19848,5 +19848,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/pallet-rfid-covered-read-position.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/b1e39fc5ea48-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/bdd535d671fd-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/0b42d8f75aba-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/bd2c8f022a8e-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/ffcda954d5cb-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/1c0ef3f5adc8-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/7a0d3bbbd75e-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/pallet-rfid-tag-before-cover.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/5d24bbd43bc3-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/9d6961840b63-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/5ae32a845f0d-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/ff4025144e2c-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/90fe9ccb8002-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/de5496ff5ed0-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/6c15d059286e-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

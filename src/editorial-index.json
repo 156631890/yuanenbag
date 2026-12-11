@@ -1621,6 +1621,21 @@
   },
   {
     "kind": "guide",
+    "slug": "pallet-cover-rfid-read-trial",
+    "publishedAt": "2026-12-11",
+    "title": {
+      "en": "Trial RFID reading with the pallet cover fully fitted",
+      "zh": "托盘保温罩装好后，再验 RFID 读取",
+      "es": "Pruebe la lectura RFID con la funda del palé colocada"
+    },
+    "description": {
+      "en": "Compare identified tags with the hood off and on, control the read zone and choose the next change from missing or unexpected IDs rather than a scanner beep.",
+      "zh": "对照装罩前后的已知标签，控制读取区域，根据漏读或多读的身份决定下一步调整，不以一声提示音判断通过。",
+      "es": "Compare etiquetas identificadas con y sin funda, controle la zona y decida los cambios según identificadores ausentes o inesperados, no por un pitido."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "pallet-cover-trial-temperature-humidity-wetness",
     "publishedAt": "2026-11-21",
     "title": {

@@ -413,6 +413,10 @@
   },
   {
     "kind": "guide",
+    "slug": "pallet-cover-rfid-read-trial"
+  },
+  {
+    "kind": "guide",
     "slug": "pallet-cover-trial-temperature-humidity-wetness"
   },
   {

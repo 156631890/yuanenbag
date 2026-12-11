@@ -823,6 +823,14 @@
       "es": "Dos trabajadores revisan una carpeta junto a una carga cubierta de plata sobre un palé de madera."
     }
   },
+  "pallet-cover-rfid-read-trial": {
+    "file": "images/pallet-rfid-covered-read-position.webp",
+    "alt": {
+      "en": "A handheld reader points toward a silver-covered pallet inside a marked floor position",
+      "zh": "手持读写器朝向地面标记范围内的银色罩托盘",
+      "es": "Un lector manual apunta a un palé cubierto de plata dentro de una posición marcada"
+    }
+  },
   "pallet-cover-trial-temperature-humidity-wetness": {
     "file": "images/editorial/2026-11-21/pallet-trial.webp",
     "alt": {
