@@ -711,6 +711,14 @@
       "es": "Dos bandejas marrones de cartón ondulado apiladas, con manzanas arriba, junto a una bandeja vacía"
     }
   },
+  "mondi-pp-spouted-pouch-retort-range": {
+    "file": "images/spouted-pouch-configuration-review.webp",
+    "alt": {
+      "en": "Two plain pouches with white caps, one centred and one at an upper corner",
+      "zh": "两只素色袋配白色盖，一只位于顶部中央，另一只位于上角",
+      "es": "Dos bolsas lisas con tapones blancos, uno central y otro en una esquina superior"
+    }
+  },
   "multi-stop-delivery-bag-opening-trial": {
     "file": "images/editorial/2026-10-30-cover-repairs/multi-stop-delivery-bag-opening-trial.webp",
     "alt": {

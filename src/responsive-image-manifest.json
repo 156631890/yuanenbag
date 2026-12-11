@@ -19746,5 +19746,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/spouted-pouch-configuration-review.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/5b6e52172e4d-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/4c2a767c509f-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/73745426050a-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/d4970899ab1f-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/708e3e5574a2-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/cc0a3ed04a6a-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/59e306de9d04-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

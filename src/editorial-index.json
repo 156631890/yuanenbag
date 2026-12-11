@@ -1403,6 +1403,21 @@
     }
   },
   {
+    "kind": "industry",
+    "slug": "mondi-pp-spouted-pouch-retort-range",
+    "publishedAt": "2026-12-11",
+    "title": {
+      "en": "Mondi adds a PP retort option to its SpoutedPouch range",
+      "zh": "Mondi 吸嘴袋系列新增 PP 蒸煮选项",
+      "es": "Mondi añade una opción de PP para retorta a SpoutedPouch"
+    },
+    "description": {
+      "en": "Mondi’s December 10 announcement separates PE hot-fill and PP retort options. Match the quoted pouch to the process and check supply and recycling conditions.",
+      "zh": "Mondi 12月10日公告区分 PE 热灌装与 PP 蒸煮选项。采购需让报价袋型对应实际工艺，并核对供货与回收条件。",
+      "es": "El anuncio del 10 de diciembre distingue PE para llenado en caliente y PP para retorta. Vincule la oferta al proceso y compruebe suministro y reciclaje."
+    }
+  },
+  {
     "kind": "guide",
     "slug": "multi-stop-delivery-bag-opening-trial",
     "publishedAt": "2026-10-16",
