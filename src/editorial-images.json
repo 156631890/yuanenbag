@@ -791,6 +791,14 @@
       "es": "Operaria junto a cajas expuestas sobre un palé y cubierta plateada retirada sobre una mesa"
     }
   },
+  "pallet-cover-logistic-label-access": {
+    "file": "images/pallet-cover-label-position.webp",
+    "alt": {
+      "en": "A hand holds a blank white card against a silver hood on a wooden pallet",
+      "zh": "一只手将空白白卡贴近木托盘上银色罩体的外侧",
+      "es": "Una mano sostiene una tarjeta blanca junto a una funda plateada sobre un palé de madera"
+    }
+  },
   "pallet-cover-removal-point-air-cargo-handover": {
     "file": "images/editorial/2026-11-23/pallet-handover-record.webp",
     "alt": {

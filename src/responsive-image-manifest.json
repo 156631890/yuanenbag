@@ -19712,5 +19712,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/pallet-cover-label-position.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/bcc2ba686022-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/31f6f0e16721-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/b28a7d390f32-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/3050ecc33102-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/52c9aa2e2eea-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/20787aece7ee-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/89d0ccb318d9-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

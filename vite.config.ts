@@ -12,7 +12,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
           // Article loaders carry every chunk URL. Keep those private asset names short
           // as the archive grows; public article routes retain their descriptive slugs.
           chunkFileNames: chunk => chunk.facadeModuleId?.includes('/src/articles/')
-            ? 'assets/article-[hash].js'
+            ? 'assets/a-[hash].js'
             : 'assets/[name]-[hash].js',
           codeSplitting: {
             groups: [{

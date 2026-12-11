@@ -1561,6 +1561,21 @@
   },
   {
     "kind": "guide",
+    "slug": "pallet-cover-logistic-label-access",
+    "publishedAt": "2026-12-11",
+    "title": {
+      "en": "Keep the right pallet label readable after fitting the cover",
+      "zh": "托盘罩装好后，要能读到正确的货运标签",
+      "es": "Mantenga legible la etiqueta correcta al colocar la funda del palé"
+    },
+    "description": {
+      "en": "Trial label access on a fitted pallet cover, compare actual scan data with the shipment, and separate position changes from proposed windows and label replacement.",
+      "zh": "在套好的托盘罩上验样标签位置，核对实际扫码数据与货运单元，并区分移位、拟定窗口和换标所需的修改。",
+      "es": "Pruebe el acceso a la etiqueta con la funda colocada, coteje los datos con el envío y distinga cambios de posición, ventanas propuestas y sustitución de etiquetas."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "pallet-cover-removal-point-air-cargo-handover",
     "publishedAt": "2026-11-23",
     "title": {
