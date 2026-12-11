@@ -535,6 +535,21 @@
   },
   {
     "kind": "guide",
+    "slug": "delivery-bag-shared-dedicated-allergen-workflow",
+    "publishedAt": "2026-12-11",
+    "title": {
+      "en": "Shared or dedicated delivery bags: decide from the allergen-control evidence",
+      "zh": "配送袋共用还是专用，要看过敏原控制证据",
+      "es": "Bolsas de reparto compartidas o dedicadas: decida según la evidencia de control de alérgenos"
+    },
+    "description": {
+      "en": "Map contact points, examine sample access and distinguish material cleaning tolerance from allergen-removal evidence before buying a shared carrier fleet.",
+      "zh": "先记录接触路径、检查样品部位是否可触及，并区分材料耐清洁与过敏原去除证据，再决定采购共用或专用配送袋。",
+      "es": "Identifique contactos y acceso en la muestra, y distinga tolerancia a la limpieza y eliminación de alérgenos antes de comprar bolsas compartidas."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "delivery-cooler-external-rain-exposure-brief",
     "publishedAt": "2026-10-28",
     "updatedAt": "2026-11-12",

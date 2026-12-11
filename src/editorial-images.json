@@ -271,6 +271,14 @@
       "es": "Bolsa azul marino cerrada con etiqueta en blanco alejada de la cremallera y otra etiqueta al lado"
     }
   },
+  "delivery-bag-shared-dedicated-allergen-workflow": {
+    "file": "images/catering-bag-separate-assignments.webp",
+    "alt": {
+      "en": "Two navy catering bags stand apart on a counter with blank cards; one front flap is open",
+      "zh": "两只海军蓝餐盘袋分开放在台面上，各有空白卡，其中一只前翻盖打开",
+      "es": "Dos bolsas azul marino separadas sobre una mesa, con tarjetas en blanco y una solapa abierta"
+    }
+  },
   "delivery-cooler-external-rain-exposure-brief": {
     "file": "images/editorial/2026-11-12-batch05/dry-navy-zipper-seam-carrier.webp",
     "alt": {

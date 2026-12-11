@@ -19916,5 +19916,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/catering-bag-separate-assignments.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/befa9f9d73c0-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/040ac6a7154b-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/86648b0be1ba-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/84469590e443-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/08b612f71788-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/2dfc127a95f3-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/cbf8a17e655d-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/catering-bag-cleaning-access-corner.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/212f213d2eeb-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/07dd066880bd-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/92655bfb094c-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/b74a224351a5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/c74e62fb35e6-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/b8eccf7249b5-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/71df18bc3583-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
