@@ -1906,6 +1906,21 @@
   },
   {
     "kind": "guide",
+    "slug": "self-seal-mailer-seal-test-scope",
+    "publishedAt": "2026-12-11",
+    "title": {
+      "en": "Match seal-test evidence to the flap and edges of an insulated mailer",
+      "zh": "自粘袋口与热封边，要分别核对测试范围",
+      "es": "Relacione los ensayos de sellado con la solapa y los bordes del sobre térmico"
+    },
+    "description": {
+      "en": "Locate the tested bond on a foil mailer, compare specimen and method conditions, and decide when to request another report, revise the sample or change the packaging system.",
+      "zh": "拿自粘保温袋样品定位报告所测部位，比较试片与方法条件，判断何时补报告、改样或更换包装方案。",
+      "es": "Localice la unión ensayada, compare probetas y condiciones y decida cuándo solicitar otro informe, modificar la muestra o cambiar el sistema de embalaje."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "shipping-coolant-reuse-approval-record",
     "publishedAt": "2026-10-26",
     "updatedAt": "2026-11-12",

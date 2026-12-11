@@ -19780,5 +19780,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/foil-mailer-two-seal-locations.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/84e7609c00c9-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/33306759e3bf-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/82b3ada4c8b8-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/72376fb9fb08-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/30f2557de1db-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/1a5667f42aa9-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/f3135588f816-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

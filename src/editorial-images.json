@@ -967,6 +967,14 @@
       "es": "Pila de bolsas plateadas planas con una faja de papel y otra bolsa con solapa abierta"
     }
   },
+  "self-seal-mailer-seal-test-scope": {
+    "file": "images/foil-mailer-two-seal-locations.webp",
+    "alt": {
+      "en": "Two wooden pointers indicate the white release-lined flap and a side edge of a flat silver pouch",
+      "zh": "两根木指示杆分别指向银色平袋的白色离型翻盖与侧封边",
+      "es": "Dos varillas señalan la solapa con protector blanco y un borde lateral de una bolsa plateada plana"
+    }
+  },
   "shipping-coolant-reuse-approval-record": {
     "file": "images/editorial/2026-10-26/white-film-coolant-pouch-blue-print.webp",
     "alt": {
