@@ -24,6 +24,8 @@ const sources = [
   "images/pallet-cover-label-position.webp",
   "images/catering-bag-vehicle-opening.webp",
   "images/catering-bag-withdrawal-space.webp",
+  "images/editorial/2026-12-12/pizza-bag-gloved-pull.webp",
+  "images/editorial/2026-12-12/pizza-bag-pull-resting-access.webp",
   "images/editorial/2026-12-12/nonwoven-tear-material-reference.webp",
   "images/editorial/2026-12-12/nonwoven-panel-seam-detail.webp",
   "images/editorial/2026-12-08/lining-flex-scope.webp",

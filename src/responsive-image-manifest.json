@@ -20052,5 +20052,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-12/pizza-bag-gloved-pull.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/126869205ab7-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/92e17c70df8e-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/d45227652a83-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/6a36d15c7b87-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/a68f9810f9ae-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/8cfa2606a4a8-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/c535fd13000e-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-12/pizza-bag-pull-resting-access.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/9ec5c0212973-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/6869ba90cf3b-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/9923353311f7-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/800825790dcc-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/3cb1ed5b0c18-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/94a111ab3997-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/84d279563181-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

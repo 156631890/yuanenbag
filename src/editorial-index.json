@@ -1697,6 +1697,21 @@
   },
   {
     "kind": "guide",
+    "slug": "pizza-bag-gloved-zipper-access",
+    "publishedAt": "2026-12-12",
+    "title": {
+      "en": "Can the Pizza Bag Be Opened With the Required Gloves?",
+      "zh": "披萨袋戴工作手套能否开合，验样时怎样判断",
+      "es": "¿Se puede abrir la bolsa para pizza con los guantes requeridos?"
+    },
+    "description": {
+      "en": "Check pull-tab access, grip and slider release with the actual work gloves. Record the failed step before changing a pizza bag zipper or puller.",
+      "zh": "用实际工作手套检查拉片的接近、抓持和滑块释放；先记录受阻步骤，再决定改披萨袋拉片、位置还是拉链。",
+      "es": "Compruebe acceso, agarre y liberación del cursor con los guantes reales. Registre el paso que falla antes de cambiar el tirador o la cremallera."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "pizza-bag-passive-insulation-heating-requirement",
     "publishedAt": "2026-10-21",
     "updatedAt": "2026-11-13",

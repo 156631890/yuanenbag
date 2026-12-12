@@ -863,6 +863,14 @@
       "es": "Bolsa kraft vacía y abierta con interior reflectante plateado, fuelle y dos asas planas de papel sobre fondo gris claro"
     }
   },
+  "pizza-bag-gloved-zipper-access": {
+    "file": "images/editorial/2026-12-12/pizza-bag-gloved-pull.webp",
+    "alt": {
+      "en": "A gray-gloved hand grips the black pull on a partly open red pizza carrier",
+      "zh": "灰色手套握住部分打开的红色披萨袋上的黑色拉片",
+      "es": "Una mano con guante gris agarra el tirador negro de una bolsa roja para pizza parcialmente abierta"
+    }
+  },
   "pizza-bag-passive-insulation-heating-requirement": {
     "file": "images/editorial/2026-10-21/open-red-passive-pizza-carrier.webp",
     "alt": {

@@ -9,11 +9,9 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
     ...(!isSsrBuild && {
       rolldownOptions: {
         output: {
-          // Article loaders carry every chunk URL. Keep those private asset names short
-          // as the archive grows; public article routes retain their descriptive slugs.
-          chunkFileNames: chunk => chunk.facadeModuleId?.includes('/src/articles/')
-            ? 'assets/[hash].js'
-            : 'assets/[name]-[hash].js',
+          // Dynamic loaders carry chunk URLs. Content hashes identify private assets;
+          // readable public route slugs and manifest module keys remain unchanged.
+          chunkFileNames: 'assets/[hash].js',
           codeSplitting: {
             groups: [{
               name: 'app-core',
