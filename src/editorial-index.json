@@ -1711,6 +1711,21 @@
   },
   {
     "kind": "guide",
+    "slug": "pallet-cover-weathering-hours-service-life",
+    "publishedAt": "2026-12-12",
+    "title": {
+      "en": "What Weathering Hours Can Tell You About a Pallet Cover",
+      "zh": "托盘保温罩的耐候试验小时数能说明什么",
+      "es": "Qué indican las horas de envejecimiento de una cubierta térmica"
+    },
+    "description": {
+      "en": "Match the material, exposure cycle and acceptance criteria before comparing pallet-cover weathering reports. Define the outdoor use conditions separately.",
+      "zh": "比较托盘罩耐候报告前，先对应材料、曝晒循环与判定要求，并单独定义实际户外使用条件。",
+      "es": "Compare material, ciclo de exposición y criterios antes de valorar informes de cubiertas térmicas. Defina aparte las condiciones reales de uso exterior."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "paper-insulated-bag-moisture-contact-brief",
     "publishedAt": "2026-10-29",
     "updatedAt": "2026-11-11",

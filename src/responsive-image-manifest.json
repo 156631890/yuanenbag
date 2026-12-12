@@ -20188,5 +20188,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-12/pallet-cover-material-joint-reference.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/64ae1b861032-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/b9d5ffd70242-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/93aaac57b65c-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/e52fa8c16e1b-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/fa45ce701b1a-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/14abb584a5e4-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/c9e1e53cc39a-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-12/pallet-cover-sheltered-exposure.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/471559d381fc-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/967d24e5869f-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/6c1ec4e9209b-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/0edcf5fb7532-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/aee444fa49b2-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/85e853c68efd-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/f4d1d329bae1-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

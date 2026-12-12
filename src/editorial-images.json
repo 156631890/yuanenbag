@@ -871,6 +871,14 @@
       "es": "Una persona señala un cartón junto a una cubierta plateada retirada"
     }
   },
+  "pallet-cover-weathering-hours-service-life": {
+    "file": "images/editorial/2026-12-12/pallet-cover-sheltered-exposure.webp",
+    "alt": {
+      "en": "A silver pallet cover beneath a loading-dock roof with sunlight on its front face",
+      "zh": "月台屋顶下的银色托盘罩，正面受到阳光照射",
+      "es": "Cubierta plateada bajo un techo de muelle, con sol sobre la cara frontal"
+    }
+  },
   "paper-insulated-bag-moisture-contact-brief": {
     "file": "images/editorial/2026-10-29/open-kraft-insulated-bag-base-handles.webp",
     "alt": {
