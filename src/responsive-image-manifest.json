@@ -20154,5 +20154,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-12/flexible-film-sample-review.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/7607d7269d43-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/f75ee0277cd6-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/d6b3629cc2ef-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/a5d728ab97bc-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/7ab5fab80f9a-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d2caf71c09c0-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/9574307b30ce-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

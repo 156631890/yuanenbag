@@ -12,6 +12,7 @@ for (const { source, file, left, top, width, height } of Object.values(crops)) {
 }
 const standardized = JSON.parse(await readFile('src/standardized-product-images.json', 'utf8'))
 const sources = [
+  "images/editorial/2026-12-12/flexible-film-sample-review.webp",
   "images/catering-bag-cleaning-access-corner.webp",
   "images/catering-bag-separate-assignments.webp",
   "images/pallet-rfid-tag-before-cover.webp",

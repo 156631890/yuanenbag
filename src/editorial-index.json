@@ -188,6 +188,21 @@
   },
   {
     "kind": "industry",
+    "slug": "calfflex-residential-film-end-market-trials",
+    "publishedAt": "2026-12-12",
+    "title": {
+      "en": "CalFFlex Reports Progress on Residential Film End-Market Trials",
+      "zh": "CalFFlex更新居民来源薄膜终端市场试验进展",
+      "es": "CalFFlex informa de avances en ensayos de mercados para film residencial"
+    },
+    "description": {
+      "en": "The December update separates completed trials from work still under way. Buyers need feedstock specifications and application evidence before changing packaging claims.",
+      "zh": "12月更新区分已完成试验与进行中工作。采购者改变包装声明前，仍需原料规格和应用证据。",
+      "es": "La actualización de diciembre distingue ensayos terminados y en curso. Antes de cambiar declaraciones, hacen falta especificaciones y evidencia de aplicación."
+    }
+  },
+  {
+    "kind": "industry",
     "slug": "canada-carton-cellulose-insulation-pilot",
     "publishedAt": "2026-11-21",
     "title": {
