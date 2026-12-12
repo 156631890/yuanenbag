@@ -19984,5 +19984,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-12/nonwoven-tear-material-reference.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/6d463f0ab0c1-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/090e8ceb7282-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/9e445a2782a0-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/2444df7607fc-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/f2f69f345511-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/ae45ab7260f3-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/28487f57870d-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-12/nonwoven-panel-seam-detail.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/fcd789aeb146-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/4ad94e444d4e-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/107a4b7aa99d-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/1e00b49f08d0-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/276f57641da6-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/807d8a29d9df-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/67f50765306a-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

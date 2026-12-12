@@ -1527,6 +1527,21 @@
   },
   {
     "kind": "guide",
+    "slug": "nonwoven-insulated-bag-tear-report-direction",
+    "publishedAt": "2026-12-12",
+    "title": {
+      "en": "Read the Tear Report Before Changing a Nonwoven Bag Material",
+      "zh": "更换无纺布保温袋材料前，怎样读撕裂报告",
+      "es": "Revise el informe de desgarro antes de cambiar el material de la bolsa"
+    },
+    "description": {
+      "en": "Compare tear direction, sample layers and result calculations before changing an insulated bag exterior. Separate material evidence from a complete-bag handling trial.",
+      "zh": "更换保温袋外层前，对照撕裂方向、受测层次与结果计算方式，将材料证据与整袋搬运试样分开。",
+      "es": "Compare dirección, capas y cálculo del desgarro antes de cambiar el exterior de una bolsa térmica. Distinga la evidencia del material del ensayo de la bolsa completa."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "packaging-film-puncture-report-probe-scope",
     "publishedAt": "2026-11-06",
     "updatedAt": "2026-11-13",
