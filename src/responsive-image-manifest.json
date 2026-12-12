@@ -20120,5 +20120,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-12/ice-cream-carrier-parcel-layers.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/842f23fea312-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/4bf5bb10c453-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/3d9dc5912082-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/95f8aa3c5ae2-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/5bc4ad93bdea-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/2594dcc6732a-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/76a73d958853-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

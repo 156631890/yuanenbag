@@ -945,6 +945,21 @@
   },
   {
     "kind": "guide",
+    "slug": "ice-cream-carrier-dry-ice-parcel-boundary",
+    "publishedAt": "2026-12-12",
+    "title": {
+      "en": "Can an Ice Cream Carrier Serve as a Dry-Ice Parcel?",
+      "zh": "桶装冰淇淋配送袋能否直接用于干冰寄运",
+      "es": "¿Puede una bolsa para helado servir como paquete con hielo seco?"
+    },
+    "description": {
+      "en": "Separate a tub carrier from a complete dry-ice shipping system. Define packaging layers, route acceptance and the evidence needed before changing refrigerant.",
+      "zh": "区分手提桶装配送袋与完整干冰寄运系统；更换冷源前，明确包装层次、承运路线及所需验证证据。",
+      "es": "Distinga una bolsa portatarrinas de un sistema de envío con hielo seco. Defina capas, aceptación de la ruta y evidencia antes de cambiar el refrigerante."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "ice-pack-delivery-state-quotation",
     "publishedAt": "2026-10-29",
     "updatedAt": "2026-11-13",
