@@ -1306,6 +1306,21 @@
   },
   {
     "kind": "guide",
+    "slug": "insulated-parcel-box-compression-evidence",
+    "publishedAt": "2026-12-12",
+    "title": {
+      "en": "Choose Compression Evidence for the Complete Insulated Parcel",
+      "zh": "怎样为完整保温包裹选择抗压证据",
+      "es": "Elija evidencia de compresión para el paquete térmico completo"
+    },
+    "description": {
+      "en": "Distinguish board edge-crush data, finished-box compression and sustained loading. Match the report to the actual pouch, contents, closure and support before setting a stack plan.",
+      "zh": "区分纸板边压、成箱抗压与持续载荷，把报告对应到实际内袋、内容物、封箱和支撑后，再确定堆码方案。",
+      "es": "Distinga compresión del cartón, de la caja y carga sostenida. Relacione el informe con bolsa, contenido, cierre y apoyo antes de fijar el apilado."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "insulated-parcel-shipping-dimensions-quote",
     "publishedAt": "2026-10-21",
     "updatedAt": "2026-11-11",

@@ -20256,5 +20256,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/2026-12-12/carton-pallet-support-reference.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/b7dec53afd96-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/c97077288284-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/eaca5fd85e2f-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/a29c373a92c9-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/4101d5c33f65-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d92d64ee9775-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/a0465e1b7d1a-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/2026-12-12/board-box-insulated-parcel.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/6bab71dc8469-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/aec2441e5d5c-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/82bce07d5ff4-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/938d378218b5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/5ff1a4124af3-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/3a4a26fbd05d-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/26fec44a34cc-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

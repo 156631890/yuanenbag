@@ -663,6 +663,14 @@
       "es": "Funda térmica plateada sobre una carga paletizada bajo una viga de estantería, con los huecos del palé visibles."
     }
   },
+  "insulated-parcel-box-compression-evidence": {
+    "file": "images/editorial/2026-12-12/board-box-insulated-parcel.webp",
+    "alt": {
+      "en": "A corrugated board sample beside an open carton with a silver pouch and a closed carton",
+      "zh": "瓦楞纸板样片旁是装有银色内袋的打开纸箱及一个封好的纸箱",
+      "es": "Probeta de cartón junto a una caja abierta con bolsa plateada y otra caja cerrada"
+    }
+  },
   "insulated-parcel-shipping-dimensions-quote": {
     "file": "images/editorial/2026-10-21/closed-silver-foil-parcel.webp",
     "alt": {
