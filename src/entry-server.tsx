@@ -22,8 +22,21 @@ const absolute = (path: string) => new URL(path, brand.site).href
 export function render(path = '/', indexable = false) {
   const { lang, page } = resolveRoute(path)
   const url = absolute(href(page.path, lang))
-  const organization = { '@type':'Organization', '@id':`${brand.site}/#organization`, name:brand.name, legalName:brand.chineseName, url:brand.site, logo:{'@type':'ImageObject',url:absolute(href('/','en')+brand.logo.file),width:brand.logo.width,height:brand.logo.height}, telephone:brand.phones[0], address:{'@type':'PostalAddress',streetAddress:'11th Floor, Building 5, Caihong Smart Entrepreneurship Park',addressLocality:'Longgang, Wenzhou',addressRegion:'Zhejiang',addressCountry:'CN'}, ...(brand.email ? {email:brand.email} : {}) }
-  const graph: Record<string, unknown>[] = [organization, {'@type':'WebSite','@id':`${brand.site}/#website`,url:brand.site,name:brand.name,publisher:{'@id':organization['@id']},inLanguage:languages.map(language=>locales[language].tag)}, {'@type':'WebPage','@id':`${url}#webpage`,url,name:page.title[lang],description:page.description![lang],inLanguage:locales[lang].tag,isPartOf:{'@id':`${brand.site}/#website`}}]
+  const brandId = brand.site + '/#brand'
+  const organization = { '@type':'Organization', '@id':`${brand.site}/#organization`, name:lang==='zh' ? brand.chineseName : brand.name, legalName:brand.chineseName,
+    alternateName:lang==='zh' ? ['远恩', brand.name] : ['远恩', brand.chineseName],
+    sameAs:[brand.domesticSite + '#organization'], brand:{'@id':brandId},
+    contactPoint:[
+      {'@type':'ContactPoint',contactType:'International sales',url:absolute(href('/contact/',lang)),telephone:brand.phones[0]},
+      {'@type':'ContactPoint',contactType:'国内采购',areaServed:'CN',availableLanguage:'zh-Hans',url:brand.domesticSite+'contact/',telephone:brand.phones[1]}
+    ], url:brand.site, logo:{'@type':'ImageObject',url:absolute(href('/','en')+brand.logo.file),width:brand.logo.width,height:brand.logo.height}, telephone:brand.phones[0], address:{'@type':'PostalAddress',streetAddress:'11th Floor, Building 5, Caihong Smart Entrepreneurship Park',addressLocality:'Longgang, Wenzhou',addressRegion:'Zhejiang',addressCountry:'CN'}, ...(brand.email ? {email:brand.email} : {}) }
+  const graph: Record<string, unknown>[] = [organization,
+    {'@type':'Brand','@id':brandId,name:brand.name,alternateName:'远恩',url:brand.site,sameAs:[brand.domesticSite+'#brand']},
+    {'@type':'WebSite','@id':`${brand.site}/#website`,url:brand.site,name:brand.name,publisher:{'@id':organization['@id']},inLanguage:languages.map(language=>locales[language].tag)}, {'@type':'WebPage','@id':`${url}#webpage`,url,name:page.title[lang],description:page.description![lang],inLanguage:locales[lang].tag,isPartOf:{'@id':`${brand.site}/#website`}}]
+  if (page.type === 'about' || page.type === 'contact') {
+    const currentPage = graph.find(node=>node['@type']==='WebPage')!
+    currentPage.mainEntity = {'@id':organization['@id']}
+  }
   if (page.type !== 'home' && page.type !== '404') {
     const crumbs = [{name:tx('Home','首页')[lang],item:absolute(href('/',lang))}]
     if (page.type === 'bag' || page.type === 'collection') crumbs.push({name:tx('Products','产品中心')[lang],item:absolute(href('/products/',lang))})
