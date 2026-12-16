@@ -134,11 +134,13 @@ export function DomesticPurchase() {
 
 function BuyerNote({path,lang}:{path:string;lang:'zh'|'en'|'es'}) {
   const copy=buyerCopy[(lang==='en'?'':'/'+lang)+path]
-  if (!copy?.question) return null
+  if (!copy) return null
+  const [,question,answer]=copy
+  if (!question) return null
   const zh=lang==='zh', es=lang==='es'
   const next=path==='/customization/'?'/products/':'/customization/'
   return <aside className="container buyer-note" aria-labelledby="buyer-note-title">
-    <div><h2 id="buyer-note-title">{copy.question}</h2><p>{copy.answer}</p></div>
+    <div><h2 id="buyer-note-title">{question}</h2><p>{answer}</p></div>
     <div className="buyer-links">
       <a href={href(next,lang)}>{zh?(next==='/products/'?'查看产品规格':'了解印刷与打样'):es?'Ver opciones de personalización':'Explore custom printing'}</a>
       {zh && <a href="https://www.yuanenbag.cn/">{'温州远恩工艺品有限公司 · 国内采购 →'}</a>}

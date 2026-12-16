@@ -35,8 +35,9 @@ for (const page of pages) {
   for (const lang of ['en','zh','es'] as const) {
     const copy=buyerCopy[(lang==='en'?'':'/'+lang)+page.path]
     if (!copy) continue
-    page.title={...page.title,[lang]:copy.title}
-    if (page.description) page.description={...page.description,[lang]:copy.description}
+    const [title,,,description]=copy
+    page.title={...page.title,[lang]:title}
+    if (page.description && description) page.description={...page.description,[lang]:description}
   }
 }
 export const base = import.meta.env.BASE_URL.replace(/\/$/,'')
