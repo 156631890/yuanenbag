@@ -29,12 +29,47 @@ function Logo({lang}:{lang:Lang}) {
     <img className="brand-logo" src={`${import.meta.env.BASE_URL}${brand.logo.file}`} alt={tx('YUANEN logo','远恩 YUANEN 品牌标志','Logotipo de YUANEN')[lang]} loading="eager" {...responsiveImage(brand.logo.file,'(max-width:360px) 146px, (max-width:650px) 168px, 216px')} />
   </a>
 }
+// Only cross-link styles confirmed in both catalogues. Other products use the domestic homepage.
+const domesticStyles = new Set([
+  'coffee-insulated-cooler-bags',
+  'compact-insulated-lunch-bags',
+  'double-film-self-absorbing-ice-packs',
+  'foil-insulated-box-liners',
+  'gold-trim-insulated-cake-bags',
+  'gusseted-foil-cake-bags',
+  'gusseted-self-seal-foil-bags',
+  'hand-finished-gusseted-foil-bags',
+  'iridescent-blue-insulated-cooler-bags',
+  'iridescent-orange-insulated-cooler-bags',
+  'iridescent-pink-insulated-cooler-bags',
+  'lake-blue-insulated-cooler-bags',
+  'machine-formed-gusseted-foil-bags',
+  'open-top-foil-bags',
+  'pink-insulated-cooler-bags',
+  'red-insulated-cooler-bags',
+  'segmented-ice-sheets',
+  'self-absorbing-ice-packs',
+  'self-adhesive-foil-bags',
+  'self-seal-non-woven-bakery-bags',
+  'self-seal-non-woven-cake-bags',
+  'self-seal-non-woven-delivery-bags',
+  'self-seal-non-woven-food-service-bags',
+  'self-seal-non-woven-milk-tea-bags',
+  'side-absorbing-ice-packs',
+  'square-zipper-cake-cooler',
+  'upright-grocery-cooler',
+  'water-fill-ice-packs',
+  'wide-base-meal-cooler',
+  'yellow-insulated-cooler-bags',
+])
 function Header({lang,path,enquiryBag}:{lang:Lang;path:string;enquiryBag:string}) {
+  const style = path.match(/^[/]products[/]([^/]+)[/]$/)?.[1]
+  const localProduct = style && domesticStyles.has(style) ? brand.domesticSite + 'product/' + style + '/' : ''
   const languageQuery=path==='/contact/'&&bags.some(item=>item.slug===enquiryBag)
     ? `?${new URLSearchParams({bag:enquiryBag})}` : ''
   const [open,setOpen]=useState(false)
   const nav=[['/products/',l(lang,'Products','产品中心')],['/applications/',l(lang,'Applications','应用场景')],['/customization/',l(lang,'Customization','定制服务')],['/about/',l(lang,'Our factory','实力工厂')],['/guides/',l(lang,'Resources','采购指南')]]
-  return <><div className="topline"><div className="container"><span>{l(lang,'INSULATED PACKAGING · MADE IN CHINA','保温包装 · 中国制造')}</span>{lang==='zh' ? <a className="domestic-link" href={brand.domesticSite}>国内采购 · 远恩官网 <span aria-hidden="true">→</span></a> : <span>{l(lang,'WENZHOU · SHANDONG · HUNAN','温州 · 山东 · 湖南 | 三地生产布局')}</span>}</div></div><header className="header"><div className="container header-inner"><Logo lang={lang}/><nav className={open?'nav is-open':'nav'} id="main-navigation" aria-label={l(lang,'Main navigation','主导航')}>{nav.map(([url,label])=><a key={url} href={href(url,lang)} aria-current={path.startsWith(url)?'page':undefined}>{label}{url==='/products/'&&<ChevronDown size={13}/>}</a>)}<a className="nav-mobile-contact" href={href('/contact/',lang)}>{l(lang,'Request a quote','询价定制')}<ArrowUpRight size={16}/></a></nav><div className="header-actions"><details className="language-switch"><summary aria-label={l(lang,'Language','语言')}><Globe2 size={16}/>{locales[lang].short}<ChevronDown size={12}/></summary><div className="language-options">{languages.map(language=><a key={language} href={`${href(path==='/buying-questions/'&&language!=='en'?'/guides/':path,language)}${languageQuery}`} lang={locales[language].tag} aria-label={locales[language].label} hrefLang={path==='/buying-questions/'?undefined:locales[language].tag} aria-current={language===lang?'true':undefined}>{locales[language].label}</a>)}</div></details><a className="button primary header-quote" href={href('/contact/',lang)}>{l(lang,'Request a quote','询价定制')}<ArrowUpRight size={16}/></a><button className="icon-button menu-button" aria-expanded={open} aria-controls="main-navigation" aria-label={l(lang,open?'Close menu':'Open menu',open?'关闭菜单':'打开菜单')} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></div></header></>
+  return <><div className="topline"><div className="container"><span>{l(lang,'INSULATED PACKAGING · MADE IN CHINA','保温包装 · 中国制造')}</span>{lang==='zh' ? <a className="domestic-link" href={localProduct || brand.domesticSite}>{localProduct ? '国内采购 · 查看此款' : '国内采购 · 远恩官网'} <span aria-hidden="true">→</span></a> : <span>{l(lang,'WENZHOU · SHANDONG · HUNAN','温州 · 山东 · 湖南 | 三地生产布局')}</span>}</div></div><header className="header"><div className="container header-inner"><Logo lang={lang}/><nav className={open?'nav is-open':'nav'} id="main-navigation" aria-label={l(lang,'Main navigation','主导航')}>{nav.map(([url,label])=><a key={url} href={href(url,lang)} aria-current={path.startsWith(url)?'page':undefined}>{label}{url==='/products/'&&<ChevronDown size={13}/>}</a>)}<a className="nav-mobile-contact" href={href('/contact/',lang)}>{l(lang,'Request a quote','询价定制')}<ArrowUpRight size={16}/></a></nav><div className="header-actions"><details className="language-switch"><summary aria-label={l(lang,'Language','语言')}><Globe2 size={16}/>{locales[lang].short}<ChevronDown size={12}/></summary><div className="language-options">{languages.map(language=><a key={language} href={`${href(path==='/buying-questions/'&&language!=='en'?'/guides/':path,language)}${languageQuery}`} lang={locales[language].tag} aria-label={locales[language].label} hrefLang={path==='/buying-questions/'?undefined:locales[language].tag} aria-current={language===lang?'true':undefined}>{locales[language].label}</a>)}</div></details><a className="button primary header-quote" href={href('/contact/',lang)}>{l(lang,'Request a quote','询价定制')}<ArrowUpRight size={16}/></a><button className="icon-button menu-button" aria-expanded={open} aria-controls="main-navigation" aria-label={l(lang,open?'Close menu':'Open menu',open?'关闭菜单':'打开菜单')} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></div></header></>
 }
 function Footer({ lang }: Props) {
   return <footer className="footer"><div className="container">
@@ -127,7 +162,7 @@ export default function App({path='/'}:{path?:string}){
 
 export function DomesticPurchase() {
   return <aside className="domestic-purchase" aria-label="国内采购">
-    <div><strong>中国大陆地区采购</strong><p>保温袋、冰袋现货采购及印刷定制，请联系远恩国内业务团队。</p></div>
+    <div><strong>中国大陆地区采购</strong><p>国内采购保温袋、无纺布袋或冰袋，请联系温州远恩工艺品有限公司国内业务团队。询价时请注明尺寸、数量、印刷要求和收货城市。</p></div>
     <a href={brand.domesticSite + 'contact/'}>前往国内官网咨询 <span aria-hidden="true">→</span></a>
   </aside>
 }

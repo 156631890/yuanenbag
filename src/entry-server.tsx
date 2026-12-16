@@ -78,7 +78,17 @@ export function render(path = '/', indexable = false) {
   // Quote-only pages have no public offer or reviews; retain their gallery on WebPage.
   if (page.type === 'bag' && currentBag?.collection) {
     const webPage = graph.find(item=>item['@type']==='WebPage')!
+    // These are made-to-order enquiries without a public checkout price.
+    const serviceId = url + '#customization'
+    webPage.mainEntity = {'@id':serviceId}
     webPage.image = productImages(currentBag).map(({file})=>absolute(href('/', 'en')+`images/products/${productImageFile(file)}`))
+    graph.push({
+      '@type':'Service', '@id':serviceId, url,
+      name:tx('Custom manufacturing: ', '按需定制：', 'Fabricación a medida de ')[lang] + currentBag.name[lang],
+      serviceType:currentBag.name[lang], description:page.description![lang],
+      provider:{'@id':organization['@id']}, brand:{'@id':brandId},
+      mainEntityOfPage:{'@id':webPage['@id']}, image:webPage.image
+    })
   }
   const head = [
     `<title>${escape(page.title[lang])}</title>`,
