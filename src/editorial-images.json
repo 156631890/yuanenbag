@@ -63,6 +63,14 @@
       "es": "Unas manos enguantadas pliegan papel kraft alrededor del extremo de una caja de cartón sobre una mesa de trabajo."
     }
   },
+  "bag-rub-test": {
+    "file": "images/editorial/navy-swatch.webp",
+    "alt": {
+      "en": "A flat navy swatch beside an open catering bag with a silver lining and black trim",
+      "zh": "深蓝色平片放在敞开的餐盘包旁，包内为银色，边缘为黑色",
+      "es": "Muestra azul junto a una bolsa abierta con forro plateado y ribete negro"
+    }
+  },
   "beverage-carrier-last-cup-trial": {
     "file": "images/editorial/2026-11-14/beverage.webp",
     "alt": {

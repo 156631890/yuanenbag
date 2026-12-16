@@ -20426,5 +20426,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/navy-swatch.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/b7ab2cb252b2-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/8718ce551c70-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/24a1ed9e9fe3-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/ddebf84664b3-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/824a637eb746-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/3add75f473b4-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/d661350625c9-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/flap-edge.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/1baa7b0db73d-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/c9a013dfeb2b-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/a8ee2f125b2b-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/51d917bacf4c-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/ae315f6e0b05-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/d5787bccb6ec-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/07b9222c3e82-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

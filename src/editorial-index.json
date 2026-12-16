@@ -126,6 +126,21 @@
   },
   {
     "kind": "guide",
+    "slug": "bag-rub-test",
+    "publishedAt": "2026-12-16",
+    "title": {
+      "en": "Does a Martindale result cover the part of your catering bag that rubs?",
+      "zh": "餐盘配送包容易磨到的部位，马丁代尔报告测到了吗？",
+      "es": "¿El ensayo Martindale evalúa la zona de la bolsa de catering que roza?"
+    },
+    "description": {
+      "en": "Match the fabric report to the folding front panel, check where it touches the counter and decide whether to change the outer fabric, edge or handling.",
+      "zh": "核对耐磨报告的试样是否对应前盖，观察前盖与台面的接触位置，再决定换外层、改包边还是调整操作。",
+      "es": "Compare la probeta con la solapa frontal, localice el roce con la mesa y decida si cambiar el material exterior, el ribete o la maniobra."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "beverage-carrier-last-cup-trial",
     "publishedAt": "2026-11-14",
     "title": {
