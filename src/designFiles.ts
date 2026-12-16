@@ -1,4 +1,4 @@
-import {fresh,surface,picture,type Mark,type Model,extra} from './mockup'
+import {fresh,surface,picture,type Mark,type Model} from './mockup'
 export type Layout={color:string;faces:Mark[][]}
 export const blank=():Layout=>({color:'',faces:[[fresh()],[fresh()],[fresh()]]})
 export function save(blob:Blob,name:string){
@@ -29,7 +29,7 @@ export async function restore(json:string,model:Model,slug:string){
  const d=JSON.parse(json),data:Layout=d.state
  const valid=(v:number,a:number,b:number)=>Number.isInteger(v)&&v>=a&&v<=b
  const hex=(s:string)=>typeof s==='string'&&/^#[a-f0-9]{6}$/i.test(s)
- if(d.version!==2||d.model!==model||d.slug!==slug||!(data.color===''||(!extra[model]&&hex(data.color)))||!Array.isArray(data.faces)||data.faces.length!==3)throw Error()
+ if(d.version!==2||d.model!==model||d.slug!==slug||!(data.color===''||hex(data.color))||!Array.isArray(data.faces)||data.faces.length!==3)throw Error()
  const images:Record<string,HTMLImageElement>={}
  for(const group of data.faces){
   if(!Array.isArray(group)||!valid(group.length,1,3))throw Error()

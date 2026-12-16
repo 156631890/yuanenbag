@@ -1,3 +1,5 @@
+import {viewTone} from './views'
+import {dyePhoto} from './dye'
 export const extra:Record<string,{file:string;tone:string;slug:string}>={"foil": {"file": "images/products/standardized/packy/self-adhesive-foil-bags-new/01.webp", "tone": "#c7c8cd", "slug": "self-adhesive-foil-bags"}, "cart": {"file": "images/products/standardized/insulated-shopping-trolley-bags/01.webp", "tone": "#4c4646", "slug": "insulated-shopping-trolley-bags"}, "lunch": {"file": "images/products/standardized/photos-2026-09/compact-lunch-bag-main.webp", "tone": "#f6d57d", "slug": "compact-insulated-lunch-bags"}, "gold": {"file": "images/products/standardized/photos-2026-09/gold-trim-cake-bag-main.webp", "tone": "#fffaf2", "slug": "gold-trim-insulated-cake-bags"}, "coffee": {"file": "images/products/standardized/custom-insulated-bags/coffee-insulated-cooler-bag.webp", "tone": "#492f29", "slug": "coffee-insulated-cooler-bags"}, "red": {"file": "images/products/standardized/custom-insulated-bags/red-insulated-cooler-bag.webp", "tone": "#c61518", "slug": "red-insulated-cooler-bags"}, "pink": {"file": "images/products/standardized/custom-insulated-bags/pink-insulated-cooler-bag.webp", "tone": "#ffadcb", "slug": "pink-insulated-cooler-bags"}, "yellow": {"file": "images/products/standardized/custom-insulated-bags/yellow-insulated-cooler-bag.webp", "tone": "#f2d003", "slug": "yellow-insulated-cooler-bags"}, "aqua": {"file": "images/products/standardized/custom-insulated-bags/lake-blue-insulated-cooler-bag.webp", "tone": "#07c3ca", "slug": "lake-blue-insulated-cooler-bags"}, "mint": {"file": "images/products/standardized/photos-2026-09/mint-cake-bag-front.webp", "tone": "#7bdbd0", "slug": "square-zipper-cake-cooler"}, "wide": {"file": "images/products/standardized/packy/wide-base-meal-cooler-main.webp", "tone": "#bd2c2c", "slug": "wide-base-meal-cooler"}}
 export const models={
  foil:{box:[73, 113, 153, 134],side:56,base:0,outline:''},
@@ -35,13 +37,21 @@ export async function picture(src:string){
  const i=new Image();i.src=src;await i.decode();return i
 }
 const rgb=(h:string)=>[1,3,5].map(n=>parseInt(h.slice(n,n+2),16))
-export function basePanel(model:Model,photo:HTMLImageElement,color:string,face:number){
+export function basePanel(model:Model,photo:HTMLImageElement,color:string,face:number,second?:HTMLImageElement){
  const m=models[model],c=surface(),g=c.getContext('2d')!
  g.scale(3,3)
  const [x,y,w,h]=m.box
+ const view=viewTone(model,face)
+ if(view&&second){
+  const width=300*second.width/second.height
+  g.drawImage(second,(300-width)/2,0,width,300)
+  if(color)dyePhoto(g,model,rgb(color),view)
+  return {c,box:view.box}
+ }
  if(!face){
   g.drawImage(photo,0,0,300,300)
-  if(color&&!extra[model]){
+  if(color&&extra[model])dyePhoto(g,model,rgb(color))
+  else if(color){
    const pixels=g.getImageData(0,0,900,900),a=pixels.data,v=rgb(color)
    for(let j=0;j<a.length;j+=4){
     if((model==='cup'||model==='tote')&&Math.min(a[j],a[j+1],a[j+2])>247)continue

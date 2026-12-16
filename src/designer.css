@@ -41,3 +41,27 @@
 .ds-stage canvas{width:min(100%,max(270px,52vh))}
 @media(max-width:800px){.ds-stage canvas{width:min(100%,26dvh)}.ds-stage{gap:4px}.designer .ds-stage button{min-height:32px}.ds-stage small:not(.ds-flat){display:none}.ds-tools .ds-faces button{min-height:44px}}
 @media(min-width:801px) and (max-height:820px){.ds-stage{top:82px}.ds-stage canvas{width:min(100%,44vh)}}
+.orbit,.orbit-sample{display:grid;justify-items:center;width:100%;gap:8px;min-width:0}
+.ds-stage .orbit canvas{touch-action:none;cursor:grab}
+.ds-stage .orbit canvas:active{cursor:grabbing}
+.ds-stage .orbit canvas,.orbit-sample img,.ds-stage>canvas{width:min(100%,max(260px,46dvh));aspect-ratio:1;object-fit:cover;height:auto}
+.orbit-sample img{border-radius:16px}
+.orbit-strip{display:flex;gap:5px;align-items:center;width:min(100%,390px)}
+.orbit-strip input[type=range]{min-width:0;accent-color:#0976aa;border:none;background:transparent}
+.ds-stage .orbit-strip button{background:white;min-width:40px}
+.orbit-tabs{border-radius:16px;background:#e4ebf0;padding:4px}
+.orbit-tabs button{background:transparent}
+.ds-stage .orbit small,.ds-stage .orbit-sample small{display:block;text-align:center}
+.ds-stage{gap:9px}
+@media(min-width:801px) and (max-height:870px){.ds-stage{top:80px;padding:10px;gap:6px}.ds-stage .orbit canvas,.orbit-sample img,.ds-stage>canvas{width:min(100%,38dvh)}}
+@media(max-width:800px){.ds-stage .orbit canvas,.orbit-sample img,.ds-stage>canvas{width:min(100%,25dvh)}.ds-stage{gap:4px}.ds-stage .orbit,.ds-stage .orbit-sample{gap:2px}.orbit-strip input[type=range]{min-height:28px}.ds-stage .orbit-tabs button{font-size:13px;padding:6px 8px}.ds-stage .ds-top{font-size:11px}.ds-stage .ds-top button{min-height:26px;font-size:12px;padding:2px 6px}.ds-stage .orbit-strip button{min-height:36px}.ds-stage .ds-faces{justify-content:center}}
+@media(max-height:690px){.ds-stage{position:static}}
+
+.orbit-strip .orbit-save{white-space:nowrap;color:#085f9e}
+.ds-stage:has(.orbit) .ds-top,.ds-stage:has(.orbit-sample) .ds-top{display:none}
+@media(max-width:800px){.ds-stage .orbit-strip button{padding:5px 7px;min-width:35px}.orbit-strip{gap:3px}.ds-stage .orbit canvas{width:min(100%,28dvh)}}
+@media(max-width:380px){.ds-stage .orbit-tabs{gap:2px}.ds-stage .orbit-tabs button{padding:6px;font-size:12px}}
+.orbit-strip>button{flex:none}
+.orbit-strip input[type=range]{flex:1 1 0;width:0;padding:0}
+.ds-stage .orbit-strip .orbit-save{min-width:58px;font-size:13px}
+@media(max-width:355px){.ds-stage .orbit-strip button{min-width:30px;padding-inline:4px}.ds-stage .orbit-strip .orbit-save{min-width:48px}}
