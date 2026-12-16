@@ -1,3 +1,5 @@
+import DesignStudio from './DesignStudio'
+import {template} from './mockup'
 import {useState} from 'react'
 import {tx,type Lang,type Bag} from './data'
 import {commercialProfile,stockFor} from './commercial-data'
@@ -7,6 +9,13 @@ import {href} from './routes'
 export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang;info:string;suggestion:string;back:()=>void}){
  const t=(...a:Parameters<typeof tx>)=>tx(...a)[lang]
  const [data,set]=useState<Record<string,string>>({}),[error,E]=useState(false)
+ const [design,setDesign]=useState({description:'',image:'',color:''})
+ const [include,attach]=useState(true)
+ const single=data.size?data.size.includes('12×10×26'):suggestion?suggestion==='12×10×26':bag.slug.includes('milk-tea')
+ const model=template(bag.slug,single)
+ const spec=design.description
+ const plain=t('Plain','不印刷','Sin impresión')
+ const printed=spec.includes('\n')
  const f=productFamily(bag),roll=f==='rolls',ice=f==='ice',carry=f==='coolers'||f==='takeaway'
  const profile=commercialProfile(bag.slug),rows=profile?stockFor(profile):[]
  const sizes=rows.map(r=>[r.sizeLabel?.[lang],r.dimensions+' cm',r.thickness,r.capacity+(r.group==='segmented'?t(' cells',' 格',' celdas'):'')].filter(Boolean).join(' · '))
@@ -25,13 +34,14 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  }
  const rolls=t('Rolls','卷','Rollos'),sheets=t('Sheets','片','Láminas')
  const units=roll?data.units:bag.slug==='segmented-ice-sheets'?sheets:t('Pieces','件','Unidades')
- const text=[bag.name[lang]+' / '+bag.slug,info,t('Requested specification · subject to factory review','客户需求 · 待工厂确认','Solicitud pendiente de revisión'),...Object.keys(labels).map(k=>k==='units'||(k==='custom'&&data.size)||!data[k]?.trim()?'':labels[k]+' — '+data[k].trim()+(k==='quantity'?' '+(units||pending):''))].filter(Boolean).join('\n')
+ const text=[bag.name[lang]+' / '+bag.slug,info,spec,t('Requested specification · subject to factory review','客户需求 · 待工厂确认','Solicitud pendiente de revisión'),...Object.keys(labels).map(k=>k==='units'||(k==='custom'&&data.size)||!data[k]?.trim()?'':labels[k]+' — '+data[k].trim()+(k==='quantity'?' '+(units||pending):''))].filter(Boolean).join('\n')
  const contact=href('/contact/',lang)+'?bag='+bag.slug
  return <><button className="pl-link" onClick={back}>← {t('Change product','重新选型','Cambiar producto')}</button>
- <form className="pl-layout pl-config" onSubmit={e=>{
+  {model&&<DesignStudio lang={lang} model={model} change={(description,image,color)=>{setDesign({description,image,color});if(description.includes('\n')&&data.print===plain)set({...data,print:''})}}/>}
+ <form id="specs" className="pl-layout pl-config"  onSubmit={e=>{
  e.preventDefault()
  try{
- sessionStorage.setItem('ye-config',JSON.stringify({lang,bag:bag.slug,text,quantity:data.quantity,destination:data.destination,unit:units===rolls?'rolls':units===sheets?'sheets':''}))
+ sessionStorage.setItem('ye-config',JSON.stringify({lang,bag:bag.slug,text,image:include?design.image:'',quantity:data.quantity,destination:data.destination,unit:units===rolls?'rolls':units===sheets?'sheets':''}))
  location.assign(contact+'&brief=1')
  }catch{E(true)}
  }}>
@@ -53,17 +63,18 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  <div className="pl-fields">
  <datalist id="pl-materials">{[...new Set(materials)].map(m=><option key={m} value={m}/>)}</datalist>
  {!ice&&field('material',undefined,'text',productMaterialLabel(bag)[lang])}
- {!ice&&field('color',undefined,'text',t('e.g. navy','例如深蓝','Ej. azul marino'))}
- {!roll&&field('print',[t('Plain','不印刷','Sin impresión'),t('Single colour logo','单色标志','Logotipo a un color'),t('Multicolour design','多色图案','Diseño multicolor')])}
+ {!ice&&field('color',undefined,'text',design.color||t('e.g. navy','例如深蓝','Ej. azul marino'))}
+ {!roll&&field('print',[...(printed?[]:[plain]),t('Single colour logo','单色标志','Logotipo a un color'),t('Multicolour design','多色图案','Diseño multicolor')])}
  {carry&&field('handle',[t('Short handles','短提手','Asas cortas'),t('Shoulder length','肩背长度','Asas largas')])}
  {f==='coolers'&&field('closure',[t('Zip','拉链','Cremallera'),t('Hook and loop','魔术贴','Cierre de contacto')])}
  </div>
- {!ice&&<div className="pl-swatches">{shades.map(([name,color])=><button key={name} type="button" title={name} aria-label={name} aria-pressed={data.color===name} onClick={()=>set({...data,color:name})}><span style={{background:color}}/></button>)}</div>}
+ {!model&&!ice&&<div className="pl-swatches">{shades.map(([name,color])=><button key={name} type="button" title={name} aria-label={name} aria-pressed={data.color===name} onClick={()=>set({...data,color:name})}><span style={{background:color}}/></button>)}</div>}
  <h2>{t('Order details','订单需求','Pedido')}</h2><div className="pl-fields">
  {field('quantity',undefined,'number',units||pending)}
  {roll&&<label>{labels.units}<select required={!!data.quantity} value={data.units||''} onChange={e=>set({...data,units:e.target.value})}><option value="">{pending}</option><option>{rolls}</option><option>{sheets}</option></select></label>}
  {field('sample',[t('Existing sample','现有样品','Muestra existente'),t('Custom sample','定制打样','Muestra personalizada'),t('No sample','无需样品','Sin muestra')])}
  {field('destination')}{field('date',undefined,'date')}</div>{field('notes')}
+ {design.image&&<div><img width="100%" alt={t('Design proof','设计预览','Boceto')} src={design.image}/><label style={{display:'flex',alignItems:'center'}}><input type="checkbox" style={{width:22}} checked={include} onChange={e=>attach(e.target.checked)}/>{t('Attach this preview to the enquiry','将效果图带到询价表单','Adjuntar el boceto a la consulta')}</label></div>}
  <div className="pl-review"><strong>{t('Your request','配置清单','Su solicitud')}</strong><p>{text}</p></div>
  <small>{t('Review and attach an image on the next page. Nothing is sent yet.','下一页可核对清单、上传设计图片，此步骤不会发送询价。','Revise y adjunte una imagen en la página siguiente. Aún no se envía nada.')}</small>
  <div className="pl-tabs"><button className="primary" type="submit">{t('Continue to enquiry','带入询价表单','Continuar a la consulta')} →</button>

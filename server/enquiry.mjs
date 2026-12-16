@@ -36,9 +36,40 @@ export function smtpConfig(env) {
     disableFileAccess: true, disableUrlAccess: true, to }
 }
 
+// Preserve the editable enquiry as the authoritative record, including on mail retries.
+function configuration(details=''){
+  const fields={
+    catalogueSize:['Catalogue size','目录规格','Medida de catálogo'],
+    requestedSize:['Requested dimensions with units','期望尺寸及单位','Medidas con unidades'],
+    material:['Material preference','材料偏好','Material preferido'],
+    colour:['Colour / Pantone','颜色 / 潘通色号','Color / Pantone'],
+    printing:['Branding','印刷需求','Impresión'],
+    handles:['Handle','提手','Asas'],
+    closure:['Closure','封口','Cierre'],
+    sample:['Sample','打样需求','Muestra'],
+    targetArrival:['Target arrival','期望到货日期','Fecha de entrega']
+  }
+  const specs={}
+  for(const line of details.split(/\r?\n/)){
+    if(/^(Additional requirements|其他要求|Requisitos adicionales) — /.test(line))break
+    const [label,...values]=line.split(' — ')
+    const key=Object.keys(fields).find(k=>fields[k].includes(label))
+    if(key&&values.length&&!specs[key])specs[key]=values.join(' — ')
+    if(/^DESIGN \/ (cup|cake|tote|meal) \/ (Original|#[a-f0-9]{6})$/i.test(line)) {
+      const [,model,colour]=line.split(' / ')
+      specs.template=model
+      specs.previewColour=colour
+    }
+    const view=/^(Front|Back|Side) · (.+)$/.exec(line)
+    if(view&&specs.template)specs[view[1].toLowerCase()]=view[2]
+  }
+  return specs
+}
+
 export function notification(config,data,reference,photo) {
   return {
     from:{name:'YUANEN',address:config.auth.user},to:config.to,replyTo:{name:data.name,address:data.email},
+    attachments:[{filename:reference+'.json',contentType:'application/json',content:JSON.stringify({schema:'yuanen.enquiry.v1',reference,receivedAt:new Date().toISOString(),hasImage:!!photo,...data,configuration:configuration(data.details)},null,2)}],
     subject:`[YUANEN enquiry] ${data.bag} · ${reference}`,
     text:`New website enquiry\nReference: ${reference}\n\n${Object.entries(data).map(([key,value])=>key+': '+value).join('\n\n')}\n\nReference image: ${photo?'In private inbox':'None'}\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`
   }

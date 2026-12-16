@@ -1,0 +1,34 @@
+.designer{display:grid;grid-template-columns:1.18fr 1fr;align-items:start;gap:clamp(16px,3vw,48px);margin:22px auto 36px;background:#fff;padding:clamp(14px,2vw,32px);border-radius:24px;border:1px solid #dde5ec}
+.designer button{border:0;padding:8px 12px;border-radius:12px;background:#eff4f7;font-weight:600;font-size:14px;min-height:42px}
+.ds-stage,.ds-tools{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.ds-stage{position:sticky;top:105px;justify-items:center;background:#f4f6f8;border-radius:18px;padding:18px;isolation:isolate}
+.ds-stage canvas{display:block;width:min(100%,max(310px,58vh));height:auto;mix-blend-mode:multiply;cursor:move}
+.ds-top,.ds-chips,.ds-faces{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px}
+.ds-top{justify-content:space-between;width:100%}
+.ds-top output{font:14px monospace;text-transform:uppercase}
+.ds-stage .ds-top b{letter-spacing:.1em;color:#275679;font-size:12px}
+.ds-faces button[aria-pressed=true],.designer .ds-save{color:white;background:#0b354f}
+.ds-chips{gap:3px}
+.ds-chips button,.ds-color{display:grid;place-items:center;border-radius:50%;border:2px solid transparent;padding:3px;width:43px;height:43px;position:relative;overflow:hidden}
+.ds-chips button[aria-pressed=true]{border-color:#115e98}
+.ds-chips button span{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px #132d4514}
+.ds-color{background:conic-gradient(#f99,#ff9,#9fc,#99f,#f99);font-size:20px}
+.ds-color input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ds-tools .ds-upload{background:#ebf6ff;border:1px dashed #2780ab;color:#035484;padding:16px 10px}
+.ds-tools .ds-save{border-radius:14px;font-weight:bold;text-align:center;padding:13px}
+.ds-tools .ds-range{grid-template-columns:82px 1fr 44px;align-items:center}
+.ds-tools input[type=range]{padding:0;accent-color:#0068ad;min-height:28px}
+.ds-tools input[type=color]{padding:3px;max-width:65px}
+.ds-tools select{width:auto;max-width:100%}
+#specs{scroll-margin-top:100px}
+@media(max-width:800px){
+ .designer{grid-template-columns:minmax(0,1fr);padding:12px}
+ .ds-stage{top:64px;z-index:2;gap:6px;padding:9px}
+ .ds-stage canvas{width:min(100%,29dvh)}
+ .ds-stage .ds-top button{min-height:34px}
+ .ds-stage small{font-size:12px}
+ .ds-tools{gap:11px}
+ .ds-faces{gap:5px}
+ .ds-faces button{padding:8px 10px}
+}
+@media(max-height:660px){.ds-stage{position:static}}

@@ -15,6 +15,8 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const t=(en:string,zh:string,es?:string)=>tx(en,zh,es)[lang]
   const [brief,setBrief]=useState('')
   const [sending,setSending]=useState(false)
+  const [proof,setProof]=useState('')
+  const [receipt,setReceipt]=useState('')
   const [sent,setSent]=useState('')
   const [error,setError]=useState('')
   const inFlight=useRef(false)
@@ -27,7 +29,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const isNonwoven=bag==='self-seal-non-woven-delivery-bags'
   const commercial=isNonwoven?commercialProfile(bag):undefined
   const orderOption=commercial?.options[Number(orderMethod)]
-  useEffect(()=>setOrderMethod(''),[bag])
+  useEffect(()=>{setOrderMethod('');setProof('')},[bag])
   useEffect(()=>{
     if(!bag||!form.current||new URLSearchParams(location.search).get('brief')!=='1')return
     try{
@@ -37,6 +39,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
         const el=form.current.elements.namedItem(key)
         if(typeof value==='string'&&((el instanceof HTMLInputElement&&el.type!=='hidden')||el instanceof HTMLSelectElement||el instanceof HTMLTextAreaElement)&&!el.value)el.value=value
       }
+      if(typeof d.image==='string'&&d.image.startsWith('data:image/jpeg;base64,')&&d.image.length<2796204)setProof(d.image)
       sessionStorage.removeItem('ye-config')
     }catch{/* Manual entry remains available. */}
   },[bag,lang])
@@ -107,7 +110,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
     const file=data.get('image')
     data.delete('image')
     const source=(window as Window & {yeSource?:()=>string}).yeSource?.()||'unknown'
-    const payload={...Object.fromEntries(data.entries()),lang,source,consent:data.get('consent')==='on',image:''}
+    const payload={...Object.fromEntries(data.entries()),lang,source,consent:data.get('consent')==='on',image:proof.split(',')[1]||''}
     inFlight.current=true;setSending(true);setError('')
     const controller=new AbortController()
     const timeout=setTimeout(()=>controller.abort(),65000)
@@ -140,6 +143,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
           :t('Your enquiry could not be confirmed as sent. Your details are still here. Please contact us by email or WhatsApp below.','未能确认询盘发送成功，填写内容已保留。请通过下方邮箱或 WhatsApp 联系我们。','No se pudo confirmar el envío. Sus datos se conservan. Contáctenos por correo o WhatsApp abajo.'))
         return
       }
+      setReceipt(JSON.stringify({reference:result.reference,lang,product:bag,quantity:data.get('quantity'),unit:data.get('quantityUnit'),destination:data.get('destination'),requirements:data.get('details'),attachment:!!payload.image},null,2))
       setSent(result.reference)
       try { trackReceipt(result) } catch { /* A tag failure cannot undo delivery. */ }
     } catch {
@@ -186,15 +190,16 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       </details>
       <label>{t('Project details (min. 10 characters) *','详细需求（至少 10 个字）*','Detalles (mín. 10 caracteres) *')}<textarea onInput={e=>e.currentTarget.setCustomValidity('')} name="details" rows={5} required minLength={10} maxLength={3000} placeholder={isContainer?t('Container type, internal L × W × H and units, permitted fixing points, door opening, loading layout and floor requirements. Leave unknown values blank.','箱型、箱内净长 × 净宽 × 净高及单位、允许使用的固定点、门口净空、装载图与底部要求。未知项可留空。','Tipo, L × W × H interiores y unidades, fijaciones permitidas, entrada, carga y suelo. Deje datos desconocidos en blanco.'):isNonwoven?t('Example: Two stacked meal boxes, 22 × 16 × 12 cm in total. One-colour logo. Please suggest a size.','说明内装物、印刷需求与期望收货日期。尺寸或颜色尚未确定时，可以请我们推荐。','Indique contenido, impresión y fecha de llegada deseada. Si no sabe la medida o el color, solicite una recomendación.'):isTrolley?t('Trolley model, lower anchor position, wheel/ground clearance, bag internal W × D × H with units, packed weight and artwork. Unknown measurements can remain blank.','车型、下部固定位置、轮子及地面间隙、袋体内部宽 × 深 × 高与单位、装载重量和印刷。未知尺寸可留空。','Modelo, fijación inferior, espacio de ruedas/suelo, ancho × fondo × alto interiores con unidades, peso y diseño. Puede dejar medidas desconocidas en blanco.'):isWine?t('Bottle types, bottle count, measured size, total filled weight, artwork and route. Leave unmeasured sizes blank.','瓶型、装瓶数量、实测尺寸、装满后的总重量、印刷与路线。尚未测量的尺寸可留空。','Tipos de botella, cantidad, medidas, peso total, diseño y ruta. Deje en blanco las medidas desconocidas.'):isDrum?t('Drum model, bung positions, cap removal clearance, laminate, quantity and destination.','桶型、桶塞位置、取盖空间、复合材料、数量及目的地。','Modelo de bidón, tapones, espacio para retirar la tapa, laminado, cantidad y destino.'):isIBC?t('IBC model, external envelope, cap and valve positions, connection clearance, laminate, quantity and destination.','吨桶型号、外廓、桶盖与阀门位置、接头余量、复合材料、数量及目的地。','Modelo IBC, contorno, tapa y válvula, espacio de conexiones, laminado, cantidad y destino.'):isCage?t('Cage model, external envelope, front access, wheel and brake clearance, laminate, quantity and destination.','笼车型号、外廓、前帘开口、脚轮与刹车余量、复合材料、数量及目的地。','Modelo, contorno exterior, acceso frontal, espacio de ruedas y frenos, laminado, cantidad y destino.'):isBubbleRoll?t('Rolls or sheets, quantity unit, facing and bubble construction, dimensions, core, destination and target date.','整卷或裁片、数量单位、面层与气泡结构、尺寸、纸芯、目的地与目标日期。','Rollos o láminas, unidad, cara y burbujas, medidas, núcleo, destino y fecha.'):isRoll?t('Rolls or cut sheets, quantity unit, facing and foam requirements, dimensions, core, destination and target date.','整卷或裁片、数量单位、面层及泡棉要求、尺寸、纸芯、目的地与目标日期。','Rollos o láminas, unidad, cara reflectante, espuma, medidas, núcleo, destino y fecha.'):isPallet?t('Goods, route and exposure time, ambient conditions, open-bottom fit, material preferences, sample or production quantity and target date. Unknown details can be discussed.','货物类别、路线与暴露时间、环境条件、开放底部适配、材料要求、样品或批量需求及目标日期。未知信息可沟通确认。','Mercancía, ruta, tiempo de exposición, ambiente, base abierta, material, muestras o producción y fecha. Los datos pendientes pueden acordarse.'):t('Materials, printing, intended use, target delivery date and any testing requirements…','材质、印刷、用途、目标交期及测试要求……')}/></label>
       <label style={{minWidth:0}}>{t('Reference photo, dimensions or design preview (optional)','参考照片、尺寸图或设计预览（选填）','Foto, medidas o vista previa del diseño (opcional)')}
-        <input style={{maxWidth:'100%',width:'100%',minWidth:0}} type="file" name="image" accept="image/jpeg,image/png,image/webp"/>
+        {proof&&<img style={{maxWidth:'100%'}} src={proof} alt={t('Attached design','已附效果图','Diseño adjunto')}/>}
+        <input style={{maxWidth:'100%',width:'100%',minWidth:0}} type="file" name="image" onChange={e=>{if(e.target.files?.length)setProof('')}} accept="image/jpeg,image/png,image/webp"/>
         <small>{t('One JPG, PNG or WebP, up to 2 MB. No confidential files or IDs. Stored in China for quotation and follow-up.','限 1 张 JPG、PNG 或 WebP，2 MB 以内。请勿上传证件或机密文件。资料保存在中国，用于报价与跟进。','Un JPG, PNG o WebP de hasta 2 MB. No adjunte documentos de identidad ni archivos confidenciales. Se guarda en China para cotizar y dar seguimiento.')}</small>
-        <button type="button" style={{alignSelf:'start',textDecoration:'underline',padding:'6px 0'}} onClick={()=>{const field=form.current?.querySelector<HTMLInputElement>('input[type=file]');if(field)field.value='';setError('')}}>{t('Remove image','移除图片','Quitar imagen')}</button>
+        <button type="button" style={{alignSelf:'start',textDecoration:'underline',padding:'6px 0'}} onClick={()=>{const field=form.current?.querySelector<HTMLInputElement>('input[type=file]');if(field)field.value='';setProof('');setError('')}}>{t('Remove image','移除图片','Quitar imagen')}</button>
       </label>
       <label className="check-field"><input name="consent" type="checkbox" required/><span>{t('I have read the ','我已阅读')}<a href={href('/privacy/',lang)} target="_blank" rel="noreferrer">{t('privacy information','隐私说明')}</a>{t(' and agree to be contacted about this enquiry.','，并同意就本次询价接收联系。',' y acepto que me contacten sobre esta consulta.')}</span></label>
       <div className="button-row"><button className="button primary" type="submit" disabled={sending||Boolean(sent)}>{sending?t('Sending…','正在发送…','Enviando…'):sent?t('Enquiry sent','已提交询盘','Consulta enviada'):t('Send enquiry','发送询盘','Enviar consulta')}<ArrowUpRight size={18}/></button><button className="button outline" type="button" onClick={prepare} disabled={sending}>{t('Preview / download brief','预览 / 下载需求单','Ver / descargar consulta')}</button></div>
       </fieldset>
       <div ref={status} tabIndex={-1} role={error?'alert':'status'} aria-live="polite" className="enquiry-status">
-        {sent&&<><strong>{t('Thank you. We have received your enquiry.','已收到您的需求，请保留咨询编号。','Gracias. Hemos recibido su consulta.')}</strong><p>{t('Our team will reply to your email after reviewing the requirements. Keep this reference for follow-up:','我们将核对需求后回复您的邮箱。请保留此编号以便查询：','Nuestro equipo revisará los requisitos y responderá a su correo. Guarde esta referencia:')} <span style={{overflowWrap:'anywhere'}}>{sent}</span></p>{brand.email&&<a className="button outline" href={'mailto:'+brand.email+'?subject='+encodeURIComponent(sent+' | '+(selectedBag?.name[lang]||'YUANEN'))} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Follow up by email','凭编号补充资料','Enviar más información')}</a>}</>}
+        {sent&&<><strong>{t('Thank you. We have received your enquiry.','已收到您的需求，请保留咨询编号。','Gracias. Hemos recibido su consulta.')}</strong><p>{t('Our team will reply to your email after reviewing the requirements. Keep this reference for follow-up:','我们将核对需求后回复您的邮箱。请保留此编号以便查询：','Nuestro equipo revisará los requisitos y responderá a su correo. Guarde esta referencia:')} <span style={{overflowWrap:'anywhere'}}>{sent}</span></p><a className="button outline" download={sent+'.json'} href={'data:application/json;charset=utf-8,'+encodeURIComponent(receipt)}>{t('Download receipt','下载询价回执','Descargar recibo')}</a>{brand.email&&<a className="button outline" href={'mailto:'+brand.email+'?subject='+encodeURIComponent(sent+' | '+(selectedBag?.name[lang]||'YUANEN'))} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Follow up by email','凭编号补充资料','Enviar más información')}</a>}</>}
         {error&&<p>{error}</p>}
         {error&&<div className="button-row"><a className="button outline" href={emailLink} onClick={()=>trackEnquiry('enquiry_email_open')}><Mail size={18}/>{brand.email}</a><a className="button outline" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div>}
       </div>

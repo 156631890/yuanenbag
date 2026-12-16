@@ -55,3 +55,26 @@ body:has(.planner) :is(.floating-whatsapp,.back-to-top){display:none}
 .pl-results{display:none}
 #pl-list{scroll-margin-top:105px}
 @media(max-width:760px){.planner button.pl-results{display:block;width:100%;padding:12px;border-radius:24px;border:0;background:#075f9c;color:white;font-weight:600}}
+.ds-start,.pick-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#0b324a;color:white;padding:21px 26px;border-radius:18px;margin-bottom:24px}
+.ds-start strong{font-size:21px}
+.ds-start small{display:block;color:#c2dfed;margin-top:4px}
+.ds-start button{color:#123348}
+.ds-start button:hover{background:#d9efff}
+.pick-item{display:grid;grid-template-rows:1fr auto;min-width:0;background:white;border-radius:20px}
+.pick-item>button{width:100%}
+.pick-item label{display:flex;align-items:center;padding:6px 14px;gap:9px;color:#235377;cursor:pointer}
+.planner .pick-item input{min-height:20px;width:19px;height:19px;accent-color:#136ba6}
+.pick-bar{margin:12px 0;position:sticky;top:85px;z-index:3;padding:12px;justify-content:flex-start;gap:10px;font-size:14px}
+.pick-bar button,.pick-table button{background:#e7f6ff;border:0;color:#0b507c;padding:10px;border-radius:10px}
+.pick-bar button:disabled{opacity:.65}
+.pick-table{overflow:auto;max-height:58vh;border-radius:12px;overscroll-behavior-x:contain}
+.pick-table table{border-spacing:0;background:white;font-size:14px;line-height:1.5;text-align:left;width:100%}
+.pick-table :is(th,td){padding:13px;border-bottom:1px solid #dae5eb;min-width:190px;vertical-align:top}
+.pick-table th:first-child{position:sticky;left:0;background:#deebf2;min-width:90px}
+.pick-table thead th{position:sticky;top:0;background:white;z-index:1}
+.pick-table thead th:first-child{z-index:2}
+@media(max-width:760px){.ds-start{padding:16px}.pick-bar{top:65px;gap:6px}.pick-bar button{padding:9px 6px}.pick-table :is(th,td){min-width:154px;padding:9px}.pick-table th:first-child{min-width:74px}}
+.planner .pick-table th{color:#143a54}
+.planner .pick-table td{color:#234356;background:white}
+.planner .pick-item:has(:checked){box-shadow:0 0 0 2px #167ab2}
+.planner .pick-item label:has(:disabled){opacity:.6}
