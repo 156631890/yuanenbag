@@ -378,6 +378,8 @@ const sources = [
   ...Object.values(standardized).map(file => `images/products/${file}`),
   ...Array.from({ length: 7 }, (_, i) => `images/products/standardized/paper-insulated-delivery-bags/${String(i + 1).padStart(2, '0')}.webp`),
 ].map(source => standardized[source.replace(/^images\/products\//, '')] ? `images/products/${standardized[source.replace(/^images\/products\//, '')]}` : source))]
+// The wide homepage photograph keeps the original composition.
+sources.push('images/products/photos-2026-09/compact-lunch-bag-carrying.webp')
 const manifest = {}
 await mkdir('public/images/responsive', { recursive: true })
 for (const source of sources) {

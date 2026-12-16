@@ -23,9 +23,9 @@ if (import.meta.env.SSR || import.meta.env.DEV) {
     images[source.slice(import.meta.env.BASE_URL.length)] = { srcSet, width, height }
   }
 }
-export function responsiveImage(source: string, sizes: string) {
+export function responsiveImage(source: string, sizes: string, original = false) {
   const replacement = (standardized as Record<string,string>)[source.replace(/^images\/products\//, '')]
-  if (source.startsWith('images/products/') && replacement) source = `images/products/${replacement}`
+  if (!original && source.startsWith('images/products/') && replacement) source = `images/products/${replacement}`
   const image = images[source]
   if (!image) return {}
   return {

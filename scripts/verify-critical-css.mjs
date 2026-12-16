@@ -24,6 +24,6 @@ for (const path of [...paths, ...notFoundPaths]) {
 }
 const home = await readFile('dist/index.html', 'utf8')
 const homeStyles = home.match(/<style[^>]*>([\s\S]*?)<\/style>/)[1]
-assert(homeStyles.includes('.cold-chain-hero'), 'The homepage hero must be styled before JavaScript.')
+assert(homeStyles.includes('.ye-cover'), 'The homepage hero must be styled before JavaScript.')
 assert(homeStyles.includes('@media'), 'Initial styles must cover responsive layouts.')
 console.log(`Critical CSS verified for ${paths.length + notFoundPaths.length} pages: initial layout, consent UI, deferred stylesheet and no-JavaScript fallback.`)

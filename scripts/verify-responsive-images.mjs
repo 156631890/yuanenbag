@@ -65,7 +65,7 @@ for (const path of notFoundPaths) {
   assert(!(await readFile(`dist${path.replace(/404\/$/, '404.html')}`, 'utf8')).includes('name="ga4-measurement-id"'))
 }
 const home = await readFile('dist/index.html', 'utf8')
-assert(/cold-chain-range\.webp[^>]*srcset=/i.test(home), 'Hero must have responsive image candidates.')
+assert(/compact-lunch-bag-carrying\.webp[^>]*srcset=/i.test(home), 'Hero must have responsive image candidates.')
 const routes = JSON.parse(await readFile('vercel.json', 'utf8')).routes
 assert.equal(routes.filter(route => route.headers?.Location).length, 3)
 assert(routes.filter(route => route.headers?.Location).every(route => route.status === 308), 'Retired categories must redirect permanently.')
