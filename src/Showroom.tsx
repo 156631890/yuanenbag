@@ -17,7 +17,7 @@ export function LineFilm({lang,full=false}:Props & {full?:boolean}){
 }
 
 const work=[
-  ['tea','self-seal-non-woven-milk-tea-bags',tx('Milk tea','奶茶杯袋','Té con leche'),tx('Green handles pick up the colour of the cups. The print sits between the two handle strips.','绿色提手呼应杯身配色，正面图案安排在两条提手之间。','Las asas verdes combinan con los vasos. El diseño queda entre ambas asas.')],
+  ['tea','self-seal-non-woven-milk-tea-bags',tx('Colours at the counter','门店里的杯袋配色','Colores en el mostrador'),tx('Compare the contrast of a simple mark on blue with a larger illustration on yellow.','对比蓝色袋面上的简洁标志与黄色袋面上的大幅插画。','Compare el símbolo sobre azul con la ilustración de mayor tamaño sobre amarillo.')],
   ['range','self-seal-non-woven-food-service-bags',tx('Takeaway in three sizes','餐饮外卖 · 三种尺寸','Comidas en tres tamaños'),tx('Three widths carry the same brush lettering. A dark base and matching handles frame the design.','三种宽度沿用同一组书法字，深色底边和提手上下呼应。','Tres anchos conservan la misma caligrafía, con asas y base oscuras.')],
   ['counter','self-seal-non-woven-delivery-bags',tx('At the pickup counter','门店取餐场景','En el mostrador'),tx('A yellow panel makes the black lettering easy to spot when several orders stand side by side.','多份订单并排摆放时，黄色袋面上的黑色文字仍然醒目。','El fondo amarillo destaca las letras negras entre varios pedidos.')],
 ] as const
@@ -27,9 +27,9 @@ export function Portfolio({lang,inset=false}:Props & {inset?:boolean}){
     <div className="design-label">{tx('Project gallery','定制案例','Proyectos')[lang]}</div>
     <div className="project-row"><h2>{tx('Printed bags in use','从袋样到门店','Bolsas impresas en uso')[lang]}</h2><a href={href('/cases/',lang)}>{tx('All projects','全部案例','Todos los proyectos')[lang]} ↗</a></div>
     <div className="project-list">{work.map(([photo,slug,title,body])=>{
-      const file='images/showroom/'+photo+'.webp'
+      const file=(photo==='tea'?'images/tour/':'images/showroom/')+photo+'.webp'
       return <a key={photo} href={href('/products/'+slug+'/',lang)}>
-        <div><img src={media(photo+'.webp')} {...responsiveImage(file,'(max-width: 680px) 92vw, (max-width: 1500px) 31vw, 450px')} alt={title[lang]} loading="lazy"/></div>
+        <div><img src={import.meta.env.BASE_URL+file} {...responsiveImage(file,'(max-width: 680px) 92vw, (max-width: 1500px) 31vw, 450px')} alt={title[lang]} loading="lazy"/></div>
         <h3>{title[lang]}<ArrowUpRight size={21} aria-hidden/></h3>
         <p>{body[lang]}</p>
         <span className="project-link">{tx('Explore a similar bag','查看相近袋型','Ver bolsa similar')[lang]}</span>

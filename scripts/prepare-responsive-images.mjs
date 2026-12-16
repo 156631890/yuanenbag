@@ -12,6 +12,7 @@ for (const { source, file, left, top, width, height } of Object.values(crops)) {
 }
 const standardized = JSON.parse(await readFile('src/standardized-product-images.json', 'utf8'))
 const sources = [
+  ...['bread', 'cafe', 'dock', 'floor', 'forming', 'gauge', 'laminate', 'print', 'stock', 'store', 'table', 'tea', 'wrap'].map(name => `images/tour/${name}.webp`),
   ...['02206', '02242', '02249', '02258', '02983', 'p10', 'p20', 'p228', 'p229', 'p24', 'p250', 'p252', 'p256', 'p257', 'p259', 'p262', 'p32', 'p328', 'p329', 'p36', 'p380', 'p400', 'p48', 'p52', 'p54', 'p56', 'p8', 'p87', 'p88'].map(name => `images/projects/${name}.webp`),
   ...['bakery','meals','chilled','tea','range','counter'].map(name => `images/showroom/${name}.webp`),
   'images/products/standardized/studio13/cake.webp',

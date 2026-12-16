@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {lazy,Suspense,useState} from 'react'
 import {ArrowUpRight} from 'lucide-react'
 import {type Bag,type Lang,tx} from './data'
 import {href} from './routes'
@@ -6,7 +6,9 @@ import {productFamily} from './product-classification'
 import {responsiveImage} from './responsive-images'
 import {productImages,imageUrl} from './product-media'
 
+const Diagram=lazy(()=>import('./Diagram'))
 export default function ProductStudy({bag,lang}:{bag:Bag;lang:Lang}){
+ const [diagram,showDiagram]=useState(false)
  const [tab,select]=useState(0)
  const family=productFamily(bag)
  const gallery=productImages(bag)
@@ -33,14 +35,21 @@ export default function ProductStudy({bag,lang}:{bag:Bag;lang:Lang}){
    <div className="study-text">
     <div className="design-label">{bag.short[lang]}</div>
     <h2>{t('Check your sample','样品怎么验','Revise su muestra')}</h2>
-    <div className="study-tabs">{steps.map(([label],i)=><button key={label} aria-pressed={tab===i} onClick={()=>select(i)}>{label}</button>)}</div>
+    <div className="study-tabs">{steps.map(([label],i)=><button key={label} aria-pressed={tab===i} onClick={()=>select(i)}><span>{i+1}</span> {label}</button>)}</div>
     <div aria-live="polite"><strong>{steps[tab][1]}</strong><p>{steps[tab][2]}</p></div>
     <a href={sample?href('/cases/'+sample+'/',lang):href('/contact/',lang)+'?bag='+bag.slug}>{sample?t('See a related project','查看相近案例','Ver proyecto relacionado'):t('Discuss this sample','咨询这款样品','Consultar la muestra')} <ArrowUpRight size={17}/></a>
    </div>
-   <div className="study-frame">
+   <div className="study-media">
+    <div className="study-switch">
+     <button aria-pressed={!diagram} onClick={()=>showDiagram(false)}>{t('Photos & clips','实拍展示','Fotos y vídeos')}</button>
+     <button aria-pressed={diagram} onClick={()=>showDiagram(true)}>{t('Explore structure','结构示意','Ver estructura')}</button>
+    </div>
+    {diagram&&<Suspense fallback={<div className="diagram" aria-busy="true"/>}><Diagram family={family} lang={lang} labels={steps.map(step=>step[0])} index={tab} choose={select}/></Suspense>}
+    <div hidden={diagram} className="study-frame">
      {frames.map((photo,i)=>photo&&!(film&&i===2)&&!(sheet&&i===1)&&<img key={i} hidden={i!==tab} src={imageUrl(photo.file)} {...responsiveImage('images/products/'+photo.file,'(max-width:760px) 90vw, 42vw')} alt={photo.label?.[lang]||bag.short[lang]} loading="lazy"/>)}
-     {sheet&&tab===1&&<figure><video controls playsInline preload="none" aria-label={t('Sheet processing','片材加工','Procesado de láminas')} poster={import.meta.env.BASE_URL+'images/projects/sheet.webp'} src={import.meta.env.BASE_URL+'images/projects/sheet.mp4'}/><figcaption>{t('Workshop reference · foil-faced sheet processing','车间参考 · 铝膜片材加工','Taller · procesado de láminas metalizadas')}</figcaption></figure>}
-     {film&&tab===2&&<figure><video controls playsInline preload="none" aria-label={t('Bag opening detail','袋口细节','Detalle de apertura')} poster={import.meta.env.BASE_URL+'images/projects/02983.webp'} src={import.meta.env.BASE_URL+'images/projects/02983.mp4'}/><figcaption>{t('Closure demonstration on a different sample','其他样袋的袋口演示','Demostración del cierre en otra muestra')}</figcaption></figure>}
+     {!diagram&&sheet&&tab===1&&<figure><video controls playsInline preload="none" aria-label={t('Sheet processing','片材加工','Procesado de láminas')} poster={import.meta.env.BASE_URL+'images/projects/sheet.webp'} src={import.meta.env.BASE_URL+'images/projects/sheet.mp4'}/><figcaption>{t('Workshop reference · foil-faced sheet processing','车间参考 · 铝膜片材加工','Taller · procesado de láminas metalizadas')}</figcaption></figure>}
+     {!diagram&&film&&tab===2&&<figure><video controls playsInline preload="none" aria-label={t('Bag opening detail','袋口细节','Detalle de apertura')} poster={import.meta.env.BASE_URL+'images/projects/02983.webp'} src={import.meta.env.BASE_URL+'images/projects/02983.mp4'}/><figcaption>{t('Closure demonstration on a different sample','其他样袋的袋口演示','Demostración del cierre en otra muestra')}</figcaption></figure>}
+   </div>
    </div>
  </section>
 }

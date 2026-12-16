@@ -7,7 +7,7 @@ import {responsiveImage} from './responsive-images'
 import './cases.css'
 
 function Shot({id,alt,priority=false}:{id:string;alt:string;priority?:boolean}){
- const file=projectFile(id)
+ const file=id==='table-view'?'images/tour/table.webp':projectFile(id)
  return <img src={import.meta.env.BASE_URL+file} {...responsiveImage(file,priority?'(max-width:760px) 95vw, 54vw':'(max-width:680px) 92vw, 32vw')} loading={priority?'eager':'lazy'} alt={alt}/>
 }
 
@@ -33,7 +33,7 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
     <a className="button primary" href={current?href('/contact/',lang)+'?bag='+lead.product:'#gallery'}>{current?t('Request a similar design','咨询相近款式','Solicitar diseño similar'):t('Browse all projects','浏览全部案例','Ver proyectos')}<ArrowRight size={18}/></a>
     {current&&<a className="case-related" href={href('/products/'+lead.product+'/',lang)}>{t('Similar product','相近产品','Producto similar')} · {product.short[lang]} ↗</a>}
    </div>
-   <a href={current?'#gallery':url} className="case-cover"><Shot id={lead.images[0]} alt={lead.title[lang]} priority/>
+   <a href={current?'#gallery':url} className="case-cover"><Shot id={current?lead.images[0]:'table-view'} alt={lead.title[lang]} priority/>
    <span>{current?t('View details','查看细节','Ver detalles'):lead.title[lang]} <ArrowUpRight size={16}/></span></a>
   </section>
   <section id="gallery">

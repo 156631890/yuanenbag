@@ -21,3 +21,5 @@ import './manufacturing.css'
 import './studio.css'
 import './design.css'
 import './product-study.css'
+
+import './campaign.css'

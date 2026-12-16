@@ -124,7 +124,7 @@ export function render(path = '/', indexable = false) {
   const currentBag = bags.find(b=>b.slug===page.slug)
   const project=page.type==='case'?projects.find(p=>p.slug===page.slug):undefined
   if(page.type==='cases') graph.push({'@type':'CollectionPage',url,name:page.title[lang],mainEntity:{'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title[lang],url:absolute(href(casePath(p),lang))}))}})
-  const shareImage = (project?projectFile(project.images[0]):page.type==='cases'?projectFile(projects[3].images[0]):undefined) || order?.photo || factoryPhoto || heroFile || (page.type === 'guide' && page.slug === 'insulated-bag-materials' ? guideImages[page.slug] : undefined) || editorialArticle?.image?.file || (currentBag?.image ? `images/products/${productImageFile(productImages(currentBag)[0].file)}` : 'images/factory/2026/longgang-production.webp')
+  const shareImage = (project?projectFile(project.images[0]):page.type==='cases'?'images/tour/table.webp':undefined) || order?.photo || factoryPhoto || heroFile || (page.type === 'guide' && page.slug === 'insulated-bag-materials' ? guideImages[page.slug] : undefined) || editorialArticle?.image?.file || (currentBag?.image ? `images/products/${productImageFile(productImages(currentBag)[0].file)}` : 'images/factory/2026/longgang-production.webp')
   // Quote-only pages have no public offer or reviews; retain their gallery on WebPage.
   if (page.type === 'bag' && currentBag?.collection) {
     const webPage = graph.find(item=>item['@type']==='WebPage')!
