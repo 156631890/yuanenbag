@@ -198,8 +198,8 @@
 .collection-showcase .collection-title{align-items:flex-start;gap:8px}
 .collection-showcase .collection-title svg{flex:none;width:19px;height:19px;margin-top:3px}
 .collection-showcase .collection-title h3{font-size:clamp(16px,1.24vw,20px);line-height:1.38;letter-spacing:-.012em}
-.product-page .product-detail .product-intro h1{font-size:clamp(32px,3.05vw,46px);letter-spacing:-.03em;line-height:1.16;text-wrap:pretty}
-.product-detail .product-intro .lead{font-size:clamp(16px,1.2vw,19px);line-height:1.62}
+main .product-page .product-detail .product-intro h1{font-size:clamp(32px,3.05vw,46px);letter-spacing:-.03em;line-height:1.16;text-wrap:pretty}
+main .product-page .product-detail .product-intro .lead{font-size:clamp(16px,1.2vw,19px);line-height:1.62}
 .product-detail .product-quick-contact{gap:12px}
 .product-detail .product-quick-contact .button{font-size:14px;min-height:50px;padding:12px 20px}
 .product-page .gallery-stage{background:#f6f6f4;border:1px solid var(--line)}
@@ -234,10 +234,10 @@ html:lang(zh) .cold-hero-copy h1,html:lang(zh) .product-page .product-intro h1{l
  .product-page .product-detail{gap:18px}
  .product-page .product-detail>.product-intro{display:contents}
  .product-page .product-detail>.product-intro>.eyebrow{margin:0 0 -9px}
- .product-page .product-detail>.product-intro h1{font-size:clamp(25px,7.1vw,32px);margin:0;line-height:1.2}
- .product-page .product-detail>.product-intro>.lead{font-size:15px;line-height:1.57;margin:-5px 0 0}
- .product-page .product-detail .product-quick-contact{margin:0;gap:10px}
- .product-page .product-quick-contact>.button{padding:10px 6px;font-size:13px;min-height:48px;gap:6px;flex:1 1 0}
+ main .product-page .product-detail>.product-intro h1{font-size:clamp(25px,7.1vw,32px);margin:0;line-height:1.2}
+ main .product-page .product-detail>.product-intro>.lead{font-size:15px;line-height:1.57;margin:-5px 0 0}
+ main .product-page .product-detail .product-quick-contact{margin:0;gap:10px}
+ main .product-page .product-detail .product-quick-contact>.button{padding:10px 6px;font-size:13px;min-height:48px;gap:6px;flex:1 1 0}
  .product-page .product-detail>.product-gallery{order:1;min-width:0}
  .product-page .product-detail .product-purchase-summary{order:2;margin:0;padding-top:14px}
  .product-page .product-detail>.product-specifications{order:3}
