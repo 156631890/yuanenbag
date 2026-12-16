@@ -54,3 +54,6 @@ export { default as ProductPurchaseDetails } from './ProductPurchaseDetails'
 
 export { default as Privacy } from './Privacy'
 export { default as ContainerLinerSections } from './ContainerLinerSections'
+
+export {default as Factory} from './FactoryPage'
+export {Workshop} from './Manufacturing'

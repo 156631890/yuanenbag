@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
-import { render, paths, notFoundPaths } from '../.ssr/entry-server.js'
+import { render, paths, notFoundPaths, factoryGuide } from '../.ssr/entry-server.js'
 import { loadEnv } from 'vite'
 import { isIndexable } from './indexing.mjs'
 import { analyticsMeasurementId } from './analytics-config.mjs'
@@ -53,3 +53,5 @@ await writeFile(resolve('dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-
 await writeFile(resolve('dist/robots.txt'), `User-agent: *\nAllow: /\n${indexable ? `Sitemap: ${site}${base}/sitemap.xml\n` : ''}`)
 await writeFile(resolve('dist/.nojekyll'), '')
 console.log(`Prerendered ${paths.length} multilingual pages + ${notFoundPaths.length} localized 404 pages. Indexing: ${indexable ? 'enabled' : 'disabled for preview'}.`)
+
+if(indexable)await writeFile(resolve('dist/llms.txt'),factoryGuide+'\n')

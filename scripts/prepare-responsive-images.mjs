@@ -12,6 +12,15 @@ for (const { source, file, left, top, width, height } of Object.values(crops)) {
 }
 const standardized = JSON.parse(await readFile('src/standardized-product-images.json', 'utf8'))
 const sources = [
+  'images/factory/plant16/laminate.webp',
+  'images/factory/plant16/printline.webp',
+  'images/factory/plant16/measure.webp',
+  'images/factory/plant16/outfeed.webp',
+  'images/factory/plant16/segregation.webp',
+  'images/factory/plant16/press.webp',
+  'images/factory/plant16/bench.webp',
+  'images/factory/plant16/aisle.webp',
+
   "images/editorial/2026-12-12/carton-pallet-support-reference.webp",
   "images/editorial/2026-12-12/board-box-insulated-parcel.webp",
   "images/editorial/2026-12-12/pallet-cover-material-joint-reference.webp",

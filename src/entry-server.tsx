@@ -1,3 +1,4 @@
+import { scale,equipment,planning,plantQuestions } from './Manufacturing'
 import { guideImages } from './guide-images'
 import { collectionContent } from './collection-content'
 import { classificationFor, productClassifications, productFamilies, productMaterials } from './product-classification'
@@ -24,6 +25,7 @@ export function render(path = '/', indexable = false) {
   const url = absolute(href(page.path, lang))
   const brandId = brand.site + '/#brand'
   const organization = { '@type':'Organization', '@id':`${brand.site}/#organization`, name:lang==='zh' ? brand.chineseName : brand.name, legalName:brand.chineseName,
+    description:scale[lang]+' '+equipment[lang],
     alternateName:lang==='zh' ? ['远恩', brand.name] : ['远恩', brand.chineseName],
     sameAs:[brand.domesticSite + '#organization'], brand:{'@id':brandId},
     contactPoint:[
@@ -35,6 +37,7 @@ export function render(path = '/', indexable = false) {
     {'@type':'WebSite','@id':`${brand.site}/#website`,url:brand.site,name:brand.name,publisher:{'@id':organization['@id']},inLanguage:languages.map(language=>locales[language].tag)}, {'@type':'WebPage','@id':`${url}#webpage`,url,name:page.title[lang],description:page.description![lang],inLanguage:locales[lang].tag,isPartOf:{'@id':`${brand.site}/#website`}}]
   if (page.type === 'about' || page.type === 'contact') {
     const currentPage = graph.find(node=>node['@type']==='WebPage')!
+    if(page.type==='about')currentPage.image=['laminate','printline','measure'].map(file=>absolute(href('/', 'en')+'images/factory/plant16/'+file+'.webp'))
     currentPage.mainEntity = {'@id':organization['@id']}
   }
   if (page.type !== 'home' && page.type !== '404') {
@@ -53,6 +56,7 @@ export function render(path = '/', indexable = false) {
     crumbs.push({name:page.title[lang].split(' | ')[0],item:url})
     graph.push({'@type':'BreadcrumbList',itemListElement:crumbs.map((item,i)=>({'@type':'ListItem',position:i+1,...item}))})
   }
+  if (page.type === 'about') graph.push({'@type':'FAQPage',inLanguage:locales[lang].tag,mainEntity:plantQuestions.map(({q,a})=>({'@type':'Question',name:q[lang],acceptedAnswer:{'@type':'Answer',text:a[lang]}}))})
   if (page.type === 'home' || page.type === 'bag') {
     const bag = bags.find(b=>b.slug===page.slug)
     const questions = bag ? [{q:bag.question,a:bag.answer},productEnquiryFAQ(bag.slug)||faq[2],commercialFAQ(bag.slug)||faq[3]] : faq
@@ -89,10 +93,15 @@ export function render(path = '/', indexable = false) {
     `<meta property="og:image" content="${escape(absolute(href('/', 'en')+shareImage))}" />`,
     `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>`,
   ].join('\n    ')
-  const clientModules: Record<string,string> = {buyingQuestions:'src/buyer-questions/buyer-questions.tsx',home:'src/CustomerBrands.tsx',about:'src/CustomerBrands.tsx',collection:'src/CollectionPage.tsx',catalog:'src/CatalogBrowser.tsx',bag:'src/ProductSections.tsx',contact:'src/Enquiry.tsx',customization:'src/CustomizationOrderOptions.tsx'}
+  const clientModules: Record<string,string> = {buyingQuestions:'src/buyer-questions/buyer-questions.tsx',home:'src/CustomerBrands.tsx',about:'src/FactoryPage.tsx',collection:'src/CollectionPage.tsx',catalog:'src/CatalogBrowser.tsx',bag:'src/ProductSections.tsx',contact:'src/Enquiry.tsx',customization:'src/CustomizationOrderOptions.tsx'}
   const clientModule = page.type === 'guide' && page.slug === 'insulated-bag-materials' ? 'src/ExpandedGuide.tsx' : page.slug==='insulated-shipping-container-liners' ? 'src/ContainerLinerSections.tsx' : page.slug==='insulated-shopping-trolley-bags' ? 'src/TrolleyBagSections.tsx' : page.slug==='insulated-wine-bags' ? 'src/WineBagSections.tsx' : page.slug==='insulated-drum-covers' ? 'src/DrumCoverSections.tsx' : page.slug==='insulated-ibc-covers' ? 'src/IBCCoverSections.tsx' : page.slug==='insulated-roll-cage-covers' ? 'src/CageCoverSections.tsx' : page.slug==='foil-bubble-insulation-rolls' ? 'src/BubbleRollSections.tsx' : page.slug==='insulated-pallet-covers' ? 'src/PalletCoverSections.tsx' : page.slug==='epe-foam-foil-insulation-rolls' ? 'src/InsulationRollSections.tsx' : page.type==='guide'&&page.slug==='bag-material-comparison' ? 'src/ExpandedComparisonGuide.tsx' : page.type==='guide'&&page.slug==='ice-pack-selection' ? 'src/ExpandedIceGuide.tsx' : page.type==='guide'&&page.slug==='custom-bag-order-checklist' ? 'src/ExpandedOrderGuide.tsx' : clientModules[page.type]
   const editorialModules = page.type === 'editorialArticle'
     ? ['src/EditorialArticlePage.tsx', `src/articles/${page.slug}.ts`]
     : ['guides', 'guideArchive', 'industryArchive'].includes(page.type) ? ['src/EditorialPages.tsx'] : []
   return {html:renderToString(<App path={path}/>),head,lang:locales[lang].tag,url,clientModule,clientModules:editorialModules.length ? editorialModules : clientModule ? [clientModule] : []}
 }
+
+export const factoryGuide = ['# YUANEN | 温州远恩工艺品有限公司', ...languages.map(lang=>{
+ const page=(slug:string)=>brand.site+href(slug,lang)
+ return ['## '+locales[lang].tag,scale[lang],equipment[lang],planning[lang],...['/about/','/customization/','/quality/','/contact/'].map(slug=>'- ['+pages.find(p=>p.path===slug)!.title[lang]+']('+page(slug)+')')].join('\n\n')
+})].join('\n\n')

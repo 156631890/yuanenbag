@@ -58,3 +58,6 @@ export const ProductPurchaseDetails = lazy(() => import('./ProductPurchaseDetail
 
 export const Privacy = lazy(() => import('./Privacy'))
 export const ContainerLinerSections = lazy(() => import('./ContainerLinerSections'))
+
+export const Factory = lazy(()=>import('./FactoryPage'))
+export const Workshop = lazy(()=>import('./Manufacturing').then(m=>({default:m.Workshop})))
