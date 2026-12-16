@@ -1,0 +1,143 @@
+{
+  "foil-insulated-box-liners": [
+    "foil-facing",
+    "quality-control"
+  ],
+  "gusseted-foil-cake-bags": [
+    "foil-facing"
+  ],
+  "open-top-foil-bags": [
+    "foil-facing"
+  ],
+  "self-adhesive-foil-bags": [
+    "foil-facing"
+  ],
+  "insulated-pallet-covers": [
+    "foil-facing"
+  ],
+  "epe-foam-foil-insulation-rolls": [
+    "epe-foam",
+    "bubble-insulation"
+  ],
+  "square-zipper-cake-cooler": [
+    "epe-foam"
+  ],
+  "upright-grocery-cooler": [
+    "epe-foam"
+  ],
+  "wide-base-meal-cooler": [
+    "epe-foam"
+  ],
+  "gusseted-self-seal-foil-bags": [
+    "epe-foam",
+    "bag-making-sealing"
+  ],
+  "self-seal-non-woven-milk-tea-bags": [
+    "nonwoven-fabric"
+  ],
+  "self-seal-non-woven-bakery-bags": [
+    "nonwoven-fabric"
+  ],
+  "self-seal-non-woven-cake-bags": [
+    "nonwoven-fabric"
+  ],
+  "insulated-shopping-trolley-bags": [
+    "nonwoven-fabric"
+  ],
+  "insulated-wine-bags": [
+    "nonwoven-fabric"
+  ],
+  "insulated-beverage-delivery-bags": [
+    "nonwoven-fabric"
+  ],
+  "foil-bubble-insulation-rolls": [
+    "bubble-insulation"
+  ],
+  "insulated-drum-covers": [
+    "bubble-insulation"
+  ],
+  "insulated-shipping-container-liners": [
+    "bubble-insulation"
+  ],
+  "self-seal-non-woven-delivery-bags": [
+    "lamination-coating",
+    "printing-branding"
+  ],
+  "self-seal-non-woven-food-service-bags": [
+    "lamination-coating"
+  ],
+  "paper-insulated-delivery-bags": [
+    "lamination-coating"
+  ],
+  "machine-formed-gusseted-foil-bags": [
+    "lamination-coating",
+    "bag-making-sealing"
+  ],
+  "hand-finished-gusseted-foil-bags": [
+    "lamination-coating",
+    "bag-making-sealing"
+  ],
+  "insulated-roll-cage-covers": [
+    "lamination-coating"
+  ],
+  "iridescent-blue-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "iridescent-orange-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "iridescent-pink-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "lake-blue-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "pink-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "red-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "yellow-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "coffee-insulated-cooler-bags": [
+    "printing-branding"
+  ],
+  "gold-trim-insulated-cake-bags": [
+    "printing-branding"
+  ],
+  "compact-insulated-lunch-bags": [
+    "bag-making-sealing"
+  ],
+  "insulated-catering-bags": [
+    "bag-making-sealing"
+  ],
+  "insulated-ice-cream-delivery-bags": [
+    "bag-making-sealing"
+  ],
+  "insulated-meal-prep-bags": [
+    "bag-making-sealing"
+  ],
+  "insulated-pizza-delivery-bags": [
+    "bag-making-sealing"
+  ],
+  "insulated-ibc-covers": [
+    "bag-making-sealing"
+  ],
+  "segmented-ice-sheets": [
+    "quality-control"
+  ],
+  "double-film-self-absorbing-ice-packs": [
+    "quality-control"
+  ],
+  "self-absorbing-ice-packs": [
+    "quality-control"
+  ],
+  "side-absorbing-ice-packs": [
+    "quality-control"
+  ],
+  "water-fill-ice-packs": [
+    "quality-control"
+  ]
+}

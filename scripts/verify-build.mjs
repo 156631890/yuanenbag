@@ -5,6 +5,19 @@ import { loadEnv } from 'vite'
 import { isIndexable } from './indexing.mjs'
 import { paths, notFoundPaths, catalogAudit, documentationAudit } from '../.ssr/entry-server.js'
 
+const notes=JSON.parse(await readFile('src/materials.json','utf8'))
+assert.equal(notes.length,8)
+assert.deepEqual(new Set(notes.flatMap(m=>m.products.map(p=>p.slug))),new Set(catalogAudit.bags.map(p=>p.slug)))
+for (const m of notes) {
+  const path='/materials/'+m.slug+'/'
+  assert(paths.includes(path))
+  for(const [kind,items] of [['products',m.products],['applications',m.related]]){
+    for(const s of items){
+      const content=await readFile('dist/'+kind+'/'+s.slug+'/index.html','utf8')
+      assert(content.includes(path), 'Missing link from '+s.slug+' to '+path)
+    }
+  }
+}
 const applications = JSON.parse(await readFile('src/application-data.json','utf8'))
 assert.equal(applications.length,8)
 assert.deepEqual(new Set(applications.flatMap(s=>s.products.map(p=>p.slug))),new Set(catalogAudit.bags.map(p=>p.slug)))
@@ -425,10 +438,10 @@ for (const file of files) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
     assert(canonical && !canonicals.has(canonical),`Missing or duplicate canonical: ${file}`)
     canonicals.add(canonical)
-    const localized = relative !== "/buying-questions/" && !/^\/applications\/[^/]+\/$/.test(relative)
+    const localized = !/^\/materials\/(?:[^/]+\/)?$/.test(relative) && relative !== "/buying-questions/" && !/^\/applications\/[^/]+\/$/.test(relative)
     if (!localized) {
       assert(!paths.includes('/zh'+relative) && !paths.includes('/es'+relative))
-      if (relative.startsWith('/applications/')) {
+      if (relative.startsWith('/applications/') || relative.startsWith('/materials/') && relative!=='/materials/') {
         const graph=JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
         assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,2)
         assert(graph.find(x=>x['@type']==='WebPage').mainEntity.numberOfItems>=3)

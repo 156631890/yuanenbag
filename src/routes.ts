@@ -45,9 +45,17 @@ const applicationIndex = [
     "Custom Printed Insulated Bags and Artwork Proofs"
   ]
 ]
+import materialIndex from './materials-index.json'
+const materialCopy = import.meta.env.SSR ? (await import('./materials.json')).default : []
 const applicationCopy = import.meta.env.SSR ? (await import('./application-data.json')).default : []
 const englishOnly = (en:string) => ({en,zh:'',es:''})
 export const pages: Page[] = [
+  {path:'/materials/',type:'materials',languages:['en'],title:englishOnly('Insulated Packaging Materials and Manufacturing | YUANEN'),description:englishOnly('Explore foil facings, EPE foam, nonwoven fabric and bubble insulation. See how YUANEN laminates, prints, forms and checks insulated packaging.')},
+  ...materialIndex.map(({slug,title}):Page=>({
+    path:'/materials/'+slug+'/',slug,type:'material',languages:['en'],
+    title:englishOnly(title+' | YUANEN'),
+    description:englishOnly(materialCopy.find(m=>m.slug===slug)?.description || '')
+  })),
   ...applicationIndex.map(([slug,title]):Page=>({
     path:'/applications/'+slug+'/', slug, type:'application', languages:['en'],
     title:englishOnly(title+' | YUANEN'),

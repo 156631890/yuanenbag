@@ -59,3 +59,4 @@ export {default as Factory} from './FactoryPage'
 export {Workshop} from './Manufacturing'
 
 export { default as Applications } from './Applications'
+export { default as Materials } from './Materials'

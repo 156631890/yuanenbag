@@ -1,0 +1,760 @@
+[
+  {
+    "slug": "foil-facing",
+    "name": "Foil facings",
+    "title": "Aluminum Foil and Metallized Film for Insulated Bags",
+    "description": "Read a foil bag specification from the outside in. Compare facing materials, check the fold at the base and tell us which side faces the packed goods.",
+    "photo": "images/factory/2026/silver-roll.webp",
+    "alt": "Reflective roll on the converting line",
+    "guide": "foil-metallised-lining-specification",
+    "guideTitle": "A Silver Lining Needs a Layer Specification",
+    "related": [
+      {
+        "name": "Seafood & frozen food",
+        "slug": "seafood-frozen-food-shipping"
+      },
+      {
+        "name": "Industrial loads",
+        "slug": "industrial-thermal-protection"
+      }
+    ],
+    "products": [
+      {
+        "slug": "foil-insulated-box-liners",
+        "name": "Foil insulated liners for shipping boxes",
+        "reason": "Inspect the base corners after folding the liner into the carton.",
+        "concept": false
+      },
+      {
+        "slug": "gusseted-foil-cake-bags",
+        "name": "Gusseted foil bags for boxed cakes",
+        "reason": "Slide a rigid cake board past the folded side panels.",
+        "concept": false
+      },
+      {
+        "slug": "open-top-foil-bags",
+        "name": "Open-top foil insulated pouches",
+        "reason": "Check the opening against the sealed pack at its widest point.",
+        "concept": false
+      },
+      {
+        "slug": "self-adhesive-foil-bags",
+        "name": "Self-adhesive foil insulated pouches",
+        "reason": "Allow room for the adhesive flap above the contents.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-pallet-covers",
+        "name": "Insulated pallet covers for wrapped loads",
+        "reason": "Mark which face sits against the wrapped pallet.",
+        "concept": true
+      }
+    ],
+    "checks": [
+      [
+        "What does “silver lining” tell us?",
+        "The words “silver lining” describe a finish. A metallized film carries a thin metal deposit on a film substrate. Aluminum foil is a separate metal layer. Both can look silver in a photo. If your contract calls for foil, name it on the order and ask for the layer specification."
+      ],
+      [
+        "Mark both faces on a sketch",
+        "Draw a line from the outside of the carton to the product. Label the facing, foam or bubble core, and inner surface in order. Mark the side that will rub against the box and the side that touches the sealed pack. That sketch helps us spot a reversed layer before we make a sample."
+      ],
+      [
+        "The fold worth opening",
+        "Fit a liner into the smallest carton in the range. Push the base into place, close the lid and take the liner out again. Open the tightest corner under a light. Photograph any lifting or splits with the fold still visible."
+      ],
+      [
+        "A sample note for the drawing",
+        "“Reflective face towards the carton wall. Confirm the facing material and core separately. Show the finished inside dimensions after all four corners are folded.” Change the orientation to match your design."
+      ]
+    ],
+    "questions": [
+      [
+        "Can I tell foil from metallized film by looking at the edge?",
+        "An edge photo can show the order of layers. Ask for the material description for that particular roll to confirm what makes the surface reflective."
+      ],
+      [
+        "Will a second silver face extend delivery time?",
+        "The result depends on the complete pack, air gaps and route. Compare both versions with the same contents, coolant and temperature limits before changing the specification."
+      ]
+    ],
+    "contact": [
+      "Check a liner drawing",
+      "Send the carton’s inside dimensions, a layer sketch and a photo of the tightest corner. Tell us if your specification requires aluminum foil."
+    ]
+  },
+  {
+    "slug": "epe-foam",
+    "name": "EPE foam",
+    "title": "EPE Foam Thickness for Insulated Bags and Liners",
+    "description": "Specify the foam core separately from the finished laminate. Check how seams, corners and lid clearance change when you switch foam thickness.",
+    "photo": "images/factory/plant16/measure.webp",
+    "alt": "Checking the thickness of a finished reflective laminate",
+    "guide": "foam-core-total-laminate-thickness",
+    "guideTitle": "Define Which Layer an Insulation Thickness Quote Measures",
+    "related": [
+      {
+        "name": "Bakery & cake packaging",
+        "slug": "bakery-cake-packaging"
+      },
+      {
+        "name": "Restaurants & takeaway",
+        "slug": "restaurant-takeaway-packaging"
+      },
+      {
+        "name": "Grocery & fresh food",
+        "slug": "grocery-fresh-food-delivery"
+      }
+    ],
+    "products": [
+      {
+        "slug": "epe-foam-foil-insulation-rolls",
+        "name": "Foil-faced EPE foam insulation rolls",
+        "reason": "Request a roll sample with the facing and core listed separately.",
+        "concept": true
+      },
+      {
+        "slug": "square-zipper-cake-cooler",
+        "name": "Square insulated cake bags with zip lids",
+        "reason": "Check the zip track over the tallest cake box.",
+        "concept": false
+      },
+      {
+        "slug": "upright-grocery-cooler",
+        "name": "Upright insulated grocery bags for food delivery",
+        "reason": "Compare inside width with a full grocery load.",
+        "concept": false
+      },
+      {
+        "slug": "wide-base-meal-cooler",
+        "name": "Wide-base insulated bags for takeaway meals",
+        "reason": "Watch the corners when the handles take the weight.",
+        "concept": false
+      },
+      {
+        "slug": "gusseted-self-seal-foil-bags",
+        "name": "Self-seal gusseted foil bags for food boxes",
+        "reason": "Measure how much room the folded base leaves for the food box.",
+        "concept": false
+      }
+    ],
+    "checks": [
+      [
+        "Which thickness goes on the order?",
+        "Expanded polyethylene (EPE) is the foam core in these constructions. Give the core and the complete laminated sheet separate lines on the drawing. A gauge across the finished panel picks up the facing as well."
+      ],
+      [
+        "Make room for the corners",
+        "A thicker wall takes up space on both sides of a box. The loss can be greater at a folded corner where several layers meet. Before changing the outside dimensions, slide the widest pack into a finished sample and close it without pushing down."
+      ],
+      [
+        "Compare readings in pairs",
+        "Keep a flat offcut beside a finished bag. Ask where the reading was taken and how much pressure the gauge applied. Compare flat areas with flat areas. A reading at a compressed seam answers a different question."
+      ],
+      [
+        "When the lid starts to drag",
+        "Mark the point where the zipper catches. Try the same box without the top insert, then put the insert back. This isolates a clearance problem without changing both the foam and the bag pattern at once."
+      ]
+    ],
+    "questions": [
+      [
+        "Is the thickness on a roll label the usable wall thickness?",
+        "Check whether the label refers to bare foam or a laminate. Measure the finished sample again near the opening where the material turns back on itself."
+      ],
+      [
+        "Can we keep the carton size when we add foam?",
+        "Try the largest product and coolant together inside the revised liner. If the top flaps spring back, measure the remaining headroom before agreeing to the change."
+      ]
+    ],
+    "contact": [
+      "Compare two foam samples",
+      "Include the current core thickness if known, finished box size, required inside clearance and order volume. A marked photo of a tight lid is useful."
+    ]
+  },
+  {
+    "slug": "nonwoven-fabric",
+    "name": "Nonwoven fabric",
+    "title": "Nonwoven Fabric for Insulated Bags and Carry Handles",
+    "description": "Choose a nonwoven outer panel for insulated carry bags. Compare fabric weight, handle attachment and the way the finished bag stands under load.",
+    "photo": "images/factory/2026/taizhou-materials.webp",
+    "alt": "Roll stock stored in the materials area",
+    "guide": "nonwoven-basis-weight-thickness-bag-mass",
+    "guideTitle": "Separate Nonwoven Basis Weight, Thickness and Bag Mass",
+    "related": [
+      {
+        "name": "Coffee & bubble tea",
+        "slug": "coffee-bubble-tea-delivery"
+      },
+      {
+        "name": "Grocery & fresh food",
+        "slug": "grocery-fresh-food-delivery"
+      },
+      {
+        "name": "Bakery & cake packaging",
+        "slug": "bakery-cake-packaging"
+      }
+    ],
+    "products": [
+      {
+        "slug": "self-seal-non-woven-milk-tea-bags",
+        "name": "Self-seal insulated bags for milk tea and coffee",
+        "reason": "Check whether the handles pull in against the cup lids.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-bakery-bags",
+        "name": "Self-seal insulated bags for bakery boxes",
+        "reason": "Look at the panel above the bakery box after sealing.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-cake-bags",
+        "name": "Self-seal insulated cake bags with handles",
+        "reason": "Lift a full cake box without tilting the board.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-shopping-trolley-bags",
+        "name": "Insulated shopping trolley bags with rear straps",
+        "reason": "Try the rear straps on the actual cart frame.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-wine-bags",
+        "name": "Insulated wine carriers with bottle dividers",
+        "reason": "Check the divider height with two bottles inside.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-beverage-delivery-bags",
+        "name": "Insulated delivery bags with cup dividers",
+        "reason": "Lift the divider insert out and inspect how it sits against the sidewall.",
+        "concept": false
+      }
+    ],
+    "checks": [
+      [
+        "What does the fabric weight cover?",
+        "A nonwoven outer panel gives an insulated bag its carrying surface. Its weight in grams per square metre describes a specified sheet. Ask whether that figure includes the film. The finished bag also has a lining, handles and sometimes a separate foam layer."
+      ],
+      [
+        "Watch the handle ends",
+        "Put the usual order inside and lift by both handles. Look along the top edge. If it draws into a V, mark where it creases and measure the distance between the attachment points. Take a second photo after you set it down."
+      ],
+      [
+        "A counter test for soft sides",
+        "Stand an empty bag open on the packing counter. Load a wide box with one hand and watch whether the near edge folds in. A change to the opening or base can save a packer more time than a heavier fabric."
+      ],
+      [
+        "Keep a swatch with the order",
+        "Staple a labelled offcut to the approved drawing, away from the colour patch. Identify the fabric weight, coated side, handle width and attachment method. Keep one complete bag for comparison on the next run."
+      ]
+    ],
+    "questions": [
+      [
+        "Does a higher GSM mean the handles can carry more?",
+        "GSM measures mass per area. Handle width, attachment and panel construction also affect the finished bag. Agree on a loaded carry trial for the actual design."
+      ],
+      [
+        "Can we use the same fabric for a cake box and a cup tray?",
+        "Possibly. Test the broad cake board for corner pressure and the narrow cup tray for tipping. Those loads pull on the side panels in different places."
+      ]
+    ],
+    "contact": [
+      "Review a handle sample",
+      "Tell us the heaviest order, how far it is carried, panel colour and quantity. Include a photo of the current handles under load."
+    ]
+  },
+  {
+    "slug": "bubble-insulation",
+    "name": "Bubble insulation",
+    "title": "Reflective Bubble Insulation Rolls for Packaging",
+    "description": "Plan the cut width, fold direction and overlap of foil-faced bubble insulation. Compare a trial wrap with a foam panel before specifying a roll.",
+    "photo": "images/factory/2026/customization-insulation-processing.webp",
+    "alt": "Sheet material passing between workshop rollers",
+    "guide": "insulated-bag-materials",
+    "guideTitle": "Insulated Bag Materials: EPE, Lining & Closures",
+    "related": [
+      {
+        "name": "Industrial loads",
+        "slug": "industrial-thermal-protection"
+      },
+      {
+        "name": "Seafood & frozen food",
+        "slug": "seafood-frozen-food-shipping"
+      }
+    ],
+    "products": [
+      {
+        "slug": "foil-bubble-insulation-rolls",
+        "name": "Reflective bubble insulation rolls",
+        "reason": "Start with a bubble roll offcut cut across the full width.",
+        "concept": true
+      },
+      {
+        "slug": "epe-foam-foil-insulation-rolls",
+        "name": "Foil-faced EPE foam insulation rolls",
+        "reason": "Use a foam offcut as a comparison around the same edge.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-drum-covers",
+        "name": "Reflective insulated drum covers",
+        "reason": "Check a drum cover drawing for the top overlap before choosing a core.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-shipping-container-liners",
+        "name": "Reflective thermal liners for shipping containers",
+        "reason": "Use the container door drawing to check how much room a folded panel needs.",
+        "concept": true
+      }
+    ],
+    "checks": [
+      [
+        "How wide should the roll be?",
+        "Measure the path the sheet takes around the packed item, including the overlap. Reflective bubble insulation has raised air cells beneath a facing. A tape pulled tight across a corner can miss the extra material needed for the turn."
+      ],
+      [
+        "Make a paper pattern first",
+        "Wrap a paper strip around the widest section, mark the joint and lay it flat. Mark the end trim and the direction the roll unwinds. Send the pattern with the order so the cutting width and the length per wrap are clear."
+      ],
+      [
+        "Now try the actual sheet",
+        "Bend an offcut over the smallest radius on the load. Hold it with the intended fastening and check whether it springs open. Look at the cells beside the crease and compare the space left under the carton flap with a foam sample."
+      ],
+      [
+        "Quote the usable width",
+        "Two rolls with the same outside width can yield different numbers of pieces if one needs wider edge trim. List the finished panel width, pieces across the roll and allowance at each edge. Confirm the cut plan with a sample before costing a run."
+      ]
+    ],
+    "questions": [
+      [
+        "Can we substitute bubble sheet for foam in a cover?",
+        "Check the seam, fold radius and available space on a sample made with the proposed sheet. A cover listed below is a fit reference until the revised construction is confirmed."
+      ],
+      [
+        "How do we compare prices per roll?",
+        "Ask for usable width and length, then compare the number of finished wraps after trimming and overlap. Keep the facing and cell construction on the same quote sheet."
+      ]
+    ],
+    "contact": [
+      "Request a roll cut plan",
+      "Share the wrap path, overlap, roll width limit and number of pieces. A photo with the joint marked helps us place the cut."
+    ]
+  },
+  {
+    "slug": "lamination-coating",
+    "name": "Lamination & coating",
+    "title": "Lamination and Extrusion Coating for Insulated Bags",
+    "description": "Compare coated nonwoven panels with laminated foam and film. Mark the bond, fold and print side on a sample before ordering converted bags.",
+    "photo": "images/factory/plant16/laminate.webp",
+    "alt": "Rolls feeding the laminating machine in the foil workshop",
+    "guide": "insulation-laminate-bond-report-scope",
+    "guideTitle": "Match a Laminate Bond Report to the Insulation Material Being Ordered",
+    "related": [
+      {
+        "name": "Restaurants & takeaway",
+        "slug": "restaurant-takeaway-packaging"
+      },
+      {
+        "name": "Custom printing",
+        "slug": "custom-printed-packaging"
+      }
+    ],
+    "products": [
+      {
+        "slug": "self-seal-non-woven-food-service-bags",
+        "name": "Self-seal insulated bags for restaurant delivery",
+        "reason": "Check the coating at the top fold after packing a meal.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-delivery-bags",
+        "name": "Custom printed self-seal insulated takeaway bags",
+        "reason": "Mark the printed face and the adhesive flap on one drawing.",
+        "concept": false
+      },
+      {
+        "slug": "paper-insulated-delivery-bags",
+        "name": "Insulated kraft paper takeaway bags",
+        "reason": "Review the proposed paper shell and reflective facing as a sample concept.",
+        "concept": false
+      },
+      {
+        "slug": "machine-formed-gusseted-foil-bags",
+        "name": "Machine-formed gusseted foil bags",
+        "reason": "Look for lifting where a machine-formed gusset opens.",
+        "concept": false
+      },
+      {
+        "slug": "hand-finished-gusseted-foil-bags",
+        "name": "Hand-finished gusseted foil bags",
+        "reason": "Compare the hand-finished corner with a flat offcut.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-roll-cage-covers",
+        "name": "Insulated roll cage covers with a front curtain",
+        "reason": "Ask which laminate is proposed for a curtain that opens repeatedly.",
+        "concept": true
+      }
+    ],
+    "checks": [
+      [
+        "Which layers are joined?",
+        "Lamination joins layers such as a facing and foam. Extrusion coating lays a molten polymer onto a substrate such as nonwoven fabric. A bag can involve both processes. On a purchase order, identify the surface each operation creates."
+      ],
+      [
+        "At the two workshops",
+        "Our foil workshop handles roll orientation and lamination before bag making. The nonwoven workshop also has extrusion coating equipment. A sketch with the outside face shaded tells us which way the stock needs to run and where the next fold goes."
+      ],
+      [
+        "Trace a lifted edge",
+        "If a corner starts to peel, leave one sample intact. On a second piece, mark which two layers came apart. A photo of the open edge next to the original fold is more useful than a close view of the loose film alone."
+      ],
+      [
+        "Ask for two pieces from one run",
+        "Keep a flat offcut and a finished corner from the same material. Compare the surface in both places after opening the bag. If a test report is required, identify the exact interface and the direction of the strip."
+      ]
+    ],
+    "questions": [
+      [
+        "Does a coated panel make a finished bag waterproof?",
+        "Water can still pass through a closure, seam or handle opening. Describe the exposure and agree on a finished bag check before making a claim about leakage."
+      ],
+      [
+        "Can we change the outer film and keep the old proof?",
+        "Review a new sample. Surface gloss can change the appearance of a print, and a different film can behave differently at the fold or bond."
+      ]
+    ],
+    "contact": [
+      "Check a layer drawing",
+      "Send a photo of each face, the proposed layer order, the folded size and quantity. Circle any edge that has lifted on an earlier sample."
+    ]
+  },
+  {
+    "slug": "printing-branding",
+    "name": "Printing & branding",
+    "title": "Printing on Insulated Bags and Approving a Logo Proof",
+    "description": "Choose a print route by artwork and run size. Check colour on fabric, gloss and iridescent finishes, then approve the logo on a filled bag.",
+    "photo": "images/factory/plant16/print-roll.webp",
+    "alt": "Printed red film moving through the rollers at YUANEN",
+    "guide": "insulated-bag-print-colour-reference-proof",
+    "guideTitle": "Match Print-Colour Approval to the Bag Substrate",
+    "related": [
+      {
+        "name": "Custom printing",
+        "slug": "custom-printed-packaging"
+      },
+      {
+        "name": "Bakery & cake packaging",
+        "slug": "bakery-cake-packaging"
+      },
+      {
+        "name": "Coffee & bubble tea",
+        "slug": "coffee-bubble-tea-delivery"
+      }
+    ],
+    "products": [
+      {
+        "slug": "self-seal-non-woven-delivery-bags",
+        "name": "Custom printed self-seal insulated takeaway bags",
+        "reason": "Locate the logo between the handle ends and the base fold.",
+        "concept": false
+      },
+      {
+        "slug": "iridescent-blue-insulated-cooler-bags",
+        "name": "Iridescent blue insulated bakery bags",
+        "reason": "Check fine lettering against the blue sheen before selecting a print method.",
+        "concept": false
+      },
+      {
+        "slug": "iridescent-orange-insulated-cooler-bags",
+        "name": "Iridescent orange insulated cake bags",
+        "reason": "Compare the orange finish under shop lighting.",
+        "concept": false
+      },
+      {
+        "slug": "iridescent-pink-insulated-cooler-bags",
+        "name": "Iridescent pink insulated bakery bags",
+        "reason": "Try a light mark against the pink sheen.",
+        "concept": false
+      },
+      {
+        "slug": "lake-blue-insulated-cooler-bags",
+        "name": "Lake blue zippered insulated bakery bags",
+        "reason": "Check the blue fabric beside your approved swatch.",
+        "concept": false
+      },
+      {
+        "slug": "pink-insulated-cooler-bags",
+        "name": "Pink zippered insulated cake bags",
+        "reason": "Leave clearance for the zip at the top of the pink panel.",
+        "concept": false
+      },
+      {
+        "slug": "red-insulated-cooler-bags",
+        "name": "Red insulated bakery bags with zip lids",
+        "reason": "Check contrast against the red shell.",
+        "concept": false
+      },
+      {
+        "slug": "yellow-insulated-cooler-bags",
+        "name": "Yellow insulated bakery bags with carry handles",
+        "reason": "Position the artwork below the yellow bag’s handle attachments.",
+        "concept": false
+      },
+      {
+        "slug": "coffee-insulated-cooler-bags",
+        "name": "Coffee-brown insulated bakery bags",
+        "reason": "Ask for a physical colour match on the brown textile.",
+        "concept": false
+      },
+      {
+        "slug": "gold-trim-insulated-cake-bags",
+        "name": "White insulated cake bags with gold trim",
+        "reason": "Keep the design clear of the gold trim.",
+        "concept": false
+      }
+    ],
+    "checks": [
+      [
+        "Which print process fits the order?",
+        "Our nonwoven plant has conventional and digital printing equipment. Send the artwork and the quantity for each version. A long run of one logo and a short run of several store addresses can call for different setups, even on bags of the same size."
+      ],
+      [
+        "Proof the smallest lettering",
+        "Open the file at finished size. Circle the smallest line of type and the narrowest gap in the logo. Ask to see those details on the proposed surface. A fine line that looks clear on a monitor may close up on textured fabric."
+      ],
+      [
+        "Check colour after finishing",
+        "Place the approved colour reference against the finished panel. Look straight on, then turn it under the same light. A glossy film or an iridescent surface changes how the ink looks as the viewing angle changes."
+      ],
+      [
+        "One file per version",
+        "Give the artwork a revision number. Put that number, the bag size, print side and quantity on the proof. When a store changes an address, retire the earlier version and keep the signed sample with the new order."
+      ]
+    ],
+    "questions": [
+      [
+        "Can we approve the logo on a flat sheet?",
+        "A flat proof helps with colour and line detail. Fill one bag to check the final position. A handle can cover a word and a bottom fold can hide the last line."
+      ],
+      [
+        "Can we use one printing method for every finish shown here?",
+        "These products are surface references. We need to confirm the fabric or film, the design and the number of colours for each finish before quoting a print method."
+      ]
+    ],
+    "contact": [
+      "Send an artwork brief",
+      "Attach a clear preview and list the finished logo size, print sides and units per version. Name the colour reference you want us to match."
+    ]
+  },
+  {
+    "slug": "bag-making-sealing",
+    "name": "Bag making & sealing",
+    "title": "Insulated Bag Making, Gussets and Closure Design",
+    "description": "Compare formed bases, adhesive flaps, zip lids and front openings. Measure the usable opening and test a packed sample before confirming the pattern.",
+    "photo": "images/factory/2026/outfeed-line.webp",
+    "alt": "Shaped reflective panels leaving the production line",
+    "guide": "self-seal-bag-packing-process-trial",
+    "guideTitle": "Test the Packing Steps Before Batch-Sealing Insulated Pouches",
+    "related": [
+      {
+        "name": "Bakery & cake packaging",
+        "slug": "bakery-cake-packaging"
+      },
+      {
+        "name": "Coffee & bubble tea",
+        "slug": "coffee-bubble-tea-delivery"
+      },
+      {
+        "name": "Restaurants & takeaway",
+        "slug": "restaurant-takeaway-packaging"
+      }
+    ],
+    "products": [
+      {
+        "slug": "machine-formed-gusseted-foil-bags",
+        "name": "Machine-formed gusseted foil bags",
+        "reason": "Measure the opened gusset on several repeat samples.",
+        "concept": false
+      },
+      {
+        "slug": "hand-finished-gusseted-foil-bags",
+        "name": "Hand-finished gusseted foil bags",
+        "reason": "Check the fold on a hand-finished base.",
+        "concept": false
+      },
+      {
+        "slug": "gusseted-self-seal-foil-bags",
+        "name": "Self-seal gusseted foil bags for food boxes",
+        "reason": "Leave a clean strip for the flap above the food box.",
+        "concept": false
+      },
+      {
+        "slug": "compact-insulated-lunch-bags",
+        "name": "Small zippered insulated lunch bags",
+        "reason": "Try the zip with the lunch container in place.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-catering-bags",
+        "name": "Front-opening insulated catering bags",
+        "reason": "Slide a full tray through the front opening.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-ice-cream-delivery-bags",
+        "name": "Round insulated delivery bags for ice cream tubs",
+        "reason": "Compare the tub rim with the round lid opening.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-meal-prep-bags",
+        "name": "Insulated meal prep bags for stacked containers",
+        "reason": "Try the proposed layout with your tallest stack of meal boxes.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-pizza-delivery-bags",
+        "name": "Insulated pizza delivery bags for stacked boxes",
+        "reason": "Check that a pizza box slides out without tipping the stack.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-ibc-covers",
+        "name": "Insulated IBC tote covers with access flaps",
+        "reason": "Locate access openings on the framed tote before agreeing to a cover pattern.",
+        "concept": true
+      }
+    ],
+    "checks": [
+      [
+        "Where does the usable opening end?",
+        "Lay the bag flat and measure between the inside edges of the seams. Then open the base and repeat the measurement with the intended box in place. The cut panel includes material that ends up in the seams and folds."
+      ],
+      [
+        "The first box through the opening",
+        "Watch a packer load a rigid box. If the corners catch at the mouth, mark the narrow point on the pattern. If they catch only near the bottom, open the gusset fully and check the finished depth. Those two problems call for different changes."
+      ],
+      [
+        "Choose a closure by the handover",
+        "A shop can close an adhesive flap once at the counter. A driver making several stops may need a zipper or a front curtain. Try the last item out as well as the first item in. Check that the closure stays clear of the lid."
+      ],
+      [
+        "Three marks on a sample",
+        "Mark the usable width, opened base depth and height below the closure. For a flap, draw the landing area too. Photograph the sample empty and full from the same angle so we can see where the panel pulls tight."
+      ]
+    ],
+    "questions": [
+      [
+        "Does a self-seal flap make the bag tamper evident?",
+        "An adhesive flap closes the mouth. If opening must leave a visible mark, define that requirement separately and test how the selected closure behaves when lifted."
+      ],
+      [
+        "When should we compare hand and machine formed bases?",
+        "Compare finished samples when a rigid box fits closely into the corners. Check repeatability across several bags and ask which method suits the dimensions and volume."
+      ]
+    ],
+    "contact": [
+      "Check the finished opening",
+      "Send the largest packed dimensions, a side view of the stack and the closure you prefer. Include the order quantity and any limits on loading time."
+    ]
+  },
+  {
+    "slug": "quality-control",
+    "name": "Inspection & quality control",
+    "title": "Insulated Packaging Quality Control and Sample Checks",
+    "description": "Build an inspection sheet for bags, liners and coolant packs. Match each check to a sample, measurement point and agreed limit before production.",
+    "photo": "images/factory/plant16/segregation.webp",
+    "alt": "Designated holding area marked off on the production floor",
+    "guide": "bag-rub-test",
+    "guideTitle": "Does a Martindale result cover the part of your catering bag that rubs?",
+    "related": [
+      {
+        "name": "Cold chain",
+        "slug": "cold-chain-packaging"
+      },
+      {
+        "name": "Seafood & frozen food",
+        "slug": "seafood-frozen-food-shipping"
+      },
+      {
+        "name": "Grocery & fresh food",
+        "slug": "grocery-fresh-food-delivery"
+      }
+    ],
+    "products": [
+      {
+        "slug": "segmented-ice-sheets",
+        "name": "Segmented ice sheets for insulated boxes",
+        "reason": "Inspect the joins between cells after bending the sheet.",
+        "concept": false
+      },
+      {
+        "slug": "double-film-self-absorbing-ice-packs",
+        "name": "Double-film self-absorbing ice packs",
+        "reason": "Check the film at the sealed edge after preparation.",
+        "concept": false
+      },
+      {
+        "slug": "self-absorbing-ice-packs",
+        "name": "Self-absorbing ice packs for food delivery",
+        "reason": "Record the prepared weight using the agreed soaking procedure.",
+        "concept": false
+      },
+      {
+        "slug": "side-absorbing-ice-packs",
+        "name": "Side-absorbing ice packs for insulated cartons",
+        "reason": "Identify the absorbent side before comparing two samples.",
+        "concept": false
+      },
+      {
+        "slug": "water-fill-ice-packs",
+        "name": "Water-fill ice packs for insulated shipping boxes",
+        "reason": "Check the inlet after filling to the agreed amount.",
+        "concept": false
+      },
+      {
+        "slug": "foil-insulated-box-liners",
+        "name": "Foil insulated liners for shipping boxes",
+        "reason": "Fit the liner into the approved shipping carton and close the flaps.",
+        "concept": false
+      }
+    ],
+    "checks": [
+      [
+        "What makes a sample useful at inspection?",
+        "Give the accepted sample a date and revision. Keep the drawing, the packed item and the agreed limits with it. A bag that matches the drawing can still fail a packing trial if the customer has changed the lid."
+      ],
+      [
+        "One line per check",
+        "Write down the feature, where to measure it, the method and the permitted variation. For a bag, specify inside width below the closure. For a coolant pouch, record whether the weight refers to the dry, filled or frozen state."
+      ],
+      [
+        "When a batch differs",
+        "Our workshop has a marked holding area for items set aside for review. Keep the carton label and photograph the difference beside the reference sample. Record which cartons are affected before deciding whether to sort, replace or accept the goods."
+      ],
+      [
+        "Read the report against the order",
+        "Check the named material, sample code, test method and date. A rub test on a printed panel covers that specimen under the stated conditions. A filled bag carry trial and a temperature trial need their own records."
+      ]
+    ],
+    "questions": [
+      [
+        "Can one approved sample set every tolerance?",
+        "A sample shows the intended finish and fit. Put numerical limits and the sampling plan in writing so both teams know how much variation is acceptable."
+      ],
+      [
+        "Which documents apply to my order?",
+        "Start with the item and market you are buying for. Compare the holder and scope of each document with the requested material or finished product. Ask us to clarify any gap before placing the order."
+      ]
+    ],
+    "contact": [
+      "Prepare an inspection sheet",
+      "Share the item code, drawing revision, order quantity and the checks your receiving team performs. Include a photo of the approved sample or an earlier defect."
+    ]
+  }
+]

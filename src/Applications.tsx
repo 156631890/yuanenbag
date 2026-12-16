@@ -4,6 +4,8 @@ import { Breadcrumbs, CTA } from './App'
 import { href } from './routes'
 import { responsiveImage } from './responsive-images'
 import { productImages, productImageFile } from './product-media'
+import index from './materials-index.json'
+import links from './scene-materials.json'
 import scenes from './application-data.json'
 import './applications.css'
 type Props={lang:Lang}
@@ -42,7 +44,7 @@ export default function Applications({lang,slug}:Props & {slug?:string}){
       <h2>{s.name}<ArrowUpRight aria-hidden size={23}/></h2>
       <p>{s.intro}</p>
     </a>)}</div>
-    <nav className="ap-links"><a href={href('/products/',lang)}>All products</a><a href={href('/buying-questions/',lang)}>Buying questions</a><a href={href('/contact/',lang)}>Ask about a sample</a></nav>
+    <nav className="ap-links"><a href={href('/materials/',lang)}>Materials and manufacturing</a><a href={href('/products/',lang)}>All products</a><a href={href('/buying-questions/',lang)}>Buying questions</a><a href={href('/contact/',lang)}>Ask about a sample</a></nav>
   </section>
   const {products,checks,questions,contact,guide}=scene
   const factory='images/factory/plant16/'+scene.photo+'.webp'
@@ -72,6 +74,7 @@ export default function Applications({lang,slug}:Props & {slug?:string}){
     </section>
     <nav className="ap-links" aria-label="Further reading">
       <a href={href('/guides/'+guide+'/',lang)}>{guideTitles[guide]}</a>
+      {index.filter(m=>(links as Record<string,string[]>)[scene.slug]?.includes(m.slug)).map(m=><a key={m.slug} href={href('/materials/'+m.slug+'/',lang)}>{m.name}</a>)}
       <a href={url(next.slug)}>{next.name}</a>
       <a href={href('/applications/',lang)}>All applications</a>
     </nav>

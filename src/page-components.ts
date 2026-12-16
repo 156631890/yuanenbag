@@ -63,3 +63,4 @@ export const Factory = lazy(()=>import('./FactoryPage'))
 export const Workshop = lazy(()=>import('./Manufacturing').then(m=>({default:m.Workshop})))
 
 export const Applications = lazy(() => import('./Applications'))
+export const Materials = lazy(() => import('./Materials'))

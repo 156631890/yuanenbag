@@ -1,0 +1,39 @@
+{
+  "seafood-frozen-food-shipping": [
+    "foil-facing",
+    "bubble-insulation",
+    "quality-control"
+  ],
+  "industrial-thermal-protection": [
+    "foil-facing",
+    "bubble-insulation"
+  ],
+  "bakery-cake-packaging": [
+    "epe-foam",
+    "nonwoven-fabric",
+    "printing-branding",
+    "bag-making-sealing"
+  ],
+  "restaurant-takeaway-packaging": [
+    "epe-foam",
+    "lamination-coating",
+    "bag-making-sealing"
+  ],
+  "grocery-fresh-food-delivery": [
+    "epe-foam",
+    "nonwoven-fabric",
+    "quality-control"
+  ],
+  "coffee-bubble-tea-delivery": [
+    "nonwoven-fabric",
+    "printing-branding",
+    "bag-making-sealing"
+  ],
+  "custom-printed-packaging": [
+    "lamination-coating",
+    "printing-branding"
+  ],
+  "cold-chain-packaging": [
+    "quality-control"
+  ]
+}

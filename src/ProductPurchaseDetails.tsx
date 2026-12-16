@@ -1,3 +1,5 @@
+import index from './materials-index.json'
+import links from './material-links.json'
 import { tx, bags, guides, type Bag, type Lang } from './data'
 import { href } from './routes'
 import { usePurchaseProfile } from './usePurchaseProfile'
@@ -18,5 +20,8 @@ export default function ProductPurchaseDetails({ bag, lang }: { bag: Bag; lang: 
       <article><h3>{t('Before approving production', '确认生产前怎么检查', 'Antes de aprobar producción')}</h3><p>{profile.check[lang]}</p></article>
     </div>
     <div className="purchase-comparison"><h3>{t('Another option to consider', '比较价格前先核对产品结构', 'Revise el formato antes de comparar precios')}</h3><p>{profile.comparison.reason[lang]} {alternative && <a className="text-link" href={href(alternativePath, lang)}>{alternative}</a>}</p></div>
+    {lang==='en' && <nav aria-label="Material and production notes" style={{display:'flex',gap:'12px 24px',flexWrap:'wrap',marginTop:22}}>
+      {index.filter(m=>(links as Record<string,string[]>)[bag.slug]?.includes(m.slug)).map(m=><a key={m.slug} className="text-link" href={href('/materials/'+m.slug+'/',lang)}>{m.name} →</a>)}
+    </nav>}
   </section>
 }

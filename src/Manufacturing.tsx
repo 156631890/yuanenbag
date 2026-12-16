@@ -68,6 +68,7 @@ export function Workshop({lang,mode}:{lang:Lang;mode:'machines'|'checks'|'order'
   return <article key={file}><img src={import.meta.env.BASE_URL+file} alt={item.alt[lang]} loading="lazy" decoding="async" {...responsiveImage(file,'(max-width:760px) 92vw, '+(isCheck?'(max-width:1440px) 30vw, 440px':'(max-width:1440px) 46vw, 680px'))}/>
   <h3>{item.heading[lang]}</h3><p>{item.body[lang]}</p></article>
  })}</div>
+ {mode==='machines'&&lang==='en'&&<p><a className="text-link" href={href('/materials/',lang)}>Materials and manufacturing →</a></p>}
  {mode==='machines'&&<a className="text-link" href={href('/customization/',lang)+'#plant-order'}>{tx('Plan a custom order','查看定制流程','Planificar un pedido a medida')[lang]} →</a>}
  {mode==='order'&&<a className="text-link" href={href('/about/',lang)+'#plant-machines'}>{tx('Explore our equipment','查看生产设备','Ver la maquinaria')[lang]} →</a>}
  </section>
