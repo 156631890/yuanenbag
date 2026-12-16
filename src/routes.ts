@@ -47,9 +47,16 @@ const applicationIndex = [
 ]
 import materialIndex from './materials-index.json'
 const materialCopy = import.meta.env.SSR ? (await import('./materials.json')).default : []
+import orderIndex from './order-index.json'
+const orderCopy = import.meta.env.SSR ? (await import('./order-notes.json')).default : []
 const applicationCopy = import.meta.env.SSR ? (await import('./application-data.json')).default : []
 const englishOnly = (en:string) => ({en,zh:'',es:''})
 export const pages: Page[] = [
+  ...orderIndex.map(([slug,title]):Page=>({
+    path:'/customization/'+slug+'/',slug,type:'orderNote',languages:['en'],
+    title:englishOnly(title+' | YUANEN'),
+    description:englishOnly(orderCopy.find(m=>m.slug===slug)?.description || '')
+  })),
   {path:'/materials/',type:'materials',languages:['en'],title:englishOnly('Insulated Packaging Materials and Manufacturing | YUANEN'),description:englishOnly('Explore foil facings, EPE foam, nonwoven fabric and bubble insulation. See how YUANEN laminates, prints, forms and checks insulated packaging.')},
   ...materialIndex.map(({slug,title}):Page=>({
     path:'/materials/'+slug+'/',slug,type:'material',languages:['en'],
@@ -68,7 +75,7 @@ export const pages: Page[] = [
   {path:'/applications/',type:'applications',title:tx('Insulated Packaging by Industry and Application | YUANEN','餐饮配送、商超与冷链包装应用 | 远恩','Embalaje para reparto, supermercados y cadena de frío | YUANEN'),description:import.meta.env.SSR ? tx('Compare bags, liners, thermal covers and coolant packs for bakery orders, drinks, takeaway meals, grocery delivery, frozen shipments and industrial loads.','按外卖餐盒、商超手提及生鲜运输需求选择保温袋与冰袋，比较装载、封口、冰源空间和路线测试要求。','Elija bolsas térmicas y refrigerantes para comidas, compras y alimentos frescos. Compare carga, cierres, espacio y ensayos de ruta.') : undefined},
   ...collections.map(c=>({path:`/collections/${c.slug}/`,type:'collection',slug:c.slug,title:c.title,description:c.description})),
   ...bags.map(b=>({path:`/products/${b.slug}/`,type:'bag',title:b.seoTitle||tx(`${b.name.en}: Materials & Specifications | YUANEN`,`${b.name.zh}：材质与规格 | 远恩`,`${b.name.es}: materiales y especificaciones | YUANEN`),description:productDescriptions[b.slug]||b.intro,slug:b.slug})),
-  {path:'/customization/',type:'custom',title:tx('Custom Insulated Bags: Sampling & Bulk Orders | YUANEN','保温袋定制・打样与批量订购流程 | 远恩','Bolsas térmicas a medida: muestras y pedidos | YUANEN'),description:import.meta.env.SSR ? tx('Compare conventional and digital printing for custom insulated bags. Confirm dimensions, sample approval, order quantities and split deliveries with YUANEN.','保温袋定制如何选择常规印刷和数码印刷？确认袋型尺寸、样稿和每款数量，了解远恩如何通过 ERP 协调生产及分批发货。','Compare la impresión convencional y digital para bolsas térmicas. Confirme medidas, muestras y cantidades antes de programar la producción y los envíos parciales.') : undefined},
+  {path:'/customization/',type:'custom',title:tx('Custom Insulated Bags and Overseas Ordering | YUANEN','保温袋定制・打样与批量订购流程 | 远恩','Bolsas térmicas a medida: muestras y pedidos | YUANEN'),description:import.meta.env.SSR ? tx('Plan a custom insulated bag order with YUANEN. Compare OEM and ODM options, samples, print minimums, lead times, export cartons and factory records.','保温袋定制如何选择常规印刷和数码印刷？确认袋型尺寸、样稿和每款数量，了解远恩如何通过 ERP 协调生产及分批发货。','Compare la impresión convencional y digital para bolsas térmicas. Confirme medidas, muestras y cantidades antes de programar la producción y los envíos parciales.') : undefined},
   {path:'/about/',type:'about',title:tx('Insulated Bag Factory: Equipment & Quality Control | YUANEN','远恩保温袋工厂 | 生产设备、三地布局与质量管理','Fábrica de bolsas térmicas: maquinaria y calidad | YUANEN'),description:import.meta.env.SSR ? tx('Visit YUANEN’s 28,800 m² manufacturing network in China. See foil lamination, nonwoven printing, thickness checks and how we plan orders across three locations.','温州远恩在浙江温州、山东、湖南三地生产布局面积共 28,800 平方米。查看铝箔厂和无纺布厂约 30 台主要设备的分工、材料测厚、ERP 排产和隔离区实拍。','Conozca las instalaciones de YUANEN en China, con 28.800 m² en tres zonas. Vea la laminación, la impresión, el control de espesor y la gestión de pedidos.') : undefined},
   {path:'/guides/',type:'guides',title:tx('Insulated Packaging Materials & Buying Guides | YUANEN','保温冷链包装材质与采购指南 | 远恩','Materiales y guías de compra de embalaje térmico | YUANEN'),description:import.meta.env.SSR ? tx('Compare foil bags, fabric coolers, box liners and ice packs. Specify insulation materials and prepare MOQ, sampling and quotation questions before ordering.','比较铝箔袋、面料保温包、箱内衬和冰袋，确认隔热材料，准备起订量、打样与报价问题后再下单。','Compare bolsas de aluminio y tejido, revestimientos y refrigerantes. Especifique materiales y prepare preguntas de mínimos, muestras y cotización.') : undefined},
   ...guides.map(g=>({path:`/guides/${g.slug}/`,type:'guide',title:tx(`${g.title.en} | YUANEN`,`${g.title.zh} | 远恩`,`${g.title.es} | YUANEN`),description:g.summary,slug:g.slug})),

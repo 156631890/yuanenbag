@@ -12,5 +12,5 @@ export default function BuyerQuestions({basePath = ''}: {basePath?: string}) {
     if (page) return enableBuyerQuestions(page);
   }, []);
   const html = basePath ? content.html.replaceAll('href="/', 'href="' + basePath + '/') : content.html;
-  return <div ref={container} dangerouslySetInnerHTML={{__html: html}} />;
+  return <><div ref={container} dangerouslySetInnerHTML={{__html: html}} /><nav className="container ap-links" style={{display:'flex',gap:22,flexWrap:'wrap',paddingBlock:28}} aria-label="Order help"><a className="text-link" href={basePath+'/customization/first-order/'}>Your first overseas order →</a><a className="text-link" href={basePath+'/customization/inspection-after-sales/'}>Report a delivery issue →</a></nav></>;
 }

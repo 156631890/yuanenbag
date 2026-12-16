@@ -68,6 +68,7 @@ export default function Materials({slug}:{slug?:string}){
       <a href={url(next.slug)}>{next.name}</a>
       <a href={link('/about/')}>Visit the factory</a>
       <a href={link('/quality/')}>Quality documents</a>
+      <a href={link('/customization/')}>Samples and ordering</a>
     </nav>
   </article>
 }

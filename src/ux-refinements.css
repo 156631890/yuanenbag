@@ -303,12 +303,12 @@ main .buyer-guide-copy .buyer-guide-link{margin-top:auto}
  main .editorial-grid>.editorial-card{flex:0 0 calc((100% - 44px)/3);min-width:0}
 }
 @media(max-width:650px){
- body:has(main :is(.application-row,.editorial-grid,.ap)):has(.floating-whatsapp):not(:has(.analytics-consent)){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
- body:has(main :is(.application-row,.editorial-grid,.ap)):has(.floating-whatsapp):not(:has(.analytics-consent))::after{position:fixed;content:"";inset:auto 0 0;height:calc(60px + env(safe-area-inset-bottom,0px));background:white;box-shadow:0 -2px 12px #0f253417;z-index:29;pointer-events:none}
- body:has(main :is(.application-row,.editorial-grid,.ap)) a.floating-whatsapp{left:16px;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;right:auto;width:calc(100% - 88px);border-radius:5px;grid-auto-flow:column;justify-content:center;gap:8px;box-shadow:none}
- body:has(main :is(.application-row,.editorial-grid,.ap)) a.floating-whatsapp::after{content:"WhatsApp";font-size:15px;font-weight:600}
- body:has(main :is(.application-row,.editorial-grid,.ap)):has(.back-to-top[hidden]) a.floating-whatsapp{width:calc(100% - 32px)}
- body:has(main :is(.application-row,.editorial-grid,.ap)) button.back-to-top{bottom:calc(8px + env(safe-area-inset-bottom,0px));right:16px;box-shadow:none}
+ body:has(main :is(.application-row,.editorial-grid,.ap,.od-index)):has(.floating-whatsapp):not(:has(.analytics-consent)){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+ body:has(main :is(.application-row,.editorial-grid,.ap,.od-index)):has(.floating-whatsapp):not(:has(.analytics-consent))::after{position:fixed;content:"";inset:auto 0 0;height:calc(60px + env(safe-area-inset-bottom,0px));background:white;box-shadow:0 -2px 12px #0f253417;z-index:29;pointer-events:none}
+ body:has(main :is(.application-row,.editorial-grid,.ap,.od-index)) a.floating-whatsapp{left:16px;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;right:auto;width:calc(100% - 88px);border-radius:5px;grid-auto-flow:column;justify-content:center;gap:8px;box-shadow:none}
+ body:has(main :is(.application-row,.editorial-grid,.ap,.od-index)) a.floating-whatsapp::after{content:"WhatsApp";font-size:15px;font-weight:600}
+ body:has(main :is(.application-row,.editorial-grid,.ap,.od-index)):has(.back-to-top[hidden]) a.floating-whatsapp{width:calc(100% - 32px)}
+ body:has(main :is(.application-row,.editorial-grid,.ap,.od-index)) button.back-to-top{bottom:calc(8px + env(safe-area-inset-bottom,0px));right:16px;box-shadow:none}
 }
 
 /* Home sourcing links */

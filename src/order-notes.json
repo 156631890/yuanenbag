@@ -1,0 +1,418 @@
+[
+  {
+    "slug": "oem-odm",
+    "name": "OEM & ODM",
+    "title": "OEM and ODM Insulated Bags for Private Labels",
+    "description": "Send an existing bag specification or start with the box you pack. Compare two ways to develop a private label insulated bag with YUANEN.",
+    "photo": "images/factory/2026/longgang-production.webp",
+    "alt": "Roll stock and converting equipment in the Longgang workshop",
+    "product": "self-seal-non-woven-delivery-bags",
+    "example": "Custom printed self-seal insulated takeaway bags",
+    "material": "printing-branding",
+    "materialName": "Printing & branding",
+    "app": "custom-printed-packaging",
+    "appName": "Custom printing",
+    "guide": "custom-bag-order-checklist",
+    "intro": "If your drawing is ready, we can review the dimensions and print positions against it. If all you have is a cake box and a delivery problem, show us how the box goes into the bag. That gives us a starting point for the design.",
+    "steps": [
+      [
+        "OEM with your own specification",
+        "Send the latest drawing with its revision date. Mark the inside dimensions, base fold, handle spacing and clear area for the logo. Highlight any detail that must stay the same when we compare your pattern with an existing format."
+      ],
+      [
+        "ODM from a packed item",
+        "Show us the widest lid and the heaviest order. We can discuss a suitable format, material layers and closure before you pay for a new layout. Take a photo of the order lifted by its handles. A tilted box often tells us more than an empty bag."
+      ],
+      [
+        "What the two workshops handle",
+        "Our foil plant uses about 20 main machines for insulation production, reversing, lamination, bag making and granulation. The nonwoven plant has about 10 for coating, printing and bag making. The total excludes auxiliary equipment. The construction determines which operations your order needs."
+      ],
+      [
+        "A useful first message",
+        "“Our current box catches at the zip. The board must stay flat. We can change the bag depth, but the front logo must stay visible when carried.” Add the box measurements and a side view."
+      ]
+    ],
+    "questions": [
+      [
+        "Can I send a bag I already use?",
+        "Yes. Start with photos of the open bag, base and handle ends. Mark what you want to keep and what should change. Confirm the receiving details with us before sending an original sample."
+      ],
+      [
+        "Will my artwork or pattern be exclusive?",
+        "Discuss ownership, confidentiality and any restrictions on reuse before sharing sensitive files. Record the agreed scope in writing, including which markets and designs it covers."
+      ],
+      [
+        "What if the main change is the logo?",
+        "Ask us to check an existing size first. If the packed item fits, a print change may avoid a new cutting pattern. We still need the print area, colours and quantity per design."
+      ]
+    ],
+    "contact": [
+      "Discuss a private label bag",
+      "Send the packed dimensions, a drawing or photo and quantities by design. State whether you want us to follow a pattern or suggest a format."
+    ]
+  },
+  {
+    "slug": "sample-approval",
+    "name": "Samples & approval",
+    "title": "Insulated Bag Samples and Preproduction Approval",
+    "description": "Choose a stock sample, artwork proof or physical prototype. Record what each sample establishes before you approve a printed insulated bag for production.",
+    "photo": "images/factory/2026/press-run.webp",
+    "alt": "An operator checking a printed piece at the machine",
+    "product": "machine-formed-gusseted-foil-bags",
+    "example": "Machine-formed gusseted foil bags",
+    "material": "bag-making-sealing",
+    "materialName": "Bag making & sealing",
+    "app": "bakery-cake-packaging",
+    "appName": "Bakery & cake packaging",
+    "guide": "design-sample-production-acceptance-scope",
+    "intro": "What do you need the sample to prove? A plain bag can tell you whether a cake board fits. A print file shows the logo position. Neither tells you exactly how ink will look on a finished production panel.",
+    "steps": [
+      [
+        "Try the stock size first",
+        "For an available stock format, ask about a sample and courier cost. Put the actual contents inside, close the bag, carry it and set it down. Photograph any tight corner with a ruler next to it."
+      ],
+      [
+        "When a handmade sample is useful",
+        "Some machine-made foil orders start with a handmade sample. Use it to check the footprint and loading direction. The folded corners and seams can differ from the production version. Mark any feature that needs a machine-made reference before release."
+      ],
+      [
+        "Separate the print decision",
+        "For our self-seal nonwoven delivery bag, existing-size printing uses digital artwork approval. Fully custom production has a digital-print sample option. Colour and finish can differ on the production run. Agree on a physical reference if that difference matters to your brand."
+      ],
+      [
+        "Write the approval on the sample record",
+        "“Revision B fits the tall lid. Move the logo above the fold. Size approved, artwork still open.” Include the date and the person who will sign off the corrected file."
+      ]
+    ],
+    "questions": [
+      [
+        "Can I have a physical sample with my logo?",
+        "It depends on the production method. Tell us whether you need to approve colour, placement or both. We will confirm which proof is available and the sample and courier charges before you proceed."
+      ],
+      [
+        "Does approving the drawing release production?",
+        "Specify what the approval covers. Keep the size drawing, artwork version and production release separate if different people approve them."
+      ],
+      [
+        "What should I keep for a reorder?",
+        "Keep one approved bag, the final file and the dated notes. A phone photo alone makes it hard to judge fabric colour or the feel of a closure months later."
+      ]
+    ],
+    "contact": [
+      "Plan a sample review",
+      "Tell us which feature you need to verify, the sample destination and the date of your review. Include the packed item dimensions."
+    ]
+  },
+  {
+    "slug": "minimum-order-quote",
+    "name": "Minimum orders & quotes",
+    "title": "Insulated Bag MOQ and Custom Printing Quotes",
+    "description": "Compare screen printing, digital printing and a new bag size. See which minimum quantities apply to one self-seal design and how to request a comparable quote.",
+    "photo": "images/factory/plant16/print-controls.webp",
+    "alt": "Operator at the printing line controls",
+    "product": "self-seal-non-woven-delivery-bags",
+    "example": "Custom printed self-seal insulated takeaway bags",
+    "material": "printing-branding",
+    "materialName": "Printing & branding",
+    "app": "restaurant-takeaway-packaging",
+    "appName": "Restaurants & takeaway",
+    "guide": "insulated-packaging-quote-comparison",
+    "intro": "The quickest way to narrow a quote is to tell us whether an existing bag fits. A new logo on an existing size and a change to the cutting pattern have different minimums.",
+    "steps": [
+      [
+        "One design with three order routes",
+        "These quantities apply to our self-seal nonwoven delivery bag only. Screen printing on an existing size starts at 100 pieces with one print colour. Digital printing starts at 200 per regular size or 1,000 for extra large. Fully custom dimensions start at 5,000 pieces."
+      ],
+      [
+        "Count each version",
+        "A total of 1,200 bags could mean one logo on one size or six versions of 200. List each size and artwork file on a separate line. Ask us to confirm which quantities can run together before combining them in a purchase order."
+      ],
+      [
+        "Compare the same costs",
+        "Match the material layers, printing sides, packing and destination on both quotes. Look for separate setup, sample and freight charges. If the delivery terms differ, ask for a revision with the same named place and currency."
+      ],
+      [
+        "A short quotation brief",
+        "“Please quote two regular sizes separately. We need one logo in a single colour on both sides. Show the packing quantity and freight to our warehouse separately.” Include the delivery postcode and quantity per size."
+      ]
+    ],
+    "questions": [
+      [
+        "Is 100 pieces the minimum for everything?",
+        "No. That figure is for the specified existing-size screen print option. Foil pouches, coolant packs, covers and custom dimensions have their own order conditions."
+      ],
+      [
+        "Can I mix colours or store names to meet the minimum?",
+        "List the breakdown first. A change in fabric colour or artwork can require another setup. We need to review the split before confirming the minimum for each version."
+      ],
+      [
+        "Why is there no fixed unit price?",
+        "The price changes with the finished size, structure, print run, packing and quantity. A quote for your drawing gives you a figure you can compare against the same specification elsewhere."
+      ]
+    ],
+    "contact": [
+      "Request an itemised quote",
+      "Include quantities by size and print file, the material if known, delivery city and whether freight should appear separately."
+    ]
+  },
+  {
+    "slug": "production-lead-time",
+    "name": "Production & dispatch",
+    "title": "Insulated Bag Production Lead Times and Split Orders",
+    "description": "Plan an order around artwork approval, factory dispatch and warehouse arrival. See how YUANEN schedules printed bags and split deliveries.",
+    "photo": "images/factory/plant16/dispatch-stock.webp",
+    "alt": "Packed orders grouped along the warehouse aisle",
+    "product": "self-seal-non-woven-delivery-bags",
+    "example": "Custom printed self-seal insulated takeaway bags",
+    "material": "lamination-coating",
+    "materialName": "Lamination & coating",
+    "app": "grocery-fresh-food-delivery",
+    "appName": "Grocery & fresh food",
+    "guide": "repeat-order-insulated-bag-change-review",
+    "intro": "A shop opening date is an arrival deadline. Tell us when the bags must be on the shelf and where they are going. We can then separate the factory work from the journey to your warehouse.",
+    "steps": [
+      [
+        "Which day starts the count?",
+        "Confirm the final artwork, size, material and order conditions with us. Ask for the production start date in writing. Time spent revising a sample or waiting for a colour decision can move that date."
+      ],
+      [
+        "An example from our order sheet",
+        "For the self-seal nonwoven delivery bag, the listed production estimates are 7–10 days for existing-size printing and 15 days for fully custom production. Confirm the current slot before ordering. These estimates exclude international transit and do not apply to other formats."
+      ],
+      [
+        "Planning across the factory",
+        "YUANEN operates across 28,800 m² in Wenzhou, Shandong and Hunan. Combined daily capacity exceeds three million pieces across the range. We use ERP to coordinate materials, production and dispatch. An individual order depends on its process and the available line."
+      ],
+      [
+        "Give each shipment its own date",
+        "For a store launch, list the opening stock and replenishment quantities separately. Give each destination a delivery window and ask which batch can leave first. Confirm whether splitting the shipment changes freight or packing costs."
+      ]
+    ],
+    "questions": [
+      [
+        "Can you reserve a date before artwork is ready?",
+        "Ask for a provisional schedule and identify the last day for approval. Treat a date as confirmed only after the order team accepts it for your specification."
+      ],
+      [
+        "Will a repeat order be faster?",
+        "Send the previous order reference. We still need to check material availability, artwork changes and the production schedule. Flag any change to the box or lid before reusing the pattern."
+      ],
+      [
+        "Is the factory dispatch date the arrival date?",
+        "No. Allow for collection, transport and destination handling. Ask which milestone the quote refers to and who is arranging each leg."
+      ]
+    ],
+    "contact": [
+      "Check a production window",
+      "Send quantities by design, artwork status, destination and required arrival date. Identify the first batch if you need split shipments."
+    ]
+  },
+  {
+    "slug": "export-packing",
+    "name": "Export cartons & freight",
+    "title": "Export Packing for Insulated Bags and Ice Packs",
+    "description": "Compare folded bag counts, carton measurements and coolant shipping states. Prepare packing instructions for a freight quote and warehouse delivery.",
+    "photo": "images/factory/2026/taizhou-storage.webp",
+    "alt": "Wrapped stock arranged by aisle in the warehouse",
+    "product": "upright-grocery-cooler",
+    "example": "Upright insulated grocery bags for food delivery",
+    "material": "epe-foam",
+    "materialName": "EPE foam",
+    "app": "cold-chain-packaging",
+    "appName": "Cold chain",
+    "guide": "insulated-parcel-shipping-dimensions-quote",
+    "intro": "A bag travels flat and opens up at the store. Your freight forwarder needs the size of the closed shipping carton. Your receiving team needs to know what is inside each one.",
+    "steps": [
+      [
+        "Ask for a packed carton",
+        "Request the number of pieces per carton, outside length, width and height, and gross weight. A handle folded across a zip lid can add height across a stack. If space is tight, ask for a trial pack before booking freight."
+      ],
+      [
+        "Count the shipping units",
+        "For coolant, identify whether you are ordering empty fillable pouches, absorbent packs or sheets with several cells. Confirm the state at dispatch. A prepared pack shown in a demonstration may weigh far more than the item leaving the factory."
+      ],
+      [
+        "Agree on the handover",
+        "Give the delivery city, postcode and named handover point. Say whether your forwarder will collect or you want us to quote transport. Check the agreed freight scope and any destination costs with your forwarder before comparing totals."
+      ],
+      [
+        "Check the carton mark",
+        "A useful label shows your order number, item, version, quantity and carton sequence. If two stores share a shipment, send one label example for each store and tell us whether mixed cartons are acceptable."
+      ]
+    ],
+    "questions": [
+      [
+        "Can I estimate shipment volume from the open bag size?",
+        "Use the packed carton dimensions. Multiply the outside length, width and height in metres by the carton count for each carton type. Check the final packed pallet dimensions separately if you ship on pallets."
+      ],
+      [
+        "Can different artwork versions share a carton?",
+        "Tell us how your warehouse receives goods. If each version is booked separately, request separate cartons or clearly labelled inner packs. Confirm the final arrangement on the packing list."
+      ],
+      [
+        "What do I send my freight forwarder?",
+        "Share the confirmed carton count, measurements, gross weight, collection point and ready date. Ask about any additional information required for your product and route before booking."
+      ]
+    ],
+    "contact": [
+      "Request carton details",
+      "Include the product, quantity per version, delivery postcode, carton weight limits and any label template. Tell us who will book freight."
+    ]
+  },
+  {
+    "slug": "inspection-after-sales",
+    "name": "Inspection & after-sales",
+    "title": "Insulated Bag Inspection and After-Sales Support",
+    "description": "Compare delivered bags with the approved sample. Record a fault by carton and batch and send YUANEN the details needed to review an order.",
+    "photo": "images/factory/plant16/bench.webp",
+    "alt": "Operators checking material at a production worktable",
+    "product": "wide-base-meal-cooler",
+    "example": "Wide-base insulated bags for takeaway meals",
+    "material": "quality-control",
+    "materialName": "Inspection & quality control",
+    "app": "restaurant-takeaway-packaging",
+    "appName": "Restaurants & takeaway",
+    "guide": "insulated-bag-delivery-lot-inspection",
+    "intro": "If a bag arrives with a split seam, keep the carton label. A close photo shows the damage. The label helps us connect that piece to the right delivery, size and production run.",
+    "steps": [
+      [
+        "Before the goods leave",
+        "Agree on the inspection points while signing off the sample. For a wide meal bag, list the inside base dimensions, the closure position and the weight of the intended load. Put the sampling plan and acceptable variation on the order."
+      ],
+      [
+        "When the cartons arrive",
+        "Record any visible damage to the outer packing before unpacking. Count the affected pieces by size and carton. Keep one unaffected item from the same delivery for comparison and set the affected stock aside while it is reviewed."
+      ],
+      [
+        "How to report a problem",
+        "Send your order reference, arrival date, carton labels and a short description to the order contact. Include one photo of the whole item and another of the fault. For a fit problem, show the packed box beside a ruler and the sample you approved."
+      ],
+      [
+        "Example of a useful report",
+        "“The base seam opened on three bags in carton 4. We examined 20 from that carton. Here are the label, seam detail and a photo of the packed tray.” These figures illustrate how to report a count. They are not an acceptance limit."
+      ]
+    ],
+    "questions": [
+      [
+        "Do I need to send the goods back straight away?",
+        "Contact the order team first. Keep the goods and original packing available. Agree on any return, destination and shipping arrangements in writing before dispatch."
+      ],
+      [
+        "Will a replacement or credit be issued?",
+        "The order team needs to review the agreed specification, evidence and affected quantity. Confirm the outcome in writing for that order before arranging disposal or replacement."
+      ],
+      [
+        "What if the courier damaged a carton?",
+        "Keep the transport labels and photos of the carton as received. Notify the party that booked transport promptly and follow the carrier’s reporting procedure alongside the product review."
+      ]
+    ],
+    "contact": [
+      "Report an order issue",
+      "Use the email on your order confirmation or our contact form. Start your message with the order reference and affected quantity. Please leave personal details off photos where possible."
+    ]
+  },
+  {
+    "slug": "factory-documents",
+    "name": "Audits & test reports",
+    "title": "Factory Audits and Test Reports for Packaging Buyers",
+    "description": "Read a factory audit, fabric certificate or bag test report against your order. Check the holder, sample identity, dates and scope with YUANEN.",
+    "photo": "images/factory/plant16/measure.webp",
+    "alt": "A thickness gauge on a reflective laminate sample",
+    "product": "self-seal-non-woven-food-service-bags",
+    "example": "Self-seal insulated bags for restaurant delivery",
+    "material": "quality-control",
+    "materialName": "Inspection & quality control",
+    "app": "grocery-fresh-food-delivery",
+    "appName": "Grocery & fresh food",
+    "guide": "insulated-packaging-contact-use-document-brief",
+    "intro": "Start with the question your buyer needs answered. A factory audit describes a site. A laboratory report describes a submitted sample. A fabric certificate covers the material identified in its scope.",
+    "steps": [
+      [
+        "Who is named on the record?",
+        "Our document library retains the original holders for records from affiliated facilities. Compare the name and site on the record with the facility proposed for your order. Ask us to explain the relationship if the names differ."
+      ],
+      [
+        "What was actually tested?",
+        "The library includes heavy metal test reports for nonwoven, polyester and RPET bag samples, plus a lead report for a cotton-linen bag. Match the sample description to your proposed construction. A report for one fabric cannot establish results for a different lining or ink."
+      ],
+      [
+        "Check the intended use",
+        "The amfori BSCI record concerns a social audit. The OEKO-TEX STANDARD 100 record shown in the library concerns cotton fabric. Check the stated dates and scope before relying on either. Tell us if the goods will touch food directly or carry a sealed container."
+      ],
+      [
+        "A precise document request",
+        "“Our buyer needs the test record for the printed outer panel of this bag. Please identify the tested sample, report date and issuing laboratory, and flag any difference from our proposed colour.” Attach the exact requirement from your buyer."
+      ]
+    ],
+    "questions": [
+      [
+        "Does the audit apply to every YUANEN workshop?",
+        "Read the facility name and address on the audit. Ask which location will carry out the relevant operation for your order and whether a matching current record is available."
+      ],
+      [
+        "Does a heavy metal report cover food contact?",
+        "A heavy metal result alone cannot establish suitability for a particular food contact use. Identify the contact surface, destination and required assessment so the available evidence can be checked."
+      ],
+      [
+        "What if my customer requires a more recent report?",
+        "Give us the required date range, test method and sample description. We can check the available records and discuss any missing evidence before you place the order."
+      ]
+    ],
+    "contact": [
+      "Ask about a specific record",
+      "Send the product link, intended market and exact document request. Include the report number if you have already found a possible match."
+    ]
+  },
+  {
+    "slug": "first-order",
+    "name": "First order & reorders",
+    "title": "First Overseas Order for Custom Insulated Packaging",
+    "description": "Prepare your first order with YUANEN. Check what to send, how to approve changes and which records to keep for repeat orders from another country.",
+    "photo": "images/factory/2026/longgang-converting.webp",
+    "alt": "Material and equipment on the converting floor in Longgang",
+    "product": "self-seal-non-woven-milk-tea-bags",
+    "example": "Self-seal insulated bags for milk tea and coffee",
+    "material": "nonwoven-fabric",
+    "materialName": "Nonwoven fabric",
+    "app": "coffee-bubble-tea-delivery",
+    "appName": "Coffee & bubble tea",
+    "guide": "repeat-order-insulated-bag-change-review",
+    "intro": "You can start with a photo. Put the item you sell beside a ruler and show how the customer carries it. Add the number you expect to order and the delivery city. We can work through the missing details from there.",
+    "steps": [
+      [
+        "What if I only know the cup size?",
+        "Cup volume leaves out the lid. Send the rim diameter, overall height and a top view of the loaded tray. For two drinks, show both lids side by side. That tells us whether the tray or the lid span sets the bag width."
+      ],
+      [
+        "Which details should I settle before ordering?",
+        "Keep one dated version of the size drawing, artwork and quote. Check quantity per design, currency, payment terms, delivery point and required documents against that version. Ask for any change to be recorded before you release the order."
+      ],
+      [
+        "What changes on the next order?",
+        "Send the previous order number and identify the changes. A new cup lid may affect fit even if your branding is identical. A new store address may change the print file, carton labels and delivery instructions together."
+      ],
+      [
+        "A first message you can adapt",
+        "“We deliver two sealed cups in a tray. The lid span is ___ mm and the packed height is ___ mm. We need ___ bags with one logo, delivered to ___ by ___. Can we start with an existing size?”"
+      ]
+    ],
+    "questions": [
+      [
+        "Can I ask for a quote without finished artwork?",
+        "Yes. Share an approximate logo size, number of print colours and the panels to be printed. Mark the artwork as provisional. Final pricing and production details may change after the file review."
+      ],
+      [
+        "Where can I check payment terms?",
+        "Ask for the currency, payment stages and order conditions on the current written quote. If anything differs from your purchase order, resolve it with your order contact before proceeding."
+      ],
+      [
+        "Who should receive a revision after sampling?",
+        "Reply to your existing order contact with the order reference and new revision date. List the superseded file and ask for confirmation of the version going into production."
+      ]
+    ],
+    "contact": [
+      "Start a first enquiry",
+      "Tell us what you pack, how many you need and where it should arrive. Send the old order reference instead if this is a repeat run."
+    ]
+  }
+]

@@ -5,6 +5,13 @@ import { loadEnv } from 'vite'
 import { isIndexable } from './indexing.mjs'
 import { paths, notFoundPaths, catalogAudit, documentationAudit } from '../.ssr/entry-server.js'
 
+const orders=JSON.parse(await readFile('src/order-notes.json','utf8'))
+assert.equal(orders.length,8)
+const orderHub=await readFile('dist/customization/index.html','utf8')
+for(const o of orders){
+  assert(paths.includes('/customization/'+o.slug+'/') && orderHub.includes('/customization/'+o.slug+'/'))
+  assert.equal(o.questions.length,3)
+}
 const notes=JSON.parse(await readFile('src/materials.json','utf8'))
 assert.equal(notes.length,8)
 assert.deepEqual(new Set(notes.flatMap(m=>m.products.map(p=>p.slug))),new Set(catalogAudit.bags.map(p=>p.slug)))
@@ -438,9 +445,15 @@ for (const file of files) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
     assert(canonical && !canonicals.has(canonical),`Missing or duplicate canonical: ${file}`)
     canonicals.add(canonical)
-    const localized = !/^\/materials\/(?:[^/]+\/)?$/.test(relative) && relative !== "/buying-questions/" && !/^\/applications\/[^/]+\/$/.test(relative)
+    const localized = !/^\/customization\/[^/]+\/$/.test(relative) && !/^\/materials\/(?:[^/]+\/)?$/.test(relative) && relative !== "/buying-questions/" && !/^\/applications\/[^/]+\/$/.test(relative)
     if (!localized) {
       assert(!paths.includes('/zh'+relative) && !paths.includes('/es'+relative))
+      if(relative.startsWith('/customization/')){
+        const note=orders.find(o=>relative==='/customization/'+o.slug+'/')
+        const graph=JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+        assert.deepEqual(graph.find(x=>x['@type']==='FAQPage').mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),note.questions)
+        assert(html.includes('/contact/?bag='+note.product))
+      }
       if (relative.startsWith('/applications/') || relative.startsWith('/materials/') && relative!=='/materials/') {
         const graph=JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
         assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,2)
