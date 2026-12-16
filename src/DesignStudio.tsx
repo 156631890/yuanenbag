@@ -1,25 +1,54 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {tx,type Lang} from './data'
-import {basePanel,surface,draw,picture,artwork,fresh,type Model,type Mark} from './mockup'
+import {blank,draft,share,restore,fromLink,save,pdf,type Layout} from './designFiles'
+import {extra,basePanel,surface,draw,picture,artwork,fresh,type Model,type Mark} from './mockup'
 import './designer.css'
-type Props={lang:Lang;model:Model;change:(description:string,image:string,color:string)=>void}
+type Props={slug:string;title:string;lang:Lang;model:Model;change:(description:string,image:string,color:string)=>void}
 const url=(id:string)=>import.meta.env.BASE_URL+'images/customizer/'+id+'.webp'
-export default function DesignStudio({lang,model,change}:Props){
+export default function DesignStudio({lang,model,change,slug,title}:Props){
  const t=(...a:Parameters<typeof tx>)=>tx(...a)[lang]
  const sides=[t('Front','正面','Frente'),t('Back','背面','Dorso'),t('Side','侧面','Lateral')]
- const [photo,P]=useState<HTMLImageElement>(),[face,F]=useState(0),[marks,M]=useState([fresh(),fresh(),fresh()]),[color,C]=useState(''),[images,I]=useState<Record<string,HTMLImageElement>>({}),[error,E]=useState(false),[preview,V]=useState('')
+ const [photo,P]=useState<HTMLImageElement>(),[face,F]=useState(0),[images,I]=useState<Record<string,HTMLImageElement>>({}),[error,E]=useState(false),[preview,V]=useState('')
  const stage=useRef<HTMLCanvasElement>(null),timer=useRef(0),file=useRef<HTMLInputElement>(null)
- const mark=marks[face]
- const patch=(v:Partial<Mark>)=>M(prev=>prev.map((m,i)=>i===face?{...m,...v}:m))
- useEffect(()=>{let live=true;picture(url(model)).then(i=>{if(live)P(i)}).catch(()=>E(true))
+ const starting=()=>{const layout=blank();if(['cart','coffee','wide','red'].includes(model))layout.faces.forEach(group=>group[0].ink='#ffffff');return layout}
+ const [state,update]=useState(starting),[index,setIndex]=useState(0),[guides,guide]=useState(true),[msg,note]=useState(''),[link,setLink]=useState('')
+ const past=useRef<Layout[]>([]),future=useRef<Layout[]>([]),last=useRef({id:'',time:0}),importer=useRef<HTMLInputElement>(null)
+ const {color,faces}=state,layers=faces[face],active=Math.min(index,layers.length-1),mark=layers[active]
+ function edit(next:Layout,key=''){
+  const now=Date.now()
+  if(!key||key!==last.current.id||now-last.current.time>500)past.current=[...past.current.slice(-39),state]
+  last.current={id:key,time:now};future.current=[];update(next);note('');setLink('')
+ }
+ function undo(redo=false){
+  const [a,b]=redo?[future,past]:[past,future],target=a.current.pop()
+  if(target){timer.current++;b.current.push(state);update(target);last.current.id='';setLink('');note('')}
+ }
+ function replace(group:Mark[],key=''){edit({...state,faces:faces.map((v,i)=>i===face?group:v)},key)}
+ function patch(v:Partial<Mark>){replace(layers.map((m,i)=>i===active?{...m,...v}:m),face+'-'+active+'-'+Object.keys(v).join())}
+ const fail=t('Check the file and product template.','请核对文件和袋型是否匹配。','Compruebe el archivo y el modelo.')
+ async function openDraft(json:string){
+  const seq=++timer.current
+  try{
+   const result=await restore(json,model,slug)
+   if(seq!==timer.current)return
+   I(old=>({...old,...result.images}));edit(result.data);F(0);setIndex(0)
+   note(t('Design loaded','已恢复设计','Diseño cargado'))
+  }catch{note(fail)}
+ }
+ useEffect(()=>{try{const json=fromLink();if(json)void openDraft(json)}catch{note(fail)}},[])
+ useEffect(()=>{let live=true;picture(extra[model]?import.meta.env.BASE_URL+extra[model].file:url(model)).then(i=>{if(live)P(i)}).catch(()=>E(true))
  return ()=>{live=false}},[model])
  const panels=useMemo(()=>photo?[0,1,2].map(i=>basePanel(model,photo,color,i)):[],[model,photo,color])
- const art=useMemo(()=>marks.map(m=>images[m.art]?artwork(images[m.art],m.art,m.mode,m.ink):undefined),[images,...marks.map(m=>m.art+m.ink+m.mode)])
- const changed=!!color||marks.some(m=>m.art||m.word)
+ const art=useMemo(()=>faces.map(group=>group.map(m=>images[m.art]?artwork(images[m.art],m.art,m.mode,m.ink):undefined)),[images,JSON.stringify(faces.map(group=>group.map(m=>[m.art,m.ink,m.mode])))])
+ const changed=!!color||faces.flat().some(m=>m.art||m.word)
+ const meta=['DESIGN / '+model+' / '+(color||'Original'),...faces.map((group,i)=>{
+  const parts=group.filter(m=>m.art||m.word).map(m=>[m.art.startsWith('logo-')?'Logo':m.art||m.word,m.art&&m.mode==='original'&&!['smile','tea'].includes(m.art)?'original':m.ink,'XY '+m.x+'%, '+m.y+'%',m.scale+'%',m.angle+'°',m.tile?'repeat':'',m.word?m.font:''].filter(Boolean).join(' · '))
+  return parts.length?['Front','Back','Side'][i]+' · '+parts.join(' / '):''
+ }).filter(Boolean)].join('\n')
  useEffect(()=>{
  if(!panels.length||!stage.current)return
- draw(stage.current,panels[face],mark,art[face])
- },[panels,face,mark,art])
+ draw(stage.current,panels[face],layers,art[face],guides)
+ },[panels,face,layers,art,guides])
  useEffect(()=>{
  if(!panels.length)return
  if(!changed){change('','','');V('');return}
@@ -27,11 +56,10 @@ export default function DesignStudio({lang,model,change}:Props){
  g.fillStyle='#102f45';g.fillRect(0,0,1800,790)
  g.fillStyle='#fff';g.font='bold 28px Arial'
  g.fillText('YUANEN    /    '+model.toUpperCase()+'    /    '+(color||'Original')+'     ·     '+t('Concept only · confirm with sample','效果示意 · 以打样为准','Boceto · confirmar con muestra'),36,51)
- panels.forEach((p,i)=>{const c=surface();draw(c,p,marks[i],art[i]);g.drawImage(c,12+596*i,86,584,584);g.fillText(sides[i]+(i?'  /  '+t('Layout','示意','Esquema'):''),30+i*596,737)})
- const meta=['DESIGN / '+model+' / '+(color||'Original'),...marks.map((m,i)=>m.art||m.word?['Front','Back','Side'][i]+' · '+(m.art||m.word)+' · '+(m.art&&m.mode==='original'&&!['smile','tea'].includes(m.art)?'original':m.ink)+' · XY '+m.x+'%, '+m.y+'% · '+m.scale+'%':'').filter(Boolean)].join('\n')
+ panels.forEach((p,i)=>{const c=surface();draw(c,p,faces[i],art[i]);g.drawImage(c,12+596*i,86,584,584);g.fillText(sides[i]+(i?'  /  '+t('Layout','示意','Esquema'):''),30+i*596,737)})
  const data=sheet.toDataURL('image/jpeg',.91)
  V(data);change(meta,data,color)
- },[marks,panels,art,lang])
+ },[faces,panels,art,lang])
  async function load(id:string,src:string){
  const seq=++timer.current
  try{
@@ -41,16 +69,15 @@ export default function DesignStudio({lang,model,change}:Props){
  I(old=>({...old,[id]:img}));patch({art:id,word:'',mode:'original'});E(false)
  }catch{E(true)}
  }
- const defaultInk=(v:string)=>v&&[1,3,5].reduce((s,i)=>s+parseInt(v.slice(i,i+2),16),0)<410?'#ffffff':'#102c45'
+ const defaultInk=(v:string)=>!v&&['cart','coffee','wide','red'].includes(model)?'#ffffff':v&&[1,3,5].reduce((s,i)=>s+parseInt(v.slice(i,i+2),16),0)<410?'#ffffff':'#102c45'
  function dye(v:string){
-  C(v)
-  M(ms=>ms.map(m=>m.ink===defaultInk(color)?{...m,ink:defaultInk(v)}:m))
+  edit({color:v,faces:faces.map(ms=>ms.map(m=>m.ink===defaultInk(color)?{...m,ink:defaultInk(v)}:m))},'dye')
  }
  const palette=['','#103757','#477f6b','#83c1ce','#f4cb58','#ba3943','#e5b5be','#21232b','#fafafa']
  const names=[t('Milk tea','奶茶','Té'),t('Cake','蛋糕','Pastel'),t('Dots','圆点','Puntos')]
  return <section className="designer" aria-label={t('Design studio','可视化定制','Diseñador')}>
  <div className="ds-stage">
- <div className="ds-top"><b>YUANEN　/　{model.toUpperCase()}</b><button onClick={()=>{timer.current++;C('');M([fresh(),fresh(),fresh()]);F(0);I({});E(false)}}>{t('Reset','重置','Restablecer')} ↺</button></div>
+ <div className="ds-top"><b>YUANEN　/　{model.toUpperCase()}</b><button onClick={()=>{timer.current++;edit(starting());F(0);setIndex(0);E(false)}}>{t('Reset','重置','Restablecer')} ↺</button></div>
  <canvas width={900} height={900} ref={stage} aria-label={sides[face]} style={{touchAction:mark.art||mark.word?'none':'pan-y'}} onPointerDown={e=>{
  if(!panels.length||(!mark.art&&!mark.word))return
  const el=e.currentTarget,rect=el.getBoundingClientRect(),[,,w,h]=panels[face].box
@@ -61,21 +88,33 @@ export default function DesignStudio({lang,model,change}:Props){
  el.onpointermove=ev=>{if(el.hasPointerCapture(ev.pointerId)){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>patch({x:bound(mark.x+(ev.clientX-startX)*30000/rect.width/w),y:bound(mark.y+(ev.clientY-startY)*30000/rect.height/h)}))}}
  el.onlostpointercapture=()=>{el.onpointermove=null}
  }}/>
- <div className="ds-faces">{sides.map((s,i)=><button key={s} aria-pressed={face===i} onClick={()=>{timer.current++;F(i)}}>{s}</button>)}</div>
- <small>{face?t('Flat artwork layout · illustrative only','平面排版示意，非实拍','Esquema plano orientativo'):t('Drag your artwork on the bag. Sample colours may vary.','可直接拖动图案，实际色彩以样品为准。','Arrastre el diseño. El color de la muestra puede variar.')}</small>
+ <div className="ds-faces">{sides.map((s,i)=><button key={s} aria-pressed={face===i} onClick={()=>{timer.current++;setIndex(0);F(i)}}>{s}</button>)}</div>
+ <button className="ds-boundary" aria-pressed={guides} onClick={()=>guide(!guides)}>{guides?'☑':'☐'} {t('Layout guide · not a dieline','排版参考线 · 非生产刀版','Guía orientativa · no es un troquel')}</button>
+ <small className={face?'ds-flat':''}>{face?t('Flat artwork layout · illustrative only','平面排版示意，非实拍','Esquema plano orientativo'):t('Drag your artwork on the bag. Sample colours may vary.','可直接拖动图案，实际色彩以样品为准。','Arrastre el diseño. El color de la muestra puede variar.')}</small>
  </div>
  <div className="ds-tools">
  <h2>{t('Design your bag','可视化定制','Diseñe su bolsa')}</h2>
+ {!extra[model]&&<>
  <div className="ds-top"><b>01　{t('Bag colour','袋身颜色','Color')}</b><output>{color||t('Original','原色','Original')}</output></div>
  <div className="ds-chips">{palette.map(c=><button aria-label={c||'Original'} key={c} aria-pressed={color===c} onClick={()=>dye(c)}><span style={{background:c||'linear-gradient(135deg,#eee 46%,#c83131 47% 53%,#fff 54%)'}}/></button>)}
  <label className="ds-color">＋<input aria-label={t('Custom colour','自选颜色','Color personalizado')} type="color" value={color||'#103757'} onChange={e=>dye(e.target.value)}/></label></div>
- <b>02　{sides[face]} · {t('Artwork','印花设计','Diseño')}</b>
+ </>}
+ <div className="ds-top"><b>{sides[face]} · {t('Layers','图层','Capas')}</b><div className="ds-faces">
+ <button disabled={!past.current.length} onClick={()=>undo()}>↶ {t('Undo','撤销','Deshacer')}</button>
+ <button disabled={!future.current.length} onClick={()=>undo(true)}>↷ {t('Redo','重做','Rehacer')}</button></div></div>
+ <div className="ds-faces ds-layers">
+ {layers.map((m,i)=><button key={i} aria-pressed={i===active} onClick={()=>{timer.current++;setIndex(i)}}>{i+1} · {(m.word||m.art.split('-')[0]||t('Empty','空白','Vacía')).slice(0,10)}</button>)}
+ <button disabled={layers.length===3} onClick={()=>{timer.current++;replace([...layers,{...fresh(),ink:defaultInk(color),y:layers.length===1?99:1,scale:35}]);setIndex(layers.length)}}>＋ {t('Layer','图层','Capa')}</button>
+ {layers.length>1&&<><button disabled={active===layers.length-1} onClick={()=>{timer.current++;replace([...layers.filter((_,i)=>i!==active),mark]);setIndex(layers.length-1)}}>{t('To front','置顶','Al frente')}</button>
+ <button onClick={()=>{timer.current++;replace(layers.filter((_,i)=>i!==active));setIndex(0)}}>{t('Delete','删除','Borrar')}</button></>}
+ </div>
+ <b>{sides[face]} · {t('Artwork','印花设计','Diseño')}</b>
  <input hidden ref={file} type="file" accept="image/png,image/jpeg,image/webp" onChange={async e=>{
  const f=e.target.files?.[0];e.target.value=''
  if(!f)return
  if(f.size>5242880||!['image/png','image/jpeg','image/webp'].includes(f.type)){E(true);return}
  const src=URL.createObjectURL(f)
- try{await load('logo-'+face,src)}finally{URL.revokeObjectURL(src)}
+ try{await load('logo-'+Date.now(),src)}finally{URL.revokeObjectURL(src)}
  }}/>
  <button className="ds-upload" onClick={()=>file.current?.click()}>＋ {t('Upload your logo','上传自己的 Logo','Subir logotipo')}　·　PNG / JPG / WebP</button>
  {error&&<small role="alert">{t('Check the file or connection. Maximum 5 MB, 12 MP, 5000 px.','请检查文件或网络，最大 5 MB、1200 万像素、5000 px。','Revise el archivo o la red. Máx. 5 MB, 12 MP, 5000 px.')}</small>}
@@ -86,9 +125,24 @@ export default function DesignStudio({lang,model,change}:Props){
  <div className="ds-top">
  {mark.art&&!['tea','smile'].includes(mark.art)?<select aria-label={t('Print','印刷','Impresión')} value={mark.mode} onChange={e=>patch({mode:e.target.value})}><option value="original">{t('Original colours','原图色彩','Colores originales')}</option><option value="mono">{t('One ink · transparent logo','单色 · 透明底标志','Una tinta · logo transparente')}</option></select>:<b>{t('Ink colour','印刷颜色','Tinta')}</b>}
  {(!mark.art||mark.mode==='mono'||['tea','smile'].includes(mark.art))&&<input type="color" aria-label={t('Ink','油墨','Tinta')} value={mark.ink} onChange={e=>patch({ink:e.target.value})}/>}</div>
+ <div className="ds-faces"><button aria-pressed={mark.tile} onClick={()=>patch({tile:!mark.tile})}>{t('Repeat','平铺','Repetir')}</button>
+ <button onClick={()=>patch({x:50,y:50})}>{t('Centre','居中','Centrar')}</button>
+ {!mark.art&&<select aria-label={t('Font','字体','Fuente')} value={mark.font} onChange={e=>patch({font:e.target.value})}>{['Arial','Georgia','monospace'].map(v=><option key={v}>{v}</option>)}</select>}</div>
+ <label className="ds-range">{t('Rotate','旋转','Girar')}<input type="range" min="-180" max="180" value={mark.angle} onChange={e=>patch({angle:+e.target.value})}/>{mark.angle}°</label>
  {(['scale','x','y'] as const).map((k,i)=><label className="ds-range" key={k}>{[t('Size','大小','Tamaño'),t('Across','水平','Horizontal'),t('Down','垂直','Vertical')][i]}<input type="range" min={i?0:10} max={100} value={mark[k]} onChange={e=>patch({[k]:+e.target.value})}/>{mark[k]}%</label>)}</>}
  <small>{t('Local preview. Upload artwork you may use. Only the preview sheet can be attached to your enquiry.','请使用有权使用的图案。预览在本机生成，询价可附三面效果图。','Vista local. Use imágenes autorizadas. Puede adjuntar el boceto a la consulta.')}</small>
  {preview&&<a className="ds-save" href={preview} download={'YUANEN-'+model+'.jpg'}>{t('Save three views','下载三面效果图','Descargar tres vistas')} ↓</a>}
+ <div className="ds-faces ds-files">
+ {preview&&<button onClick={()=>pdf(preview,title,meta,t('Artwork preview only. Confirm dimensions, colour and print area with the factory.','仅供排版参考。成品尺寸、颜色和印刷范围以工厂确认的样品为准。','Confirme medidas, color y zona de impresión con la fábrica.'),model)}>PDF ↓</button>}
+ <button onClick={()=>save(new Blob([draft(model,slug,state,images)],{type:'application/json'}),'YUANEN-'+model+'.json')}>{t('Save draft','保存草稿','Guardar')}</button>
+ <button onClick={()=>importer.current?.click()}>{t('Open draft','打开草稿','Abrir')}</button>
+ <input type="file" ref={importer} hidden accept=".json" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(f&&f.size<55000000)await openDraft(await f.text());else note(fail)}}/>
+ <button onClick={async()=>{const value=share(model,slug,state);setLink(value)
+ if(!value){note(t('Save and share the draft file for uploaded logos.','含上传标志的方案请保存并分享草稿文件。','Para logos propios, comparta el archivo guardado.'));return}
+ try{await navigator.clipboard.writeText(value);note(t('Link copied','已复制链接','Enlace copiado'))}catch{note(t('Copy this link','请复制链接','Copie el enlace'))}
+ }}>{t('Share link','分享链接','Compartir')}</button></div>
+ {link&&<input readOnly value={link} aria-label="URL" onFocus={e=>e.currentTarget.select()}/>}
+ {msg&&<small role="status">{msg}</small>}
  <a className="pl-link" href="#specs">{t('Size & order details','填写规格与订单需求','Medidas y pedido')} ↓</a>
  </div></section>
 }

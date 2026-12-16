@@ -23,8 +23,8 @@ for (let choice of ['ads-granted','granted','denied']) for (let param of ['gclid
  const link=href=>eventMap.get('click')?.({target:{closest:()=>({getAttribute:()=>href})}})
  link('https://wa.me/123?text=private')
  link('https://unrelated.example')
- const receipt={ok:true,saved:true,reference:'YE-01234567-abcd-4567-89ab-0123456789ab',mail:'failed'}
- ads.trackReceipt(receipt);ads.trackReceipt({...receipt,mail:'duplicate'})
+ const receipt={ok:true,reference:'YE-01234567-abcd-4567-89ab-0123456789ab',mail:'accepted'}
+ ads.trackReceipt({...receipt,mail:'failed'});ads.trackReceipt(receipt);ads.trackReceipt(receipt)
  let cmds=(ctx.window.dataLayer||[]).map(v=>Array.from(v)),conv=cmds.filter(c=>c[1]==='conversion')
  assert.equal(conv.length,choice==='ads-granted'?2:0)
  assert(!JSON.stringify(cmds).includes('private'))

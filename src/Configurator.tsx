@@ -22,6 +22,7 @@ export default function Configurator({lang}:{lang:Lang}){
  useEffect(()=>{
   import('./commercial-data').then(setDB).catch(()=>{})
   const slug=new URLSearchParams(location.search).get('bag')
+  if(slug==='self-seal-non-woven-delivery-bags'&&new URLSearchParams(location.search).get('view')==='cup')R('12×10×26')
   B(bags.find(b=>b.slug===slug))
   const pop=()=>{R('');B(bags.find(b=>b.slug===new URLSearchParams(location.search).get('bag')))}
   window.addEventListener('popstate',pop)
@@ -54,6 +55,8 @@ export default function Configurator({lang}:{lang:Lang}){
  {bag?<Suspense fallback={<p>…</p>}><Brief key={bag.slug} {...{lang,bag,info,suggestion}} back={()=>choose()}/></Suspense>:<>
  <div className="ds-start"><div><strong>{t('Try your logo on a bag','用你的 Logo 设计一款袋子','Pruebe su logotipo')}</strong><small>{t('Colour, artwork and a downloadable mockup','换色、排版、下载三面效果图','Color, diseño y boceto descargable')}</small></div>
  <div className="pl-tabs">{['milk-tea','delivery','cake','food-service','bakery'].map((id,i)=><button key={id} onClick={()=>{G(0);D(['','','']);L('');R('');choose(bags.find(b=>b.slug==='self-seal-non-woven-'+id+'-bags'))}}>{[t('Tea & coffee','奶茶 / 咖啡','Té y café'),t('Tote','手提袋','Bolsa'),t('Cake','蛋糕','Pastel'),t('Meals','餐食','Comidas'),t('Bakery','烘焙','Panadería')][i]} ↗</button>)}</div></div>
+ <details className="more-templates"><summary>{t('More design templates · coolers, foil and shopping bags','更多定制模板 · 拉链包、铝箔袋、购物袋','Más diseños · neveras, aluminio y compras')}</summary>
+ <div className="pl-tabs">{bags.filter(b=>['self-adhesive-foil-bags','insulated-shopping-trolley-bags','compact-insulated-lunch-bags','gold-trim-insulated-cake-bags','square-zipper-cake-cooler','wide-base-meal-cooler','coffee-insulated-cooler-bags','red-insulated-cooler-bags','pink-insulated-cooler-bags','yellow-insulated-cooler-bags','lake-blue-insulated-cooler-bags'].includes(b.slug)).map(b=><button key={b.slug} onClick={()=>{G(0);R('');D(['','','']);L('');choose(b)}}>{b.short[lang]} ↗</button>)}</div></details>
  <div className="pl-tabs">{groups.map((g,i)=><button key={i} aria-pressed={group===i} onClick={()=>{G(i);S('')}}>{g[lang]}</button>)}</div>
  <div className="pl-layout"><aside className="pl-panel">
  <label>{t('Find a product','搜索产品','Buscar producto')}<input type="search" value={search} onChange={e=>S(e.target.value)}/></label>

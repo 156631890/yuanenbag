@@ -112,18 +112,18 @@ if (process.argv.includes('--serve')) {
     vite.middlewares(req, res)
   }).listen(4175, '127.0.0.1', () => console.log('MOCK SMTP preview: http://127.0.0.1:4175/contact/ — no real emails. Use TEST SMTP REJECT in project details for failure.'))
 }
-const deskEvents=[]
-const desk=createEnquiryHandler({env,store:async message=>{deskEvents.push(message);return {ok:true}},createTransport:()=>({sendMail:async()=>{throw Error('simulated')},close(){}})})
-const stored=await request(desk,{...valid,source:'google',image:'YWJj'})
-assert.equal(stored.statusCode,200)
-assert.equal(stored.data.saved,true)
-assert.equal(stored.data.mail,'failed')
-assert.deepEqual(deskEvents.map(x=>x.action),['save','result'])
-assert.equal(deskEvents[0].data.source,'google')
-assert.equal(deskEvents[1].id,stored.data.reference)
-assert.equal((await request(desk,{...valid,image:'YWJj'})).data.reference,stored.data.reference)
-assert.equal(deskEvents.length,2)
-const noDesk=createEnquiryHandler({env,store:async()=>{throw Error('offline')},createTransport:mockTransport})
-assert.equal((await request(noDesk,{...valid,image:'YWJj'})).statusCode,503)
-assert.equal((await request(noDesk,valid)).data.saved,false)
-console.log('Inbox failure and repeat tests passed.')
+
+const {default:sharp}=await import('sharp')
+for(const format of ['jpeg','png','webp']){
+  const img=await sharp({create:{width:100,height:80,channels:3,background:'white'}}).toFormat(format).toBuffer()
+  const direct=createEnquiryHandler({env,createTransport:mockTransport})
+  const withPhoto=await request(direct,{...valid,source:'google',image:img.toString('base64')})
+  assert.equal(withPhoto.data.mail,'accepted')
+  assert.equal(sent.at(-1).attachments.length,1)
+  assert.deepEqual(sent.at(-1).attachments[0].content,img)
+  assert.equal(sent.at(-1).attachments[0].contentType,'image/'+format)
+  assert(sent.at(-1).text.includes('source: google'))
+  assert(!sent.at(-1).text.includes('inbox'))
+  assert.equal((await request(direct,{...valid,image:'YWJj'})).statusCode,422)
+}
+console.log('Mail-only delivery and JPG, PNG, WebP attachment checks passed.')

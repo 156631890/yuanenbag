@@ -16,7 +16,6 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const [brief,setBrief]=useState('')
   const [sending,setSending]=useState(false)
   const [proof,setProof]=useState('')
-  const [receipt,setReceipt]=useState('')
   const [sent,setSent]=useState('')
   const [error,setError]=useState('')
   const inFlight=useRef(false)
@@ -133,7 +132,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       }
       const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
       const result=await response.json().catch(()=>null)
-      if(!response.ok||result?.ok!==true||typeof result.reference!=='string') {
+      if(!response.ok||result?.ok!==true||result.mail!=='accepted'||typeof result.reference!=='string') {
         if(payload.image && [413,422,503].includes(response.status)){
           setError(t('Image submission was not confirmed. Try a smaller picture or remove it and send it by email.','图片提交未确认。请缩小图片，或移除图片后改用邮件补充。','No se confirmó la imagen. Pruebe una más pequeña o retírela y envíela por correo.'))
           return
@@ -143,7 +142,6 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
           :t('Your enquiry could not be confirmed as sent. Your details are still here. Please contact us by email or WhatsApp below.','未能确认询盘发送成功，填写内容已保留。请通过下方邮箱或 WhatsApp 联系我们。','No se pudo confirmar el envío. Sus datos se conservan. Contáctenos por correo o WhatsApp abajo.'))
         return
       }
-      setReceipt(JSON.stringify({reference:result.reference,lang,product:bag,quantity:data.get('quantity'),unit:data.get('quantityUnit'),destination:data.get('destination'),requirements:data.get('details'),attachment:!!payload.image},null,2))
       setSent(result.reference)
       try { trackReceipt(result) } catch { /* A tag failure cannot undo delivery. */ }
     } catch {
@@ -192,14 +190,14 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       <label style={{minWidth:0}}>{t('Reference photo, dimensions or design preview (optional)','参考照片、尺寸图或设计预览（选填）','Foto, medidas o vista previa del diseño (opcional)')}
         {proof&&<img style={{maxWidth:'100%'}} src={proof} alt={t('Attached design','已附效果图','Diseño adjunto')}/>}
         <input style={{maxWidth:'100%',width:'100%',minWidth:0}} type="file" name="image" onChange={e=>{if(e.target.files?.length)setProof('')}} accept="image/jpeg,image/png,image/webp"/>
-        <small>{t('One JPG, PNG or WebP, up to 2 MB. No confidential files or IDs. Stored in China for quotation and follow-up.','限 1 张 JPG、PNG 或 WebP，2 MB 以内。请勿上传证件或机密文件。资料保存在中国，用于报价与跟进。','Un JPG, PNG o WebP de hasta 2 MB. No adjunte documentos de identidad ni archivos confidenciales. Se guarda en China para cotizar y dar seguimiento.')}</small>
+        <small>{t('One JPG, PNG or WebP, up to 2 MB. No confidential files or IDs. Your image will be attached to the email to info@yuanenbag.com.','限 1 张 JPG、PNG 或 WebP，2 MB 以内。请勿上传证件或机密文件。图片将随询价邮件直接发往 info@yuanenbag.com。','Un JPG, PNG o WebP de hasta 2 MB. No adjunte documentos de identidad ni archivos confidenciales. La imagen se adjunta al correo enviado a info@yuanenbag.com.')}</small>
         <button type="button" style={{alignSelf:'start',textDecoration:'underline',padding:'6px 0'}} onClick={()=>{const field=form.current?.querySelector<HTMLInputElement>('input[type=file]');if(field)field.value='';setProof('');setError('')}}>{t('Remove image','移除图片','Quitar imagen')}</button>
       </label>
       <label className="check-field"><input name="consent" type="checkbox" required/><span>{t('I have read the ','我已阅读')}<a href={href('/privacy/',lang)} target="_blank" rel="noreferrer">{t('privacy information','隐私说明')}</a>{t(' and agree to be contacted about this enquiry.','，并同意就本次询价接收联系。',' y acepto que me contacten sobre esta consulta.')}</span></label>
       <div className="button-row"><button className="button primary" type="submit" disabled={sending||Boolean(sent)}>{sending?t('Sending…','正在发送…','Enviando…'):sent?t('Enquiry sent','已提交询盘','Consulta enviada'):t('Send enquiry','发送询盘','Enviar consulta')}<ArrowUpRight size={18}/></button><button className="button outline" type="button" onClick={prepare} disabled={sending}>{t('Preview / download brief','预览 / 下载需求单','Ver / descargar consulta')}</button></div>
       </fieldset>
       <div ref={status} tabIndex={-1} role={error?'alert':'status'} aria-live="polite" className="enquiry-status">
-        {sent&&<><strong>{t('Thank you. We have received your enquiry.','已收到您的需求，请保留咨询编号。','Gracias. Hemos recibido su consulta.')}</strong><p>{t('Our team will reply to your email after reviewing the requirements. Keep this reference for follow-up:','我们将核对需求后回复您的邮箱。请保留此编号以便查询：','Nuestro equipo revisará los requisitos y responderá a su correo. Guarde esta referencia:')} <span style={{overflowWrap:'anywhere'}}>{sent}</span></p><a className="button outline" download={sent+'.json'} href={'data:application/json;charset=utf-8,'+encodeURIComponent(receipt)}>{t('Download receipt','下载询价回执','Descargar recibo')}</a>{brand.email&&<a className="button outline" href={'mailto:'+brand.email+'?subject='+encodeURIComponent(sent+' | '+(selectedBag?.name[lang]||'YUANEN'))} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Follow up by email','凭编号补充资料','Enviar más información')}</a>}</>}
+        {sent&&<><strong>{t('Thank you. We have received your enquiry.','已收到您的需求，请保留咨询编号。','Gracias. Hemos recibido su consulta.')}</strong><p>{t('Our team will reply to your email after reviewing the requirements. Keep this reference for follow-up:','我们将核对需求后回复您的邮箱。请保留此编号以便查询：','Nuestro equipo revisará los requisitos y responderá a su correo. Guarde esta referencia:')} <span style={{overflowWrap:'anywhere'}}>{sent}</span></p>{brand.email&&<a className="button outline" href={'mailto:'+brand.email+'?subject='+encodeURIComponent(sent+' | '+(selectedBag?.name[lang]||'YUANEN'))} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Follow up by email','凭编号补充资料','Enviar más información')}</a>}</>}
         {error&&<p>{error}</p>}
         {error&&<div className="button-row"><a className="button outline" href={emailLink} onClick={()=>trackEnquiry('enquiry_email_open')}><Mail size={18}/>{brand.email}</a><a className="button outline" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div>}
       </div>

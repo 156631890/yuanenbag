@@ -117,10 +117,10 @@ const enquiryEvents = ['enquiry_sent', 'enquiry_draft_prepared', 'enquiry_brief_
   'product_quote_click', 'enquiry_form_start', 'enquiry_whatsapp_open'] as const
 
 const received = new Set<string>()
-export function trackReceipt(result: {ok?:boolean; reference?:unknown; saved?:boolean; mail?:string}) {
+export function trackReceipt(result: {ok?:boolean; reference?:unknown; mail?:string}) {
   const ref=result.reference
   if (result.ok !== true || typeof ref !== 'string' || !/^YE-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(ref)) return
-  if (result.saved !== true && result.mail !== 'accepted') return
+  if (result.mail !== 'accepted') return
   if (received.has(ref)) return
   received.add(ref)
   trackEnquiry('enquiry_sent', ref)

@@ -78,3 +78,6 @@ body:has(.planner) :is(.floating-whatsapp,.back-to-top){display:none}
 .planner .pick-table td{color:#234356;background:white}
 .planner .pick-item:has(:checked){box-shadow:0 0 0 2px #167ab2}
 .planner .pick-item label:has(:disabled){opacity:.6}
+.more-templates{margin:-10px 0 24px;background:#fff;padding:14px 18px;border:1px solid #d8e1e6;border-radius:15px}
+.more-templates summary{font-weight:600;color:#075685}
+.more-templates .pl-tabs{margin-top:15px}

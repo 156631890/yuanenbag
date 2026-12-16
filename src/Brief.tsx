@@ -37,7 +37,7 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  const text=[bag.name[lang]+' / '+bag.slug,info,spec,t('Requested specification · subject to factory review','客户需求 · 待工厂确认','Solicitud pendiente de revisión'),...Object.keys(labels).map(k=>k==='units'||(k==='custom'&&data.size)||!data[k]?.trim()?'':labels[k]+' — '+data[k].trim()+(k==='quantity'?' '+(units||pending):''))].filter(Boolean).join('\n')
  const contact=href('/contact/',lang)+'?bag='+bag.slug
  return <><button className="pl-link" onClick={back}>← {t('Change product','重新选型','Cambiar producto')}</button>
-  {model&&<DesignStudio lang={lang} model={model} change={(description,image,color)=>{setDesign({description,image,color});if(description.includes('\n')&&data.print===plain)set({...data,print:''})}}/>}
+  {model&&<DesignStudio slug={bag.slug} title={bag.name[lang]} lang={lang} model={model} change={(description,image,color)=>{setDesign({description,image,color});if(description.includes('\n')&&data.print===plain)set({...data,print:''})}}/>}
  <form id="specs" className="pl-layout pl-config"  onSubmit={e=>{
  e.preventDefault()
  try{
@@ -77,7 +77,8 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  {design.image&&<div><img width="100%" alt={t('Design proof','设计预览','Boceto')} src={design.image}/><label style={{display:'flex',alignItems:'center'}}><input type="checkbox" style={{width:22}} checked={include} onChange={e=>attach(e.target.checked)}/>{t('Attach this preview to the enquiry','将效果图带到询价表单','Adjuntar el boceto a la consulta')}</label></div>}
  <div className="pl-review"><strong>{t('Your request','配置清单','Su solicitud')}</strong><p>{text}</p></div>
  <small>{t('Review and attach an image on the next page. Nothing is sent yet.','下一页可核对清单、上传设计图片，此步骤不会发送询价。','Revise y adjunte una imagen en la página siguiente. Aún no se envía nada.')}</small>
- <div className="pl-tabs"><button className="primary" type="submit">{t('Continue to enquiry','带入询价表单','Continuar a la consulta')} →</button>
+ {text.length>3000&&<p role="alert">{t('Shorten your request to 3000 characters.','请将需求精简至 3000 字符以内。','Reduzca la solicitud a 3000 caracteres.')}</p>}
+ <div className="pl-tabs"><button className="primary" disabled={text.length>3000} type="submit">{t('Continue to enquiry','带入询价表单','Continuar a la consulta')} →</button>
  <a className="pl-link" download={'YUANEN-'+bag.slug+'.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(text)}>{t('Download brief','下载清单','Descargar resumen')} ↓</a></div>
  {error&&<a href={contact}>{t('Storage unavailable. Save your brief and open contact.','浏览器无法暂存，请下载清单并打开联系页。','Guarde el resumen y abra el contacto.')}</a>}
  </div></form></>

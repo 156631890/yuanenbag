@@ -60,7 +60,6 @@
     }
   ],
   "functions": {
-    "api/intl-retry.js": {"maxDuration": 45},
     "api/enquiry.js": {
       "maxDuration": 60
     }
