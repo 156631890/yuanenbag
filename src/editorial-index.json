@@ -804,6 +804,21 @@
   },
   {
     "kind": "industry",
+    "slug": "fpi-foodservice-epr",
+    "publishedAt": "2026-12-16",
+    "title": {
+      "en": "FPI names producer responsibility the leading issue for foodservice packaging in 2026",
+      "zh": "FPI 将生产者责任延伸列为北美餐饮包装业 2026 年首要议题",
+      "es": "El informe de FPI destaca la responsabilidad ampliada del productor en los envases de restauración en 2026"
+    },
+    "description": {
+      "en": "FPI reports costs beyond material fees. Compare a tray and lid as one usable set and check what a supplier has already included in the price.",
+      "zh": "FPI 指出企业还需承担数据整理和改版等成本。以餐盒和盖子为例，了解怎样统一报价单位、识别已含费用，并核对替代件。",
+      "es": "FPI señala costes de gestión y rediseño. Vea cómo comparar una bandeja con su tapa y aclarar qué gastos incluye el precio del proveedor."
+    }
+  },
+  {
+    "kind": "industry",
     "slug": "gcca-philadelphia-cold-chain-packaging-handoff",
     "publishedAt": "2026-10-13",
     "updatedAt": "2026-11-10",

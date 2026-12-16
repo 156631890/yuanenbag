@@ -205,6 +205,10 @@
   },
   {
     "kind": "industry",
+    "slug": "fpi-foodservice-epr"
+  },
+  {
+    "kind": "industry",
     "slug": "gcca-philadelphia-cold-chain-packaging-handoff"
   },
   {

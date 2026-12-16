@@ -407,6 +407,14 @@
       "es": "Lámina plateada arrugada plegada sobre una muestra de tejido no tejido oscuro en una mesa de taller"
     }
   },
+  "fpi-foodservice-epr": {
+    "file": "images/editorial/tray-lid-fpi.webp",
+    "alt": {
+      "en": "A covered tan tray beside an open tray and a separate clear lid",
+      "zh": "一只盖好的浅棕色餐盒，旁边是敞开的餐盒和单放的透明盖",
+      "es": "Una bandeja beige cerrada junto a otra abierta y una tapa transparente separada"
+    }
+  },
   "gcca-philadelphia-cold-chain-packaging-handoff": {
     "file": "images/editorial/2026-10-13/cold-chain-tray-dispatch.webp",
     "alt": {

@@ -20324,5 +20324,39 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/tray-lid-fpi.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/e87bb73f69bb-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/71264aee2a4e-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/69c0a0fcaf02-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/0e6c56a144f5-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/42b84aa4e064-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/7ae47861cc4e-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/ee3cea76242a-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }
