@@ -137,3 +137,4 @@ body .footer-top a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){body main h1:not(.ye-cover h1){font-size:clamp(28px,7.6vw,38px)}body main .page-intro p{font-size:16px}}
 html:lang(zh) body main :is(h1,h2,h3){letter-spacing:0;line-height:1.32;font-weight:600}
 body .factory-heading .eyebrow,body .factory-hero-label,body .application-mark,body .factory-story .eyebrow{display:none}body .factory-heading .lead{line-height:1.6}body .factory-hero img{border-radius:0}
+@media(min-width:961px) and (hover:hover){.ye-ranges:not([data-interactive]):hover #ye-list[hidden]{display:block}}
