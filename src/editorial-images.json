@@ -847,6 +847,14 @@
       "es": "Bolsa azul abierta con una bandeja tapada; dos dispositivos grises desconectados y una tarjeta aparte."
     }
   },
+  "pallet-base-sheet": {
+    "file": "images/editorial/hood-deck.webp",
+    "alt": {
+      "en": "A gloved hand lifts a silver hem above cartons resting on wooden boards",
+      "zh": "戴手套的手掀起银色下摆，纸箱直接放在木板上",
+      "es": "Una mano enguantada levanta el borde plateado sobre cajas apoyadas en tablas de madera"
+    }
+  },
   "pallet-cover-carton-access-refitting-trial": {
     "file": "images/editorial/2026-12-02/pallet-access-cover.webp",
     "alt": {

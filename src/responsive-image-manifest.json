@@ -20358,5 +20358,73 @@
         "width": 1200
       }
     ]
+  },
+  "images/editorial/hood-deck.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/28951745b78b-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/687b219892bc-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/0c50c74220f6-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/9a3729a073cd-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/edad90dc3b5c-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/1b52b7687996-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/2c457f1725a2-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "images/editorial/prelay.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "images/responsive/949f06840956-96.webp",
+        "width": 96
+      },
+      {
+        "file": "images/responsive/6495c88dbb0c-192.webp",
+        "width": 192
+      },
+      {
+        "file": "images/responsive/1f09492cd3ee-384.webp",
+        "width": 384
+      },
+      {
+        "file": "images/responsive/07c113b600c9-640.webp",
+        "width": 640
+      },
+      {
+        "file": "images/responsive/f1d11baf82c3-768.webp",
+        "width": 768
+      },
+      {
+        "file": "images/responsive/3d705a5ba250-960.webp",
+        "width": 960
+      },
+      {
+        "file": "images/responsive/35cefacf9d97-1200.webp",
+        "width": 1200
+      }
+    ]
   }
 }

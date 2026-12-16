@@ -1666,6 +1666,21 @@
   },
   {
     "kind": "guide",
+    "slug": "pallet-base-sheet",
+    "publishedAt": "2026-12-16",
+    "title": {
+      "en": "Who can fit a bottom sheet under an insulated pallet load?",
+      "zh": "托盘保温罩另配底片，谁能在装托前铺好？",
+      "es": "¿Quién puede colocar la lámina inferior bajo la carga de un palé con funda térmica?"
+    },
+    "description": {
+      "en": "Check which station can lay a sheet before stacking, measure four margins and separate a placement problem from a sheet that is too small.",
+      "zh": "找出能在码箱前铺底片的工位，量四边余量，分清铺偏与尺寸不足，再决定是否另行询价。",
+      "es": "Identifique dónde colocar la lámina antes de apilar y mida los cuatro márgenes para distinguir un descentrado de una falta de material."
+    }
+  },
+  {
+    "kind": "guide",
     "slug": "pallet-cover-carton-access-refitting-trial",
     "publishedAt": "2026-12-02",
     "title": {
