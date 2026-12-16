@@ -9,9 +9,9 @@ const sizes:Record<Model,V>={
  mint:[242,183,228],wide:[265,175,130],foil:[200,250,12]
 }
 
-export type Fit={w:number;d:number;h:number;loop:number;finish:number;seal:number;edge:number}
+export type Fit={pack?:number[];w:number;d:number;h:number;loop:number;finish:number;seal:number;edge:number}
 // 00051.ai: front width, gusset depth, overall body height, lower panel height (mm).
-const cuts=[[120,100,260,192],[210,110,260,195],[200,105,270,205],[240,150,240,174],[260,170,260,195],[300,200,300,235]]
+export const cuts=[[120,100,260,192],[210,110,260,195],[200,105,270,205],[240,150,240,174],[260,170,260,195],[300,200,300,235]]
 export const cut=(f:Fit)=>cuts.find(([w,d,h])=>w===f.w&&h===f.h&&d===f.d)
 export function initial(m:Model):Fit{
  const [w,h,d]=sizes[m],flat=m==='foil',soft=!extra[m]
@@ -19,10 +19,16 @@ export function initial(m:Model):Fit{
 }
 export function validFit(f:Fit,m:Model){
  const flat=m==='foil',soft=!extra[m]
- return !!f&&[f.w,f.d,f.h,f.loop,f.finish,f.seal,f.edge].every(Number.isInteger)&&[f.w,f.h].every(v=>v>=80&&v<=800)&&(flat?f.d===12&&f.loop===0&&f.finish===2&&f.edge===0:f.d>=40&&f.d<=600&&f.loop>=30&&f.loop<=350&&f.finish>=0&&f.finish<=1&&f.edge>=0&&f.edge<=2)&&(flat?f.seal===2:soft?[1,2].includes(f.seal):[0,1].includes(f.seal))
+ return !!f&&(!("pack" in Object(f))||f.pack===undefined||validPack(f.pack))&&[f.w,f.d,f.h,f.loop,f.finish,f.seal,f.edge].every(Number.isInteger)&&[f.w,f.h].every(v=>v>=80&&v<=800)&&(flat?f.d===12&&f.loop===0&&f.finish===2&&f.edge===0:f.d>=40&&f.d<=600&&f.loop>=30&&f.loop<=350&&f.finish>=0&&f.finish<=1&&f.edge>=0&&f.edge<=2)&&(flat?f.seal===2:soft?[1,2].includes(f.seal):[0,1].includes(f.seal))
 }
+export function validPack(p:number[]){
+ return Array.isArray(p)&&p.length===5&&p.every(Number.isInteger)&&[0,1,2].includes(p[0])&&p.slice(1,4).every(x=>x>=10&&x<=790)&&p[4]>=1&&p[4]<=(p[0]===1?2:3)&&(p[0]!==1||p[1]===p[2])
+}
+export const matched=(m:Model,f:Fit)=>(m==='cup'||m==='tote')?cut(f):undefined
+export const panelH=(m:Model,f:Fit)=>extra[m]?f.h:matched(m,f)?.[3]||f.h-Math.min(f.h*.33,65)
+export const foldY=(m:Model,f:Fit)=>matched(m,f)?[210,205,210,160,205,245][cuts.indexOf(cut(f)!)]:f.h*.8
 export const dims=(f:Fit)=>[f.w,...(f.loop?[f.d]:[]),f.h].join(' × ')+(f.loop?' mm':' + 40 mm')
-export const describe=(f:Fit)=>'3D '+(f.loop?'W×D×H ':'W×H + flap ')+dims(f)+(f.loop?' · handle rise '+f.loop+' mm · trim '+['standard','black','ivory'][f.edge]:'')+' · '+['nonwoven','laminated','foil'][f.finish]+' · '+['zip','hook & loop','adhesive'][f.seal]+' · concept'
+export const describe=(f:Fit)=>'3D '+(f.loop?'W×D×H ':'W×H + flap ')+dims(f)+(f.loop?' · handle rise '+f.loop+' mm · trim '+['standard','black','ivory'][f.edge]:'')+' · '+['nonwoven','laminated','foil'][f.finish]+' · '+['zip','hook & loop','adhesive'][f.seal]+' · concept'+(f.pack?'\nLoad · '+['Box','Cup','Cake box'][f.pack[0]]+' × '+f.pack[4]+' · '+f.pack.slice(1,4).join(' × ')+' mm each':'')
 export default function FitControls({model:m,lang,f,set,open,toggle}:{model:Model;lang:Lang;f:Fit;set:(f:Fit,key?:string)=>void;open:boolean;toggle:()=>void}){
  const t=(...a:Parameters<typeof tx>)=>tx(...a)[lang],soft=!extra[m],flat=m==='foil',stock=m==='cup'||m==='tote'
  const [cm,C]=useState(false),unit=cm?'cm':'mm',factor=cm?10:1

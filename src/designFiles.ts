@@ -49,25 +49,28 @@ export async function restore(json:string,model:Model,slug:string){
  return {data,images}
 }
 // A4 proof with a rasterized multilingual page, embedded locally as JPEG.
-export async function pdf(sheet:string,title:string,meta:string,notice:string,model:Model){
+export async function pdf(sheet:string,title:string,meta:string,notice:string,model:Model,pattern?:HTMLCanvasElement){
  const c=surface(1754,1240),g=c.getContext('2d')!
  g.fillStyle='white';g.fillRect(0,0,c.width,c.height)
  g.fillStyle='#0c334d';g.font='bold 38px Arial';g.fillText(title,60,75,1620)
  g.drawImage(await picture(sheet),60,112,1634,717)
  g.font='24px Arial'
- meta.split('\n').forEach((line,i)=>g.fillText(line,65,880+i*48,1620))
+ meta.split('\n').forEach((line,i)=>g.fillText(line,65,865+i*44,1620))
  g.fillStyle='#0870a8';g.font='bold 25px Arial';g.fillText(notice,65,1155,1600)
  g.fillStyle='#354b5e';g.font='21px Arial';g.fillText('YUANEN   /   yuanenbag.com     ·     info@yuanenbag.com     ·     '+new Date().toLocaleDateString('sv-SE'),65,1200)
- const img=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),stream='q 842 0 0 595 0 0 cm /I Do Q'
+ const stream='q 842 0 0 595 0 0 cm /I Do Q'
  let raw='%PDF-1.4\n'
  const offsets:number[]=[]
  function obj(text:string){offsets.push(raw.length);raw+=offsets.length+' 0 obj\n'+text+'\nendobj\n'}
  obj('<< /Type /Catalog /Pages 2 0 R >>')
- obj('<< /Type /Pages /Count 1 /Kids [3 0 R] >>')
- obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /I 4 0 R >> >> /Contents 5 0 R >>')
+ obj(pattern?'<< /Type /Pages /Count 2 /Kids [3 0 R 6 0 R] >>':'<< /Type /Pages /Count 1 /Kids [3 0 R] >>')
+ for(const page of pattern?[c,pattern]:[c]){
+ const img=atob(page.toDataURL('image/jpeg',.94).split(',')[1])
+ obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /I '+(offsets.length+2)+' 0 R >> >> /Contents '+(offsets.length+3)+' 0 R >>')
  obj('<< /Type /XObject /Subtype /Image /Width 1754 /Height 1240 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n'+img+'\nendstream')
  obj('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream')
- const xref=raw.length
- raw+='xref\n0 6\n0000000000 65535 f \n'+offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF'
+ }
+ const xref=raw.length,size=offsets.length+1
+ raw+='xref\n0 '+size+'\n0000000000 65535 f \n'+offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+size+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF'
  save(new Blob([Uint8Array.from(raw,ch=>ch.charCodeAt(0))],{type:'application/pdf'}),'YUANEN-'+model+'.pdf')
 }
