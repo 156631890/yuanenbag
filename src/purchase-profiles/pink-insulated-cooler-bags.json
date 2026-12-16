@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "High lid clearance",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "高盒试装",
+        "es": "Caja alta"
       },
       "body": {
         "en": "Zip the top slowly over the tallest cake box. Look along the lid for a shallow dent where the track passes over the centre.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "装入最高的蛋糕盒，慢慢拉上拉链，检查盒盖中间有没有压痕。",
+        "es": "Cierre despacio la bolsa sobre la caja más alta y busque marcas en el centro de la tapa."
       }
     },
     {
       "title": {
         "en": "Board movement",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "矮盒转弯",
+        "es": "Caja baja"
       },
       "body": {
         "en": "Take a turn with the short box in the same bag. If the board slides, try a closer base fit before reducing the height.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "换成矮盒，提袋转个弯。如果底板滑动，先核对袋底宽度。",
+        "es": "Gire al caminar con la caja baja. Si se desliza la base, revise primero el ancho del fondo."
       }
     },
     {
       "title": {
         "en": "Pink panel layout",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "粉色袋面排版",
+        "es": "Diseño en rosa"
       },
       "body": {
         "en": "Mark the available panel below the zip on a filled sample. A design that fits a tall carton may fold over when the bag holds a shorter one.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "分别装入高盒和矮盒，看拉链下方的店名会不会随袋面一起折进去。",
+        "es": "Pruebe ambas alturas para ver si el nombre bajo la cremallera queda oculto en un pliegue."
       }
     }
   ],

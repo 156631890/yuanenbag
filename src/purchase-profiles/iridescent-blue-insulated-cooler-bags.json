@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "Blue sheen at the counter",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "迎光看样",
+        "es": "Reflejos azules"
       },
       "body": {
         "en": "Stand the filled sample beside the till. View it from the customer’s side, then from the packing bench. Mark any lettering that disappears in the reflection.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "把装好盒子的炫彩蓝样袋放在收银台，从顾客和店员两侧看反光会不会遮住字。",
+        "es": "Mire la bolsa llena desde ambos lados del mostrador para detectar letras que desaparezcan con el brillo."
       }
     },
     {
       "title": {
         "en": "Logo above the fold",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "避开折痕",
+        "es": "Línea de pliegue"
       },
       "body": {
         "en": "Trace the top edge of the pastry box on the front panel. Keep the fine print off the crease that forms above it when the lid closes.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "在袋面标出盒盖上沿，合上拉链后，把小字移出这道折痕。",
+        "es": "Marque la altura de la tapa y aleje el texto fino del doblez que se forma al cerrar."
       }
     },
     {
       "title": {
         "en": "Colour approval",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "留样比色",
+        "es": "Muestra de color"
       },
       "body": {
         "en": "Photograph the same panel straight on and at an angle. Keep the physical blue swatch with the artwork revision so the next run has a reference.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "正面和斜侧各拍一张，同一版印稿留一块蓝色实样，方便补单比色。",
+        "es": "Fotografíe el panel de frente y en ángulo. Guarde el tejido azul junto con la versión del diseño."
       }
     }
   ],

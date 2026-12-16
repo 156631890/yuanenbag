@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "Top loading",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "双手取盒",
+        "es": "Extracción"
       },
       "body": {
         "en": "Try lifting the widest bakery carton straight out with both hands. Check the space beside the lid for fingers, especially near the back corners.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "用双手从上方取出最宽的盒子，检查后面两个角是否留够手指位置。",
+        "es": "Saque la caja más ancha con ambas manos y compruebe el espacio para los dedos en las esquinas traseras."
       }
     },
     {
       "title": {
         "en": "Lid overhang",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "盒盖外沿",
+        "es": "Saliente de la tapa"
       },
       "body": {
         "en": "Compare the carton base with its lid. A broad lid can push the blue side panels out even when the base sits neatly.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "盒底放得下，盒盖仍可能把侧面撑起。量好盒盖比底部多出的宽度。",
+        "es": "Mida cuánto sobresale la tapa. Puede tensar los laterales aunque la base encaje bien."
       }
     },
     {
       "title": {
         "en": "Matching an existing range",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "湖蓝色对样",
+        "es": "Azul lago"
       },
       "body": {
         "en": "Send a fabric swatch from the current range. Compare it with the lake blue panel beside the shop window and at the indoor collection point.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "带上现有包装的布样，在窗边和室内取货处分别比一次湖蓝色。",
+        "es": "Compare la tela azul con una muestra del envase actual junto a la ventana y en la zona de recogida."
       }
     }
   ],

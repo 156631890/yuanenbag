@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "Pastry box corners",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "盒耳朝向",
+        "es": "Pestañas"
       },
       "body": {
         "en": "Lower the closed carton with the folded tabs facing the zip ends. A tab that scrapes the teeth can tear on the second lift.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "把纸盒插舌朝向拉链两端，试提两次，看看插舌有没有刮到链齿。",
+        "es": "Oriente las pestañas hacia los extremos de la cremallera y compruebe si rozan los dientes al sacar la caja."
       }
     },
     {
       "title": {
         "en": "Counter pickup",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "柜台取货",
+        "es": "En el mostrador"
       },
       "body": {
         "en": "Set the bag down after a short walk. Check whether the flat carton still rests on all four corners when you release the handles.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "提着装好的咖啡色样袋走一段，再放回台面，确认盒底四角都能放平。",
+        "es": "Tras un paseo corto, deje la bolsa marrón sobre la mesa. Las cuatro esquinas de la caja deben apoyar bien."
       }
     },
     {
       "title": {
         "en": "Brown fabric proof",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "暖光看字",
+        "es": "Luz cálida"
       },
       "body": {
         "en": "Try the smallest line of lettering on the brown fabric. Check the contrast under the warm lights used over your pastry display.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "在糕点柜的灯光下看最小一行字，确认棕色底布上能看清笔画。",
+        "es": "Lea la letra más pequeña sobre la tela marrón bajo la luz de la vitrina."
       }
     }
   ],

@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "Room for a bow",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "蝴蝶结宽度",
+        "es": "Ancho del lazo"
       },
       "body": {
         "en": "Tie the ribbon before trying the gift box in the bag. Slide a hand past the bow as you lower the box and watch for snagging at the opening.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "礼盒先系好丝带，连同两侧绳圈一起量，再试装进炫彩粉样袋。",
+        "es": "Mida la caja con la cinta puesta e incluya las dos lazadas antes de probar la bolsa rosa tornasolada."
       }
     },
     {
       "title": {
         "en": "Gift handover",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "提手别压花结",
+        "es": "Posición de las asas"
       },
       "body": {
         "en": "Lift the handles together and check whether they flatten the ribbon. Try turning the bow towards the side before ordering a taller bag.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "双手提起袋子，看看提手会不会压扁花结。可以先把花结转到侧面试试。",
+        "es": "Junte las asas. Si aplastan el lazo, gírelo hacia un lado antes de pedir más altura."
       }
     },
     {
       "title": {
         "en": "Pale ink on pink",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "浅色字打样",
+        "es": "Letras claras"
       },
       "body": {
         "en": "View a light logo at arm’s length in daylight. If the edges disappear into the sheen, compare a darker outline on the same pink panel.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "隔一臂看粉色反光面上的浅色字。边缘看不清时，试一版深色描边。",
+        "es": "Mire el texto a un brazo de distancia. Pruebe un contorno oscuro si el brillo rosa oculta los bordes."
       }
     }
   ],

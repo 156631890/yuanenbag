@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "Decorated cartons",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "装饰盒过袋口",
+        "es": "Caja decorada"
       },
       "body": {
         "en": "Measure across the widest ribbon loops with the lid closed. Pass that edge through the zip first to find the point where a loop catches.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "把礼盒装饰最宽的一边先放进袋口，记下丝带卡住的位置。",
+        "es": "Pase primero la parte más ancha del adorno por la abertura y marque dónde se engancha la cinta."
       }
     },
     {
       "title": {
         "en": "Panel tension",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "提起看受力",
+        "es": "Tensión del panel"
       },
       "body": {
         "en": "Set the filled orange bag on a shelf and lift it again. Mark the lines that appear from the handle ends to the lower corners.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "装满炫彩橙样袋，从提手根部往下看，标出袋面被拉起的斜纹。",
+        "es": "Levante la bolsa naranja llena y marque las arrugas diagonales que parten de las asas."
       }
     },
     {
       "title": {
         "en": "Warm colour proof",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "橙底配色",
+        "es": "Tonos cálidos"
       },
       "body": {
         "en": "Compare red and orange elements of the artwork against the actual shell. View the colour blocks under shop lights before approving a small printed detail.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "把红色和橙色图案印在实际面料上，在店内灯光下对比细线能否分辨。",
+        "es": "Compare las líneas rojas y naranjas sobre el material tornasolado bajo las luces del local."
       }
     }
   ],

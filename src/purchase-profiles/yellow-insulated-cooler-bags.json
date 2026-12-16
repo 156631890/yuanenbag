@@ -39,37 +39,37 @@
     {
       "title": {
         "en": "Handle position",
-        "zh": "开口与装取",
-        "es": "Acceso de abertura"
+        "zh": "提手遮挡",
+        "es": "Unión de las asas"
       },
       "body": {
         "en": "Place the box in the bag and bring both handles together. Mark the part of the yellow panel covered by the handle ends.",
-        "zh": "按封盖盒体核对拉链开口，并计入水平装取所需的手部空间。",
-        "es": "Revise la abertura con la caja cerrada y el espacio de manos para introducirla y extraerla nivelada."
+        "zh": "装好盒子，把两根提手并拢，标出提手根部挡住的黄色区域。",
+        "es": "Con la caja dentro, junte las asas y marque qué zona amarilla cubren los extremos."
       }
     },
     {
       "title": {
         "en": "Reading the bag in transit",
-        "zh": "底部与提手",
-        "es": "Base y asas"
+        "zh": "走动看店名",
+        "es": "Nombre visible"
       },
       "body": {
         "en": "Ask someone to carry the sample past the counter. Check the store name from the side where the customer will see it.",
-        "zh": "按完整装载核对底部及提手位置，确认提携布局后再确定成品尺寸。",
-        "es": "Revise base y posición de asas con la carga completa antes de fijar medidas finales."
+        "zh": "请同事提着样袋经过柜台，从顾客一侧看店名能不能一眼读清。",
+        "es": "Pida a alguien que pase con la bolsa delante del mostrador. Lea el nombre desde el lado del cliente."
       }
     },
     {
       "title": {
         "en": "Dark ink on yellow",
-        "zh": "品牌印刷区域",
-        "es": "Área de marca"
+        "zh": "黄底深色字",
+        "es": "Tinta oscura"
       },
       "body": {
         "en": "Print the smallest letters and any narrow gaps in the mark at actual size. Compare the edges with the approved artwork before the full run.",
-        "zh": "在可用外面板上确定图稿位置，结合所选面料确认印刷工艺并审核颜色参考。",
-        "es": "Sitúe el diseño en el panel exterior disponible; confirme proceso sobre el tejido elegido y referencia de color."
+        "zh": "按原尺寸打样，对照印稿看细字有没有糊在一起，尤其注意笔画间的空隙。",
+        "es": "Imprima a escala real sobre amarillo y compare los huecos entre trazos con el diseño aprobado."
       }
     }
   ],
