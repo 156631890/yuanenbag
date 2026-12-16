@@ -1,3 +1,5 @@
+export { default as Library } from './Library'
+export { default as Configurator } from './Configurator'
 export {default as ProductStudy} from './ProductStudy'
 export { default as Cases } from './Cases'
 export { default as CatalogPage } from './CatalogBrowser'

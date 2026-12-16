@@ -56,6 +56,8 @@ const caseRoutes:Page[] = import.meta.env.SSR || /\/cases\//.test(window.locatio
   ? await import('./projects').then(({projects,casePath}) => projects.map(p=>({path:casePath(p),type:'case',slug:p.slug,title:tx(p.title.en+' | YUANEN Projects',p.title.zh+' | 远恩定制案例',p.title.es+' | Proyectos YUANEN'),description:p.note})))
   : []
 export const pages: Page[] = [
+ {path:'/configure/',type:'configure',title:tx('Product Finder & Custom Packaging Configurator | YUANEN','在线产品选型与定制配置 | 远恩','Selector y configurador de embalajes | YUANEN'),description:tx('Compare packaging by use and dimensions, choose finishes and prepare a downloadable enquiry.','根据场景和装载尺寸对比保温产品，选择材料及工艺，下载定制清单并询价。','Compare medidas y usos, seleccione acabados y prepare una solicitud de embalaje personalizado.')},
+ {path:'/materials-guide/',type:'library',title:tx('Compare Insulation Materials & Processes | YUANEN','保温材料与生产工艺对比中心 | 远恩','Comparar materiales y procesos térmicos | YUANEN'),description:tx('Compare eight insulation materials and manufacturing steps with factory photos and sample checks.','结合工厂实拍对比八项保温材料与生产工艺，了解打样时需要核对的细节。','Compare ocho materiales y procesos de fabricación con fotos y controles de muestras.')},
   {path:'/cases/',type:'cases',title:tx('Custom Packaging Projects & Printed Bags | YUANEN','保温袋客户案例与定制实拍 | 远恩','Proyectos de bolsas personalizadas | YUANEN'),description:tx('Explore printed bag projects in tea shops, cafés, bakeries and takeaway counters with photos, short films and linked packaging options.','查看远恩茶饮、咖啡、烘焙和外卖定制包装实拍，比较图案、提手和袋型，了解相近产品。','Explore ejemplos de bolsas impresas para cafeterías, pastelerías y comida para llevar con fotos, vídeos y opciones de embalaje.')},
   ...caseRoutes,
   ...orderIndex.map(([slug,title]):Page=>({

@@ -23,7 +23,7 @@ export default function Materials({slug}:{slug?:string}){
   const crumb={text:'Materials and manufacturing',url:'/materials/'}
   if(!m) return <section className="container ap mt">
     <Breadcrumbs lang="en" items={[{text:crumb.text}]}/>
-    <div className="ap-intro">
+    <div className="ap-intro"><a className="configure-entry" href={link('/materials-guide/')}>Compare materials →</a>
       <h1>Materials and manufacturing</h1>
       <p>Open a sample at the seam. You can see the layers, the space a fold takes up and where the print ends. Here’s how to describe those details when you order.</p>
     </div>

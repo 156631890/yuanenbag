@@ -215,3 +215,53 @@ body .cta-section h2{grid-row:1/3}
  body .cta-section>.container{align-items:flex-start}
  body .ye-scene .ye-caption{bottom:5px;padding:4px 10px;min-height:26px}
 }
+.configure-links{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0}
+body a.configure-entry,body .configure-links a{display:inline-flex;align-items:center;background:#073954;color:white;border-radius:26px;font-size:15px;font-weight:600;line-height:1.4;padding:13px 21px;min-height:46px;margin:10px 0;text-decoration:none}
+body a.configure-entry:hover,body .configure-links a:hover{background:#0064ac}
+body :is(.bag-visual,.gallery-main,.pl-photo) img.product-reference{box-sizing:border-box;padding:var(--photo-gap,3%);object-fit:contain;object-position:center}
+body :is(.bag-visual,.gallery-main,.pl-photo):has(img.product-reference){background:#f6f6f4;isolation:isolate}
+img.product-reference[src$="standardized/packy/self-adhesive-foil-bags-new/01.webp"],
+img.product-reference[src$="standardized/photos-2026-09/foil-box-liner-insert.webp"],
+img.product-reference[src$="standardized/insulated-meal-prep-bags/open-packout-v1.webp"],
+img.product-reference[src$="standardized/insulated-beverage-delivery-bags/material-corrected-20261012-01.webp"],
+img.product-reference[src$="standardized/insulated-ice-cream-delivery-bags/material-corrected-20261012-01.webp"],
+img.product-reference[src$="standardized/insulated-shopping-trolley-bags/01.webp"],
+img.product-reference[src$="standardized/insulated-wine-bags/01.webp"],
+img.product-reference[src$="standardized/photos-2026-09/compact-lunch-bag-main.webp"],
+img.product-reference[src$="standardized/photos-2026-09/gold-trim-cake-bag-main.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/coffee-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/red-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/pink-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/yellow-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/lake-blue-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/iridescent-orange-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/iridescent-blue-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/custom-insulated-bags/iridescent-pink-insulated-cooler-bag.webp"],
+img.product-reference[src$="standardized/packy/wide-base-meal-cooler-main.webp"],
+img.product-reference[src$="standardized/packy/upright-grocery-cooler-main.webp"],
+img.product-reference[src$="standardized/photos-2026-09/gusseted-self-seal-foil-main.webp"],
+img.product-reference[src$="standardized/packy/open-top-foil-bags-new/01.webp"],
+img.product-reference[src$="standardized/packy/hand-finished-gusseted-foil-bags-new/01.webp"],
+img.product-reference[src$="standardized/packy/machine-formed-gusseted-foil-bags-new/01.webp"],
+img.product-reference[src$="standardized/packy/gusseted-foil-cake-bags-new/01.webp"],
+img.product-reference[src$="standardized/insulated-ibc-covers/01.webp"],
+img.product-reference[src$="standardized/insulated-roll-cage-covers/01.webp"],
+img.product-reference[src$="standardized/packy/self-seal-non-woven-delivery-bags-new/bakery-from-jpg.webp"],
+img.product-reference[src$="standardized/studio13/cake.webp"],
+img.product-reference[src$="standardized/photos-2026-09/side-absorbing-ice-pack-front.webp"],
+img.product-reference[src$="standardized/photos-2026-09/double-film-ice-pack-front.webp"],
+img.product-reference[src$="standardized/photos-2026-09/water-fill-ice-pack-range.webp"],
+img.product-reference[src$="standardized/photos-2026-09/absorbing-ice-pack-range.webp"],
+img.product-reference[src$="standardized/packy/segmented-ice-sheets-main.webp"],
+img.product-reference[src$="standardized/foil-bubble-insulation-rolls/01.webp"]{--photo-gap:0%}
+img.product-reference[src$="standardized/insulated-catering-bags/material-corrected-20261012-01.webp"],
+img.product-reference[src$="standardized/insulated-pallet-covers/01.webp"],
+img.product-reference[src$="standardized/photos-2026-09/mint-cake-bag-front.webp"],
+img.product-reference[src$="standardized/studio13/delivery.webp"]{--photo-gap:2%}
+img.product-reference[src$="standardized/insulated-pizza-delivery-bags/material-corrected-20261012-01.webp"],
+img.product-reference[src$="standardized/insulated-drum-covers/01.webp"],
+img.product-reference[src$="standardized/paper-insulated-delivery-bags/01.webp"],
+img.product-reference[src$="standardized/studio13/tea.webp"],
+img.product-reference[src$="standardized/studio13/meal.webp"],
+img.product-reference[src$="standardized/epe-foam-foil-insulation-rolls/01.webp"]{--photo-gap:4%}
+img.product-reference[src$="standardized/insulated-shipping-container-liners/01.webp"]{--photo-gap:6%}

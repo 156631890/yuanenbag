@@ -1,4 +1,6 @@
 import { lazy } from 'react'
+export const Library=lazy(()=>import('./Library'))
+export const Configurator=lazy(()=>import('./Configurator'))
 export const ProductStudy = lazy(() => import('./ProductStudy'))
 export const Cases = lazy(() => import('./Cases'))
 export const BuyerQuestions = lazy(() => import('./buyer-questions/buyer-questions'))

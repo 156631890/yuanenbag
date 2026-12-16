@@ -28,6 +28,18 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const commercial=isNonwoven?commercialProfile(bag):undefined
   const orderOption=commercial?.options[Number(orderMethod)]
   useEffect(()=>setOrderMethod(''),[bag])
+  useEffect(()=>{
+    if(!bag||!form.current||new URLSearchParams(location.search).get('brief')!=='1')return
+    try{
+      const d=JSON.parse(sessionStorage.getItem('ye-config')||'null')
+      if(d?.bag!==bag||d.lang!==lang||typeof d.text!=='string'||d.text.length>3000)return
+      for(const [key,value] of Object.entries({details:d.text,quantity:d.quantity,destination:d.destination,quantityUnit:d.unit})){
+        const el=form.current.elements.namedItem(key)
+        if(typeof value==='string'&&((el instanceof HTMLInputElement&&el.type!=='hidden')||el instanceof HTMLSelectElement||el instanceof HTMLTextAreaElement)&&!el.value)el.value=value
+      }
+      sessionStorage.removeItem('ye-config')
+    }catch{/* Manual entry remains available. */}
+  },[bag,lang])
   const isTrolley=bag==='insulated-shopping-trolley-bags'
   const isWine=bag==='insulated-wine-bags'
   const isDrum=bag==='insulated-drum-covers'
