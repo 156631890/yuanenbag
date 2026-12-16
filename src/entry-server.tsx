@@ -38,7 +38,7 @@ export function render(path = '/', indexable = false) {
     sameAs:[brand.domesticSite + '#organization', facebookProfile], brand:{'@id':brandId},
     contactPoint:[
       {'@type':'ContactPoint',contactType:'International sales',url:absolute(href('/contact/',lang)),telephone:brand.phones[0]},
-      {'@type':'ContactPoint',contactType:'国内采购',areaServed:'CN',availableLanguage:'zh-Hans',url:brand.domesticSite+'contact/',telephone:brand.phones[1]}
+      {'@type':'ContactPoint',contactType:'国内采购',areaServed:'CN',availableLanguage:'zh-Hans',url:brand.domesticSite+'contact/'}
     ], url:brand.site, logo:{'@type':'ImageObject',url:absolute(href('/','en')+brand.logo.file),width:brand.logo.width,height:brand.logo.height}, telephone:brand.phones[0], address:{'@type':'PostalAddress',streetAddress:'11th Floor, Building 5, Caihong Smart Entrepreneurship Park',addressLocality:'Longgang, Wenzhou',addressRegion:'Zhejiang',addressCountry:'CN'}, ...(brand.email ? {email:brand.email} : {}) }
   const graph: Record<string, unknown>[] = [organization,
     {'@type':'Brand','@id':brandId,name:brand.name,alternateName:'远恩',url:brand.site,sameAs:[brand.domesticSite+'#brand']},
