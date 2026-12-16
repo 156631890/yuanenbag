@@ -12,6 +12,7 @@ for (const { source, file, left, top, width, height } of Object.values(crops)) {
 }
 const standardized = JSON.parse(await readFile('src/standardized-product-images.json', 'utf8'))
 const sources = [
+  ...['bakery','meals','chilled','tea','range','counter'].map(name => `images/showroom/${name}.webp`),
   'images/products/standardized/studio13/cake.webp',
   'images/products/standardized/studio13/delivery.webp',
   'images/products/standardized/studio13/meal.webp',

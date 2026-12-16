@@ -19,3 +19,4 @@ else createRoot(root).render(<App path={path} />)
 import './manufacturing.css'
 
 import './studio.css'
+import './design.css'

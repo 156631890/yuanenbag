@@ -1,11 +1,18 @@
+import {useState} from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { brand, tx, type Lang } from './data'
 import { href } from './routes'
 import { responsiveImage } from './responsive-images'
 export default function HomeHero({lang}:{lang:Lang}){
  const t=(en:string,zh:string,es:string)=>tx(en,zh,es)[lang]
- const photo='images/products/photos-2026-09/compact-lunch-bag-carrying.webp'
- return <section className="ye-cover">
+ const [active,setActive]=useState(0)
+ const looks=[
+  ['images/showroom/bakery.webp','self-seal-non-woven-bakery-bags',t('Bakery','烘焙','Pastelería'),t('Bakery bags with cakes','烘焙袋与蛋糕','Bolsas de pastelería y tartas')],
+  ['images/products/photos-2026-09/compact-lunch-bag-carrying.webp','compact-insulated-lunch-bags',t('Drinks','饮品','Bebidas'),t('Cooler bag with bottled drinks','瓶装饮品保温袋','Bolsa térmica con bebidas')],
+  ['images/showroom/meals.webp','coffee-insulated-cooler-bags',t('Meals','餐饮','Comidas'),t('Cooler bag for meal boxes','餐盒保温包','Bolsa para envases de comida')],
+  ['images/showroom/chilled.webp','double-film-self-absorbing-ice-packs',t('Cold chain','冷链','Cadena de frío'),t('Ice packs in a cooler','保温箱中的冰袋','Acumuladores en una nevera')],
+ ] as const
+ return <section className="ye-cover" data-look={active}>
    <div className="container ye-cover-inner">
     <div className="ye-cover-copy">
       <div className="ye-origin">{t('Wenzhou, China','中国 · 温州龙港','Wenzhou, China')}</div>
@@ -16,7 +23,17 @@ export default function HomeHero({lang}:{lang:Lang}){
         <a className="ye-sample" href={lang==='zh'?brand.domesticSite+'contact/':href('/contact/',lang)}>{t('Request a quote','联系国内业务','Pedir cotización')}</a>
       </div>
     </div>
-    <div className="ye-scene"><img src={import.meta.env.BASE_URL+photo} {...responsiveImage(photo,'(max-width: 760px) 94vw, (max-width: 1550px) 50vw, 740px',true)} width="1600" height="1067" fetchPriority="high" alt={t('Yellow insulated bag holding bottled drinks','装有瓶装饮料的黄色手提保温袋','Bolsa térmica amarilla con bebidas')}/><a className="ye-caption" href={href('/products/compact-insulated-lunch-bags/',lang)}>{t('Compact lunch bag','小号手提保温袋','Bolsa térmica compacta')}<ArrowUpRight size={16}/></a></div>
+    <div className="lookbook">
+      <div className="ye-scene" aria-live="polite">
+        {looks.map(([file,slug,,alt],i)=><a key={file} hidden={i!==active} href={href('/products/'+slug+'/',lang)}>
+          <img src={import.meta.env.BASE_URL+file} {...responsiveImage(file,'(max-width:760px) 92vw, (max-width:1500px) 49vw, 740px',true)} loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'auto'} alt={alt}/>
+          <span className="ye-caption">{t('View product','查看产品','Ver producto')}<ArrowUpRight size={16}/></span>
+        </a>)}
+      </div>
+      <div className="looks" role="group" aria-label={t('Choose an application','选择场景','Elegir aplicación')}>
+        {looks.map(([file,,label],i)=><button key={file} type="button" aria-pressed={active===i} onClick={()=>setActive(i)}>{label}</button>)}
+      </div>
+    </div>
    </div>
  </section>
 }
