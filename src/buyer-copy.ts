@@ -2,10 +2,10 @@
 type BuyerCopy = readonly [title:string, question:string, answer:string, description?:string]
 export const buyerCopy:Record<string,BuyerCopy> = {
   "/about/": [
-    "Insulated Bag Manufacturer in China – YUANEN Factory",
+    "Insulated Bag Factory in China | YUANEN Production Lines",
     "How do I compare two factory samples?",
     "Give both factories the same loaded carton dimensions and print file. Compare the usable opening, the seal after filling and the logo position against one signed sample. Record the approved tolerances before ordering.",
-    import.meta.env.SSR ? "Tour YUANEN’s foil and nonwoven bag production in Longgang. See how printing, lamination and bag forming are checked against an approved sample." : undefined
+    import.meta.env.SSR ? "See YUANEN’s foil and nonwoven workshops in Longgang. Review lamination, printing and bag making equipment, sample checks and factory audit records." : undefined
   ],
   "/es/": [
     "Bolsas térmicas personalizadas de fábrica en China | YUANEN",
@@ -122,7 +122,7 @@ export const buyerCopy:Record<string,BuyerCopy> = {
     import.meta.env.SSR ? "按饭盒、蛋糕底托和商超周转需求选保温包。比较平底、拉链盖与提手结构，查看选款和印标打样要点。" : undefined
   ],
   "/zh/collections/foil-insulated-packaging/": [
-    "铝箔保温袋定制厂家｜自封袋、立体袋与保温箱内衬｜远恩",
+    "铝箔保温袋与保温箱内衬｜按餐盒、纸箱尺寸选型｜远恩",
     "餐盒外卖和整箱冷链分别怎么选？",
     "薄餐盒先试平口自封袋，叠放餐盒要核对折边撑开后的底宽。整箱发货则按纸箱内径选内衬，留出冰袋和顶部折合空间。三种包装应分别试装。",
     import.meta.env.SSR ? "餐盒外卖选自封铝箔袋还是立体折边袋？比较袋底、封口与装箱方式，查看温州远恩工厂样品，按尺寸、数量和印刷要求询价。" : undefined
@@ -140,13 +140,13 @@ export const buyerCopy:Record<string,BuyerCopy> = {
     import.meta.env.SSR ? "单杯咖啡、双杯奶茶和餐盒套餐怎样选袋？对比无纺布与纸基手提袋，按杯托尺寸、提手和封口方式确定样品。" : undefined
   ],
   "/zh/guides/bag-material-comparison/": [
-    "铝箔保温袋、布面保温包和箱内衬怎么选｜远恩",
+    "外卖袋、周转保温包和箱内衬怎么选？三种用途对比｜远恩",
     "怎么公平比较两款保温包装？",
     "使用相同的装载量、起始温度、冰袋配置和路线。记录出发与交付温度，再看提手、袋底和封口是否适合门店的打包动作。",
     import.meta.env.SSR ? "从门店外卖、重复周转和整箱运输三种场景比较材料与结构，了解试装、测温和核对印稿的方法。" : undefined
   ],
   "/zh/products/": [
-    "保温袋定制与冷链包装目录｜铝箔袋、外卖袋、冰袋｜远恩",
+    "保温袋与冷链包装产品目录｜按袋型、材料和用途选款｜远恩",
     "第一次采购，先看哪一类？",
     "奶茶店从杯托和提手选外卖袋，烘焙店按底托和盒高选平底保温包。生鲜寄递先确定外箱内径，再一起核算内衬、冰袋和货物占用的空间。",
     import.meta.env.SSR ? "按奶茶外卖、餐饮打包、烘焙配送和生鲜运输选款。查看保温袋、冰袋与箱内衬的规格、印刷方式及采购条件。" : undefined

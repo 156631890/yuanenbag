@@ -1,9 +1,30 @@
 import { defineConfig, loadEnv } from 'vite'
+import { readFileSync } from 'node:fs'
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 
+// Ship unique filenames once and keep dimensions only when they differ
+// from the square fallback. The source JSON is also used by image tooling.
+function imageLookup(){
+  const load=(name:string)=>JSON.parse(readFileSync(new URL('./src/'+name+'.json',import.meta.url),'utf8'))
+  const files:Record<string,string>=load('standardized-product-images')
+  const sizes:Record<string,{width:number,height:number}>=load('product-image-sizes')
+  const groups:Record<string,string[]>={}
+  const exceptions:Record<string,string>={}
+  for(const key of new Set([...Object.keys(files),...Object.keys(sizes)])){
+    const file=files[key]
+    const dim=sizes[key]
+    if(file && file!=='standardized/'+key) exceptions[key]=file
+    else if(file) (groups.std??=[]).push(key)
+    else if(dim && (dim.width!==1200 || dim.height!==1200))
+      (groups[dim.width+','+dim.height]??=[]).push(key)
+  }
+  return {groups,exceptions}
+}
+
 export default defineConfig(({ mode, isSsrBuild }) => ({
   plugins: [react()],
+  define:{__PRODUCT_IMAGE_INDEX__:JSON.stringify(imageLookup())},
   build: {
     manifest: true,
     ...(!isSsrBuild && {

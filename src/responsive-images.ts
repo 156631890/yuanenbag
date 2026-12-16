@@ -1,5 +1,5 @@
 import manifest from './responsive-image-manifest.json'
-import standardized from './standardized-product-images.json'
+import {standardized} from './image-lookup'
 
 type ImageAttributes = { srcSet: string; width: number; height: number }
 const images: Record<string, ImageAttributes> = {}

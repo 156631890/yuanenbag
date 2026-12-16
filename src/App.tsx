@@ -101,7 +101,7 @@ function Footer({ lang, quoteSlug }: Props & {quoteSlug?:string}) {
           </a>
         </div>
       </div>
-      <div><span className="footer-label">{l(lang, 'EXPLORE', '探索远恩')}</span><a href={href('/products/', lang)}>{l(lang, 'Product families', '产品分类')}</a><a href={href('/about/', lang)}>{l(lang, 'Factory & capabilities', '工厂与实力')}</a><a href={href('/customization/', lang)}>{l(lang, 'Customization', '定制流程')}</a></div>
+      <div><span className="footer-label">{l(lang, 'EXPLORE', '探索远恩')}</span><a href={href('/products/', lang)}>{l(lang, 'Product families', '产品分类')}</a><a href={href('/about/', lang)}>{l(lang, 'Factory & capabilities', '工厂与实力')}</a><a href={href('/customization/', lang)}>{l(lang, 'Customization', '定制流程')}</a><a href={href('/applications/',lang)}>{l(lang,'Applications','应用场景')}</a>{lang==='en'&&<a href={href('/materials/',lang)}>Materials and manufacturing</a>}<a href={href('/industry-news/',lang)}>{tx('Industry news','行业动态','Noticias del sector')[lang]}</a></div>
       <div><span className="footer-label">{l(lang, 'RESOURCES', '采购支持')}</span><a href={href('/quality/', lang)}>{tx('Quality & documentation', '质量与资料', 'Calidad y documentación')[lang]}</a>{guides.map(guide => <a key={guide.slug} href={href(`/guides/${guide.slug}/`, lang)}>{guide.title[lang]}</a>)}<a href={quotePath(lang,quoteSlug)}>{l(lang, 'Prepare an enquiry', '准备询价')}</a></div>
       <div className="footer-contact-summary">
         <span className="footer-label">{tx('CONTACT', '联系我们', 'CONTACTO')[lang]}</span>

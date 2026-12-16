@@ -3,7 +3,7 @@ import { resolve, join } from 'node:path'
 import assert from 'node:assert/strict'
 import { loadEnv } from 'vite'
 import { isIndexable } from './indexing.mjs'
-import { paths, notFoundPaths, catalogAudit, documentationAudit } from '../.ssr/entry-server.js'
+import { imageSize,productImageFile,paths, notFoundPaths, catalogAudit, documentationAudit } from '../.ssr/entry-server.js'
 
 const orders=JSON.parse(await readFile('src/order-notes.json','utf8'))
 assert.equal(orders.length,8)
@@ -34,6 +34,11 @@ for (const scene of applications) {
 }
 const root = resolve('dist')
 const standardizedImages=JSON.parse(await readFile('src/standardized-product-images.json','utf8'))
+const rawSizes=JSON.parse(await readFile('src/product-image-sizes.json','utf8'))
+for(const file of new Set([...Object.keys(rawSizes),...Object.keys(standardizedImages)])){
+  assert.equal(productImageFile(file),standardizedImages[file]||file)
+  assert.deepEqual(imageSize(file),(!standardizedImages[file]&&rawSizes[file])||{width:1200,height:1200},file)
+}
 const sourceImagePath=url=>new URL(url).pathname.replace('/images/products/standardized/','/images/products/')
 const documentSources=JSON.parse(await readFile('docs/documentation-sources.json','utf8')).documents
 assert.equal(documentationAudit.length,6,'Six unique supplied documentation records')

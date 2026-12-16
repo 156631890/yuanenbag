@@ -1,3 +1,4 @@
+export {imageSize,productImageFile} from './product-media'
 import orders from './order-notes.json'
 import materials from './materials.json'
 import scenes from './application-data.json'
@@ -160,4 +161,4 @@ export function render(path = '/', indexable = false) {
 export const factoryGuide = ['# YUANEN | 温州远恩工艺品有限公司', ...languages.map(lang=>{
  const page=(slug:string)=>brand.site+href(slug,lang)
  return ['## '+locales[lang].tag,scale[lang],equipment[lang],planning[lang],...['/about/','/customization/','/quality/','/contact/'].map(slug=>'- ['+pages.find(p=>p.path===slug)!.title[lang]+']('+page(slug)+')')].join('\n\n')
-}), '## Overseas orders', ...orders.map(o=>'- ['+o.title+']('+brand.site+href('/customization/'+o.slug+'/','en')+') '+o.description), '## Materials and manufacturing', ...materials.map(m=>'- ['+m.title+']('+brand.site+href('/materials/'+m.slug+'/','en')+') '+m.description), '## Packaging applications', ...scenes.map(s=>'- ['+s.title+']('+brand.site+href('/applications/'+s.slug+'/','en')+') '+s.description)].join('\n\n')
+}), '## Products and specifications', ...bags.map(b=>'- ['+purchaseProfile(b.slug).english.name+']('+brand.site+href('/products/'+b.slug+'/','en')+') '+purchaseProfile(b.slug).english.material), '## Overseas orders', ...orders.map(o=>'- ['+o.title+']('+brand.site+href('/customization/'+o.slug+'/','en')+') '+o.description), '## Materials and manufacturing', ...materials.map(m=>'- ['+m.title+']('+brand.site+href('/materials/'+m.slug+'/','en')+') '+m.description), '## Packaging applications', ...scenes.map(s=>'- ['+s.title+']('+brand.site+href('/applications/'+s.slug+'/','en')+') '+s.description)].join('\n\n')

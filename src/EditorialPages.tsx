@@ -42,6 +42,11 @@ export function GuidesArchive({ lang, page = 1 }: { lang: Lang; page?: number })
       <h1>{tx('Insulated Packaging Buying Guides', '保温冷链包装采购指南', 'Guías de compra de embalajes térmicos')[lang]}{page > 1 ? ` · ${page}` : ''}</h1>
       <p className="lead">{tx('Material comparisons and purchasing checklists for custom bags and insulated packaging.', '面向包装袋与保温包装项目的材质对比及采购需求清单。', 'Comparaciones de materiales y listas de compra para bolsas personalizadas y embalaje térmico.')[lang]}</p>
     </div>
+    {page===1 && <nav className="related-links" aria-label={labels.guide[lang]}>
+      <a href={href('/applications/',lang)}>{tx('Choose by industry','按使用场景选型','Elegir por sector')[lang]}</a>
+      <a href={href('/customization/',lang)}>{tx('Samples and order terms','打样与订购条件','Muestras y condiciones de pedido')[lang]}</a>
+      {lang==='en'&&<a href={href('/materials/',lang)}>Materials and manufacturing</a>}
+    </nav>}
     {page === 1 && <><h2>{tx('Choose a buying guide', '选择采购指南', 'Elija una guía de compra')[lang]}</h2><GuideCards lang={lang} /></>}
     {articles.length > 0 && <section className="editorial-section" aria-label={tx('More buying articles', '更多采购文章', 'Más artículos de compra')[lang]}>
       <h2>{tx('More buying articles', '更多采购文章', 'Más artículos de compra')[lang]}</h2><ArticleCards lang={lang} articles={articles} />
