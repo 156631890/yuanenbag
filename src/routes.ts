@@ -30,6 +30,15 @@ export const pages: Page[] = [
   {path:'/contact/',type:'contact',title:tx('Request a Custom Insulated Packaging Quote | YUANEN','保温冷链包装定制询价 | 远恩','Solicitar cotización de embalaje térmico | YUANEN'),description:tx('Prepare a quote request for insulated bags, foil liners or ice packs with size, quantity, artwork and destination. Download your brief or contact YUANEN.','填写保温袋、铝箔内衬或冰袋的尺寸、数量、图稿及目的地，整理和下载询价需求，联系远恩获取报价。','Prepare su consulta de bolsas térmicas, revestimientos o refrigerantes con medidas, cantidad, diseño y destino. Descargue el resumen o contacte con YUANEN.')},
   {path:'/privacy/',type:'privacy',title:tx('Privacy & Enquiry Data | YUANEN','隐私与询价数据说明 | 远恩'),description:tx('How the YUANEN website handles your enquiry brief, local downloads and optional email links.','了解远恩网站如何处理询价需求、本地下载及可选的邮件链接。')},
 ]
+import {buyerCopy} from './buyer-copy'
+for (const page of pages) {
+  for (const lang of ['en','zh','es'] as const) {
+    const copy=buyerCopy[(lang==='en'?'':'/'+lang)+page.path]
+    if (!copy) continue
+    page.title={...page.title,[lang]:copy.title}
+    if (page.description) page.description={...page.description,[lang]:copy.description}
+  }
+}
 export const base = import.meta.env.BASE_URL.replace(/\/$/,'')
 export const href = (path:string,lang:Lang) => `${base}${lang==='en'?'':`/${lang}`}${path}`
 export function resolveRoute(path:string) {

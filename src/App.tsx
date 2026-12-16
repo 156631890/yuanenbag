@@ -1,3 +1,5 @@
+import {buyerCopy} from './buyer-copy'
+import './buyer-note.css'
 import { equipment } from './plant-summary'
 import { Workshop, Factory } from '#page-components'
 import { productFamily, classificationFor } from './product-classification'
@@ -120,12 +122,26 @@ export default function App({path='/'}:{path?:string}){
    const anchor = event.target.closest('a')
    if (!anchor) return
    if (page.type === 'bag' && anchor.origin === window.location.origin && anchor.pathname === href('/contact/',lang) && new URL(anchor.href).searchParams.has('bag')) trackEnquiry('product_quote_click')
- }}><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}</main><Footer lang={lang}/><BackToTop lang={lang} product={page.type==='contact'?bags.find(b=>b.slug===enquiryBag):page.type==='bag'?bags.find(b=>b.slug===page.slug):undefined} pageUrl={`${brand.site}${href(page.type==='404'?'/':page.path,lang)}`}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
+ }}><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}<BuyerNote path={page.path} lang={lang}/></main><Footer lang={lang}/><BackToTop lang={lang} product={page.type==='contact'?bags.find(b=>b.slug===enquiryBag):page.type==='bag'?bags.find(b=>b.slug===page.slug):undefined} pageUrl={`${brand.site}${href(page.type==='404'?'/':page.path,lang)}`}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
 }
 
 export function DomesticPurchase() {
   return <aside className="domestic-purchase" aria-label="国内采购">
     <div><strong>中国大陆地区采购</strong><p>保温袋、冰袋现货采购及印刷定制，请联系远恩国内业务团队。</p></div>
     <a href={brand.domesticSite + 'contact/'}>前往国内官网咨询 <span aria-hidden="true">→</span></a>
+  </aside>
+}
+
+function BuyerNote({path,lang}:{path:string;lang:'zh'|'en'|'es'}) {
+  const copy=buyerCopy[(lang==='en'?'':'/'+lang)+path]
+  if (!copy?.question) return null
+  const zh=lang==='zh', es=lang==='es'
+  const next=path==='/customization/'?'/products/':'/customization/'
+  return <aside className="container buyer-note" aria-labelledby="buyer-note-title">
+    <div><h2 id="buyer-note-title">{copy.question}</h2><p>{copy.answer}</p></div>
+    <div className="buyer-links">
+      <a href={href(next,lang)}>{zh?(next==='/products/'?'查看产品规格':'了解印刷与打样'):es?'Ver opciones de personalización':'Explore custom printing'}</a>
+      {zh && <a href="https://www.yuanenbag.cn/">{'温州远恩工艺品有限公司 · 国内采购 →'}</a>}
+    </div>
   </aside>
 }
