@@ -141,6 +141,8 @@ for (const file of files) {
   assert(!html.includes('<!--app-html-->'),'HTML must contain rendered content')
   const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
   assert(json && JSON.parse(json)['@graph'].length>=3,`Missing schema graph: ${file}`)
+  const companyNode = JSON.parse(json)['@graph'].find(node=>node['@type']==='Organization')
+  assert(companyNode?.alternateName?.includes('Wenzhou Yuanen Crafts Co., Ltd.') && companyNode.sameAs?.includes('https://www.facebook.com/yuanenbag') && companyNode.sameAs.some(url=>url.endsWith('#organization')), `Missing company identity: ${file}`)
   assert(html.includes('<main id="main">'),`Missing main content: ${file}`)
   const relative = file.slice(root.length).replaceAll('\\','/').replace(/index\.html$/,'')
   if (!relative.startsWith('/zh/') && !relative.startsWith('/es/')) assert(html.includes('<span class="footer-label">CONTACT</span><p>Wenzhou Yuanen Crafts Co., Ltd.<br>'),`English footer company name: ${file}`)

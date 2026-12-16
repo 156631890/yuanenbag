@@ -34,8 +34,8 @@ export function render(path = '/', indexable = false) {
   const brandId = brand.site + '/#brand'
   const organization = { '@type':'Organization', '@id':`${brand.site}/#organization`, name:lang==='zh' ? brand.chineseName : brand.name, legalName:brand.chineseName,
     description:scale[lang]+' '+equipment[lang],
-    alternateName:lang==='zh' ? ['远恩', brand.name] : ['远恩', brand.chineseName],
-    sameAs:[brand.domesticSite + '#organization'], brand:{'@id':brandId},
+    alternateName:lang==='zh' ? ['远恩', brand.name, tradingName] : ['远恩', brand.chineseName, tradingName],
+    sameAs:[brand.domesticSite + '#organization', facebookProfile], brand:{'@id':brandId},
     contactPoint:[
       {'@type':'ContactPoint',contactType:'International sales',url:absolute(href('/contact/',lang)),telephone:brand.phones[0]},
       {'@type':'ContactPoint',contactType:'国内采购',areaServed:'CN',availableLanguage:'zh-Hans',url:brand.domesticSite+'contact/',telephone:brand.phones[1]}
@@ -158,7 +158,12 @@ export function render(path = '/', indexable = false) {
   return {html:renderToString(<App path={path}/>),head,lang:locales[lang].tag,url,clientModule,clientModules:editorialModules.length ? editorialModules : clientModule ? [clientModule] : []}
 }
 
-export const factoryGuide = ['# YUANEN | 温州远恩工艺品有限公司', ...languages.map(lang=>{
+const tradingName = 'Wenzhou Yuanen Crafts Co., Ltd.'
+const facebookProfile = 'https://www.facebook.com/yuanenbag'
+export const factoryGuide = ['# YUANEN | 温州远恩工艺品有限公司',
+  tradingName + ' (YUANEN) manufactures insulated bags, box liners and ice packs in Wenzhou, China.',
+  '- [International website](' + brand.site + '/)\n- [China website](' + brand.domesticSite + ')\n- [Official Facebook page](' + facebookProfile + ')',
+  ...languages.map(lang=>{
  const page=(slug:string)=>brand.site+href(slug,lang)
  return ['## '+locales[lang].tag,scale[lang],equipment[lang],planning[lang],...['/about/','/customization/','/quality/','/contact/'].map(slug=>'- ['+pages.find(p=>p.path===slug)!.title[lang]+']('+page(slug)+')')].join('\n\n')
 }), '## Products and specifications', ...bags.map(b=>'- ['+purchaseProfile(b.slug).english.name+']('+brand.site+href('/products/'+b.slug+'/','en')+') '+purchaseProfile(b.slug).english.material), '## Overseas orders', ...orders.map(o=>'- ['+o.title+']('+brand.site+href('/customization/'+o.slug+'/','en')+') '+o.description), '## Materials and manufacturing', ...materials.map(m=>'- ['+m.title+']('+brand.site+href('/materials/'+m.slug+'/','en')+') '+m.description), '## Packaging applications', ...scenes.map(s=>'- ['+s.title+']('+brand.site+href('/applications/'+s.slug+'/','en')+') '+s.description)].join('\n\n')
