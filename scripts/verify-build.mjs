@@ -5,6 +5,13 @@ import { loadEnv } from 'vite'
 import { isIndexable } from './indexing.mjs'
 import { paths, notFoundPaths, catalogAudit, documentationAudit } from '../.ssr/entry-server.js'
 
+const applications = JSON.parse(await readFile('src/application-data.json','utf8'))
+assert.equal(applications.length,8)
+assert.deepEqual(new Set(applications.flatMap(s=>s.products.map(p=>p.slug))),new Set(catalogAudit.bags.map(p=>p.slug)))
+for (const scene of applications) {
+  assert(paths.includes('/applications/'+scene.slug+'/'))
+  assert(applications.some(s=>s.slug===scene.related))
+}
 const root = resolve('dist')
 const standardizedImages=JSON.parse(await readFile('src/standardized-product-images.json','utf8'))
 const sourceImagePath=url=>new URL(url).pathname.replace('/images/products/standardized/','/images/products/')
@@ -418,7 +425,15 @@ for (const file of files) {
     const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
     assert(canonical && !canonicals.has(canonical),`Missing or duplicate canonical: ${file}`)
     canonicals.add(canonical)
-    const localized = relative !== "/buying-questions/"
+    const localized = relative !== "/buying-questions/" && !/^\/applications\/[^/]+\/$/.test(relative)
+    if (!localized) {
+      assert(!paths.includes('/zh'+relative) && !paths.includes('/es'+relative))
+      if (relative.startsWith('/applications/')) {
+        const graph=JSON.parse(html.match(/application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+        assert.equal(graph.find(x=>x['@type']==='FAQPage').mainEntity.length,2)
+        assert(graph.find(x=>x['@type']==='WebPage').mainEntity.numberOfItems>=3)
+      }
+    }
     assert.equal((html.match(/<link\b[^>]*\bhreflang=/g)||[]).length,localized ? 4 : 0,`Missing language alternates: ${file}`)
     assert.equal(canonical,`https://yuanenbag.com${base}${relative}`,`Incorrect canonical: ${file}`)
     const route = relative.replace(/^\/(zh|es)(?=\/)/,'')

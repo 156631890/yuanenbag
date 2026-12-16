@@ -11,12 +11,53 @@ export type Page = { path: string; type: string; title: Text; description?: Text
 const editorialDescriptions = import.meta.env.SSR
   ? Object.fromEntries((await import('./editorial-index.json')).default.map(article => [article.slug, article.description]))
   : {}
+const applicationIndex = [
+  [
+    "bakery-cake-packaging",
+    "Insulated Cake Bags for Bakeries and Cake Delivery"
+  ],
+  [
+    "coffee-bubble-tea-delivery",
+    "Insulated Coffee and Bubble Tea Delivery Bags"
+  ],
+  [
+    "restaurant-takeaway-packaging",
+    "Insulated Takeaway Bags for Restaurants and Catering"
+  ],
+  [
+    "grocery-fresh-food-delivery",
+    "Insulated Grocery Bags for Fresh Food Delivery"
+  ],
+  [
+    "seafood-frozen-food-shipping",
+    "Insulated Box Liners for Seafood and Frozen Food"
+  ],
+  [
+    "cold-chain-packaging",
+    "Cold Chain Packaging for Chilled Parcels and Tubs"
+  ],
+  [
+    "industrial-thermal-protection",
+    "Thermal Covers for Pallets, Drums, IBCs and Cages"
+  ],
+  [
+    "custom-printed-packaging",
+    "Custom Printed Insulated Bags and Artwork Proofs"
+  ]
+]
+const applicationCopy = import.meta.env.SSR ? (await import('./application-data.json')).default : []
+const englishOnly = (en:string) => ({en,zh:'',es:''})
 export const pages: Page[] = [
+  ...applicationIndex.map(([slug,title]):Page=>({
+    path:'/applications/'+slug+'/', slug, type:'application', languages:['en'],
+    title:englishOnly(title+' | YUANEN'),
+    description:englishOnly(applicationCopy.find(s=>s.slug===slug)?.description || '')
+  })),
   {path:'/buying-questions/',type:'buyingQuestions',languages:['en'],title:tx("Insulated Bag and Cold-Chain Packaging Buying Questions | YUANEN",'保温袋采购问答 | 远恩','Preguntas sobre embalaje térmico | YUANEN'),description:import.meta.env.SSR ? tx("Compare insulated bags, box liners, pallet covers and coolant packs. Check fit, materials, temperature tests and landed cost before a wholesale order.",'核对冷链包装的尺寸、材料和报价。','Compare medidas, materiales y cotizaciones de embalaje térmico.') : undefined},
   {path:'/quality/',type:'quality',title:tx('Factory Audits & Material Test Reports | YUANEN','关联工厂审核与材料检测资料 | 远恩','Auditorías de fábrica e informes de materiales | YUANEN'),description:import.meta.env.SSR ? tx('See how YUANEN checks materials and separates nonconforming goods. Review affiliated factory BSCI audits, CTT sample reports and OEKO-TEX certificate scope.','查看远恩车间材料测厚与不合格品隔离实拍，核对关联工厂 BSCI 审核、CTT 样品报告及 OEKO-TEX 面料证书的主体、日期与适用范围。','Vea el control de espesor y la separación de productos no conformes. Consulte auditorías BSCI de plantas vinculadas, informes CTT y el alcance de OEKO-TEX.') : undefined},
   {path:'/',type:'home',title:tx('Insulated & Cold Chain Packaging Manufacturer | YUANEN','远恩 | 保温冷链包装生产厂家','Fabricante de embalaje térmico y cadena de frío | YUANEN'),description:import.meta.env.SSR ? tx('YUANEN makes insulated bags and ice packs for delivery and cold chains. Explore 28,800 m² of facilities in China and custom printing for your packaging.','远恩生产铝箔保温袋、无纺布外卖袋和冰袋，三地生产布局面积合计 28,800 平方米，综合日产能超过 300 万件。了解印刷定制、材料选择与工厂设备。','YUANEN fabrica bolsas térmicas y acumuladores de frío. Descubra 28.800 m² de instalaciones en China y opciones de impresión para sus envases.') : undefined},
   {path:'/products/',type:'catalog',title:tx('Insulated Bags & Cold Chain Products | YUANEN','保温袋与冷链产品中心 | 远恩','Bolsas térmicas y productos de cadena de frío | YUANEN'),description:import.meta.env.SSR ? tx('Explore insulated packaging: lunch cooler bags, bakery cake carriers, foil pouches, insulated delivery totes and ice packs. Review real sample photos and specifications.','探索保温冷链产品：午餐保温包、烘焙蛋糕保温包、铝箔袋、保温外卖袋及冰袋，查看实拍样品与定制规格。','Explore bolsas térmicas de almuerzo y pastelería, bolsas de aluminio y reparto, y acumuladores de frío. Consulte fotos de muestras y especificaciones.') : undefined},
-  {path:'/applications/',type:'applications',title:tx('Food Delivery, Grocery & Cold-Chain Packaging | YUANEN','餐饮配送、商超与冷链包装应用 | 远恩'),description:import.meta.env.SSR ? tx('Match insulated bags and ice packs to takeaway meals, grocery carrying and fresh-food shipping. Compare loading, closures, coolant space and route testing.','按外卖餐盒、商超手提及生鲜运输需求选择保温袋与冰袋，比较装载、封口、冰源空间和路线测试要求。','Elija bolsas térmicas y refrigerantes para comidas, compras y alimentos frescos. Compare carga, cierres, espacio y ensayos de ruta.') : undefined},
+  {path:'/applications/',type:'applications',title:tx('Insulated Packaging by Industry and Application | YUANEN','餐饮配送、商超与冷链包装应用 | 远恩','Embalaje para reparto, supermercados y cadena de frío | YUANEN'),description:import.meta.env.SSR ? tx('Compare bags, liners, thermal covers and coolant packs for bakery orders, drinks, takeaway meals, grocery delivery, frozen shipments and industrial loads.','按外卖餐盒、商超手提及生鲜运输需求选择保温袋与冰袋，比较装载、封口、冰源空间和路线测试要求。','Elija bolsas térmicas y refrigerantes para comidas, compras y alimentos frescos. Compare carga, cierres, espacio y ensayos de ruta.') : undefined},
   ...collections.map(c=>({path:`/collections/${c.slug}/`,type:'collection',slug:c.slug,title:c.title,description:c.description})),
   ...bags.map(b=>({path:`/products/${b.slug}/`,type:'bag',title:b.seoTitle||tx(`${b.name.en}: Materials & Specifications | YUANEN`,`${b.name.zh}：材质与规格 | 远恩`,`${b.name.es}: materiales y especificaciones | YUANEN`),description:productDescriptions[b.slug]||b.intro,slug:b.slug})),
   {path:'/customization/',type:'custom',title:tx('Custom Insulated Bags: Sampling & Bulk Orders | YUANEN','保温袋定制・打样与批量订购流程 | 远恩','Bolsas térmicas a medida: muestras y pedidos | YUANEN'),description:import.meta.env.SSR ? tx('Compare conventional and digital printing for custom insulated bags. Confirm dimensions, sample approval, order quantities and split deliveries with YUANEN.','保温袋定制如何选择常规印刷和数码印刷？确认袋型尺寸、样稿和每款数量，了解远恩如何通过 ERP 协调生产及分批发货。','Compare la impresión convencional y digital para bolsas térmicas. Confirme medidas, muestras y cantidades antes de programar la producción y los envíos parciales.') : undefined},

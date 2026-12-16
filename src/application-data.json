@@ -1,0 +1,644 @@
+[
+  {
+    "slug": "bakery-cake-packaging",
+    "name": "Bakery & cake packaging",
+    "title": "Insulated Cake Bags for Bakeries and Cake Delivery",
+    "description": "Compare zip lids, self-seal handles and foil gussets for cake boxes. Check board clearance, lid height and pickup handling before ordering bakery bags.",
+    "photo": "outfeed",
+    "alt": "Bag panels at the machine outlet",
+    "related": "custom-printed-packaging",
+    "guide": "custom-bag-order-checklist",
+    "intro": "A tall cake can clear the lid and still tilt on the way out of the shop. Measure the board and the closed box, then lift a packed sample by both handles.",
+    "checks": [
+      [
+        "Which box sets the bag size?",
+        "A round cake often leaves the bakery on a square board. Include the tabs and ribbon in the outside dimensions. Slide the box through the opening without tipping it. If the corners catch, check the zip track and the width of the opening before adding depth to the base."
+      ],
+      [
+        "One collection, two closures",
+        "For a sealed handover at the counter, fold the adhesive flap over the tallest box. For a driver collecting several orders, try a zip lid that opens clear of the board. Check whether the handles draw the sides in across a domed lid."
+      ],
+      [
+        "From flat panel to square base",
+        "The folded corners use part of the panel width. Ask for the usable base of a finished sample and compare it with the board. On a foil-faced foam bag, inspect the folds after opening it flat."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "square-zipper-cake-cooler",
+        "name": "Square insulated cake bags with zip lids",
+        "reason": "Wide opening for a rigid square board.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-cake-bags",
+        "name": "Self-seal insulated cake bags with handles",
+        "reason": "Adhesive closure for a single pickup.",
+        "concept": false
+      },
+      {
+        "slug": "gusseted-foil-cake-bags",
+        "name": "Gusseted foil bags for boxed cakes",
+        "reason": "Folded foil base for boxed cakes.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-bakery-bags",
+        "name": "Self-seal insulated bags for bakery boxes",
+        "reason": "Try a low pastry box under the flap.",
+        "concept": false
+      },
+      {
+        "slug": "gold-trim-insulated-cake-bags",
+        "name": "White insulated cake bags with gold trim",
+        "reason": "Check the trim against a gift box.",
+        "concept": false
+      },
+      {
+        "slug": "coffee-insulated-cooler-bags",
+        "name": "Coffee-brown insulated bakery bags",
+        "reason": "Brown textile finish for a bakery range.",
+        "concept": false
+      },
+      {
+        "slug": "pink-insulated-cooler-bags",
+        "name": "Pink zippered insulated cake bags",
+        "reason": "Pink zip lid for a second colour sample.",
+        "concept": false
+      }
+    ],
+    "questions": [
+      [
+        "Can two cake heights share one bag?",
+        "Try the taller box with the lid closed and the shorter box on a turn. If the small box slides, test a fitted board or a smaller base before ordering two heights."
+      ],
+      [
+        "What should we photograph for sizing?",
+        "Show the widest board beside a ruler and a side view of the closed box. Include any decoration that changes the height of the lid."
+      ]
+    ],
+    "contact": [
+      "Request a cake bag sample",
+      "Send the box footprint, total height, packed weight and number of bags per size. Mention whether the customer or a driver carries the cake."
+    ],
+    "compare": "Cake bags by closure and finish"
+  },
+  {
+    "slug": "coffee-bubble-tea-delivery",
+    "name": "Coffee & bubble tea",
+    "title": "Insulated Coffee and Bubble Tea Delivery Bags",
+    "description": "Size drink bags around cup lids, trays and handles. Compare a self-seal tea bag with a reusable divider carrier for single cups and mixed orders.",
+    "photo": "laminate",
+    "alt": "Roll material passing through the laminating line",
+    "related": "restaurant-takeaway-packaging",
+    "guide": "insulated-bag-materials",
+    "intro": "Two cups can fit the tray while their lids push each other loose. Put your widest lids side by side before you choose a drink bag.",
+    "checks": [
+      [
+        "Measure across the lids",
+        "Pack a tall milk tea and a short coffee in the same tray. Measure the span at the rims and again at the base. Include the raised sip opening when you measure height. Keep wrapped straws clear of the adhesive strip."
+      ],
+      [
+        "One cup on the return trip",
+        "Lift a two-cup order, remove one cup and repeat the walk with the other cup off centre. Watch the bottom of the tray as the handles tighten. If the tray slides, try a narrower base before changing the bag height."
+      ],
+      [
+        "Where the fold lands",
+        "A laminated outer panel bends at the top of a self-seal bag. Mark the fold on the sample with the tallest cup inside. Leave enough flat material for the adhesive strip to meet the opposite panel above the lid."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "self-seal-non-woven-milk-tea-bags",
+        "name": "Self-seal insulated bags for milk tea and coffee",
+        "reason": "Counter pickup with a separate cup tray.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-beverage-delivery-bags",
+        "name": "Insulated delivery bags with cup dividers",
+        "reason": "Driver carrier with divided spaces for cups.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-delivery-bags",
+        "name": "Custom printed self-seal insulated takeaway bags",
+        "reason": "Compare the printable front panel for a combined drink and snack order.",
+        "concept": false
+      }
+    ],
+    "questions": [
+      [
+        "Does a divider replace a cup tray?",
+        "A divider limits sideways movement. A tray supports the lower part of a tapered cup. Try the actual cup in each opening and watch for rocking when the driver sets the bag down."
+      ],
+      [
+        "Can we use the same bag for iced and hot drinks?",
+        "Check each cup and lid combination separately. For a mixed order, test separate carriers if the hot and iced drinks need to arrive at different temperatures."
+      ]
+    ],
+    "contact": [
+      "Check a cup layout",
+      "Share a top view of the loaded tray, cup count, lid diameters, tallest cup and expected order quantity. Include the tray size even if you supply it yourself."
+    ],
+    "compare": "Cup trays and divided carriers"
+  },
+  {
+    "slug": "restaurant-takeaway-packaging",
+    "name": "Restaurants & takeaway",
+    "title": "Insulated Takeaway Bags for Restaurants and Catering",
+    "description": "Choose bags for takeaway boxes, pizza stacks and catering trays. Check lid clearance, loading direction and the way staff remove a hot order.",
+    "photo": "outfeed",
+    "alt": "Finished panels being gathered at the end of the bag line",
+    "related": "coffee-bubble-tea-delivery",
+    "guide": "custom-bag-order-checklist",
+    "intro": "Pack your busiest order on the counter. The sauce pot clipped to the side of a lunch box can decide the width of the bag.",
+    "checks": [
+      [
+        "Build the stack as staff do",
+        "Include the rim of the lid, cutlery and any paper sleeve. Put the heaviest box at the bottom. Close the bag and check the lid below the handles for dents. A wider base helps if the bottom tray bows as it is lifted."
+      ],
+      [
+        "When front loading helps",
+        "A server can slide a long catering tray straight into a front opening. Compare the height of the opening with the loaded tray, including the serving lid. For pizza, pull out the bottom box and check that the upper boxes stay level."
+      ],
+      [
+        "Flaps, gussets and packing speed",
+        "On a self-seal bag the flap needs a clean landing area above the stack. Time a short packing run with samples. If staff keep pulling the bottom corners open, compare the shape of the formed gusset before changing film thickness."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "wide-base-meal-cooler",
+        "name": "Wide-base insulated bags for takeaway meals",
+        "reason": "Wide rectangular lunch boxes.",
+        "concept": false
+      },
+      {
+        "slug": "self-seal-non-woven-food-service-bags",
+        "name": "Self-seal insulated bags for restaurant delivery",
+        "reason": "Single handover at the takeaway counter.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-pizza-delivery-bags",
+        "name": "Insulated pizza delivery bags for stacked boxes",
+        "reason": "Flat pizza stacks with a broad opening.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-catering-bags",
+        "name": "Front-opening insulated catering bags",
+        "reason": "Front access for catering trays.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-meal-prep-bags",
+        "name": "Insulated meal prep bags for stacked containers",
+        "reason": "Stacked portions for a meal subscription.",
+        "concept": false
+      },
+      {
+        "slug": "gusseted-self-seal-foil-bags",
+        "name": "Self-seal gusseted foil bags for food boxes",
+        "reason": "Boxed food under an adhesive foil flap.",
+        "concept": false
+      },
+      {
+        "slug": "paper-insulated-delivery-bags",
+        "name": "Insulated kraft paper takeaway bags",
+        "reason": "Kraft paper concept for counter pickup.",
+        "concept": false
+      },
+      {
+        "slug": "machine-formed-gusseted-foil-bags",
+        "name": "Machine-formed gusseted foil bags",
+        "reason": "Repeat orders with a consistent folded base.",
+        "concept": false
+      }
+    ],
+    "questions": [
+      [
+        "Will a thicker bag keep fried food crisp?",
+        "Steam from the food can soften the coating inside the carton. Compare the same meal in the intended vented carton and the current carton over the usual delivery time before changing insulation."
+      ],
+      [
+        "How many trays can we load?",
+        "Measure the whole stack and weigh it. Ask for a sample at that load, then check the handle attachments, base and lowest lid after a lift and a short walk."
+      ]
+    ],
+    "contact": [
+      "Quote a takeaway order",
+      "Send the largest packed order, stack height, weight and number of bags per delivery location. Tell us whether staff load from the top or the front."
+    ],
+    "compare": "From a single meal to a stack of trays"
+  },
+  {
+    "slug": "grocery-fresh-food-delivery",
+    "name": "Grocery & fresh food",
+    "title": "Insulated Grocery Bags for Fresh Food Delivery",
+    "description": "Compare upright grocery bags, trolley bags and bottle carriers. Plan space for chilled groceries and test the handover from a picking cart to a doorstep.",
+    "photo": "dispatch-stock",
+    "alt": "Packed goods staged beside the warehouse aisle",
+    "related": "cold-chain-packaging",
+    "guide": "ice-pack-selection",
+    "intro": "A grocery order changes shape as you pick it. Try the bag with a tall bottle, a heavy carton and a soft punnet, then carry it from the cart to the door.",
+    "checks": [
+      [
+        "Check the cart before the handles",
+        "Measure between the rails and below the basket lip. A strap can fit the frame yet block the cart from nesting. If the bag travels home with the shopper, test how it stands when the first heavy item comes out."
+      ],
+      [
+        "Separate the load",
+        "Stand bottles in divided spaces and keep the soft packs above hard corners. Reserve space for conditioned coolant before counting how many cartons fit. If a pack presses against delicate produce, trial a separator and measure temperatures on both sides."
+      ],
+      [
+        "How many fit at the picking station?",
+        "Ask for folded dimensions and units per shipping carton alongside the open size. The foam layer and handle placement affect the folded stack. Mark the available shelf depth and check that a picker can pull one bag free."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "upright-grocery-cooler",
+        "name": "Upright insulated grocery bags for food delivery",
+        "reason": "Tall cartons and upright grocery orders.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-shopping-trolley-bags",
+        "name": "Insulated shopping trolley bags with rear straps",
+        "reason": "Rear straps for a compatible shopping trolley.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-wine-bags",
+        "name": "Insulated wine carriers with bottle dividers",
+        "reason": "Separate wine bottles during carry.",
+        "concept": true
+      },
+      {
+        "slug": "compact-insulated-lunch-bags",
+        "name": "Small zippered insulated lunch bags",
+        "reason": "Small zip bag for a compact lunch order.",
+        "concept": false
+      },
+      {
+        "slug": "self-absorbing-ice-packs",
+        "name": "Self-absorbing ice packs for food delivery",
+        "reason": "Allow for the prepared pack inside the load.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-roll-cage-covers",
+        "name": "Insulated roll cage covers with a front curtain",
+        "reason": "Cover a roll cage on the store replenishment run.",
+        "concept": true
+      }
+    ],
+    "questions": [
+      [
+        "Can we specify a grocery bag in litres?",
+        "Volume helps compare bags, but two bags with the same capacity can take different carton sizes. Share the largest carton and tallest bottle with the target volume."
+      ],
+      [
+        "How should we trial a multi-stop run?",
+        "Repeat the planned opening sequence with a representative load. Record the temperature at the last stop as well as the first and note how long the lid stays open."
+      ]
+    ],
+    "contact": [
+      "Plan a grocery bag trial",
+      "Include basket clearance, typical contents, heaviest load, stops per route and order quantity. A photo of the cart attachment points helps with strap placement."
+    ],
+    "compare": "Bags for checkout and home delivery"
+  },
+  {
+    "slug": "seafood-frozen-food-shipping",
+    "name": "Seafood & frozen food",
+    "title": "Insulated Box Liners for Seafood and Frozen Food",
+    "description": "Fit foil liners and coolant sheets around sealed seafood packs. Check frozen carton corners, thaw moisture and temperature readings before a trial shipment.",
+    "photo": "measure",
+    "alt": "Thickness gauge on a reflective laminate sample",
+    "related": "cold-chain-packaging",
+    "guide": "ice-pack-selection",
+    "intro": "Close a lined carton with the frozen product inside. A rigid fillet pack can push the folds into the corners and leave a gap under the top flap.",
+    "checks": [
+      [
+        "Start with the inner pack",
+        "Use a sealed primary pack suitable for the contents. Keep sharp shells and rigid frozen edges away from the liner. Check the inner seam and the bottom of the carton for moisture after a representative handling trial."
+      ],
+      [
+        "Map the coldest and warmest points",
+        "Sketch where each sheet sits around the load. Record the product temperature near the wall and in the centre. For a frozen shipment, confirm the coolant works at the required temperature before you book a trial. Ordinary water ice alone may be unsuitable."
+      ],
+      [
+        "What a thickness reading tells you",
+        "A gauge over the facing and foam reads the complete laminate. Ask for the foam thickness separately. Fold a sample into the actual box and inspect the four bottom corners for crushed foam or exposed gaps."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "foil-insulated-box-liners",
+        "name": "Foil insulated liners for shipping boxes",
+        "reason": "Fit folded walls to the inside of the carton.",
+        "concept": false
+      },
+      {
+        "slug": "segmented-ice-sheets",
+        "name": "Segmented ice sheets for insulated boxes",
+        "reason": "Bend at the joins to follow a rectangular load.",
+        "concept": false
+      },
+      {
+        "slug": "double-film-self-absorbing-ice-packs",
+        "name": "Double-film self-absorbing ice packs",
+        "reason": "Compare the pouch film after handling frozen edges.",
+        "concept": false
+      },
+      {
+        "slug": "side-absorbing-ice-packs",
+        "name": "Side-absorbing ice packs for insulated cartons",
+        "reason": "Check the absorbing side during preparation.",
+        "concept": false
+      },
+      {
+        "slug": "open-top-foil-bags",
+        "name": "Open-top foil insulated pouches",
+        "reason": "Open sleeve for an already sealed inner pack.",
+        "concept": false
+      },
+      {
+        "slug": "self-adhesive-foil-bags",
+        "name": "Self-adhesive foil insulated pouches",
+        "reason": "Adhesive flap for an individual wrapped portion.",
+        "concept": false
+      }
+    ],
+    "questions": [
+      [
+        "Can a foil liner contain meltwater?",
+        "Use separate leak containment rated for the load. A folded liner has joints and corners, so test the sealed inner pack for leakage before the shipping trial."
+      ],
+      [
+        "Should chilled and frozen orders use one layout?",
+        "Run separate tests. The starting temperatures, acceptable ranges and coolant requirements can differ even when the outer carton is identical."
+      ]
+    ],
+    "contact": [
+      "Review a seafood carton",
+      "Send the internal box dimensions, sealed product weight, chilled or frozen target, longest transit time and expected carton quantity. Include your current coolant layout."
+    ],
+    "compare": "Liners, sleeves and coolant for seafood"
+  },
+  {
+    "slug": "cold-chain-packaging",
+    "name": "Cold chain",
+    "title": "Cold Chain Packaging for Chilled Parcels and Tubs",
+    "description": "Plan a chilled parcel trial with foil liners, coolant packs and temperature loggers. Compare preparation methods and check the effect of partial loads.",
+    "photo": "segregation",
+    "alt": "Marked holding area beside the production floor",
+    "related": "seafood-frozen-food-shipping",
+    "guide": "ice-pack-selection",
+    "intro": "The last parcel on a van may spend longer on a loading dock than it does on the road. Include those stops when you set up a temperature trial.",
+    "checks": [
+      [
+        "Write down the route",
+        "Record the product temperature at packing, acceptable range, expected ambient conditions and longest delay. Mark the logger positions on a sketch. Repeat the run with a light order as well as a full carton because the empty space changes."
+      ],
+      [
+        "Choose how the team prepares coolant",
+        "Allow time and freezer space for the packs you need each shift. Compare a fillable pouch with an absorbent pack using the preparation instructions for each sample. Weigh after filling and measure once frozen. A swollen pack can prevent the lid from seating."
+      ],
+      [
+        "Keep a reference for the next run",
+        "Label the tested liner and coolant samples with the trial date. If a delivery differs from that reference, separate the affected batch while you compare the pouch seams, prepared weight and liner dimensions."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "segmented-ice-sheets",
+        "name": "Segmented ice sheets for insulated boxes",
+        "reason": "Linked cells around a rectangular product.",
+        "concept": false
+      },
+      {
+        "slug": "water-fill-ice-packs",
+        "name": "Water-fill ice packs for insulated shipping boxes",
+        "reason": "Fill on site and check the inlet seal.",
+        "concept": false
+      },
+      {
+        "slug": "self-absorbing-ice-packs",
+        "name": "Self-absorbing ice packs for food delivery",
+        "reason": "Compare prepared weight after absorption.",
+        "concept": false
+      },
+      {
+        "slug": "foil-insulated-box-liners",
+        "name": "Foil insulated liners for shipping boxes",
+        "reason": "Line the inside walls and close over the load.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-ice-cream-delivery-bags",
+        "name": "Round insulated delivery bags for ice cream tubs",
+        "reason": "Check a round tub against the zip lid.",
+        "concept": false
+      },
+      {
+        "slug": "insulated-pallet-covers",
+        "name": "Insulated pallet covers for wrapped loads",
+        "reason": "Move from parcel trials to a wrapped pallet.",
+        "concept": true
+      }
+    ],
+    "questions": [
+      [
+        "How many hours will a bag stay cold?",
+        "A bag alone has no useful delivery time rating without a defined load and test conditions. Use recorded temperatures from a trial that matches your route and acceptance limits."
+      ],
+      [
+        "Can a frozen pack sit against the product?",
+        "Some chilled goods are damaged by local freezing. Test the nearest product surface as well as the centre and compare a separator if the surface drops below your limit."
+      ]
+    ],
+    "contact": [
+      "Discuss a cold chain trial",
+      "Include the required range, load size, transit time, packing room temperature, freezer capacity and daily parcel count. Attach a temperature trace if you have one."
+    ],
+    "compare": "Components for a trial shipment"
+  },
+  {
+    "slug": "industrial-thermal-protection",
+    "name": "Industrial loads",
+    "title": "Thermal Covers for Pallets, Drums, IBCs and Cages",
+    "description": "Measure a wrapped pallet, drum or IBC for a reflective cover. Locate access flaps, check moving clearances and compare foam with bubble insulation rolls.",
+    "photo": "laminate",
+    "alt": "Reflective material running over the laminating rollers",
+    "related": "cold-chain-packaging",
+    "guide": "insulated-bag-materials",
+    "intro": "Measure the load after wrapping. A corner protector, a valve guard or a few centimetres of overhang can change how a cover drops into place.",
+    "checks": [
+      [
+        "Where does the cover stop?",
+        "Mark the lower edge on a side photo. Keep fork entries, wheels and moving parts clear. For a cage door, draw the path it follows when it swings. For an IBC, locate the cap and valve from the same fixed corner."
+      ],
+      [
+        "One opening or a full curtain?",
+        "If staff pick individual cartons at each stop, a front curtain lets them reach the load without lifting the whole cover. For a container liner, check the door opening and fixing points against a drawing of the interior."
+      ],
+      [
+        "Compare rolls at the fold",
+        "Foil-faced foam and bubble sheet bend differently around a tight corner. Ask for a piece of each at the proposed thickness. Fold it at the actual radius, open it again and inspect the facing before agreeing the seam position."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "insulated-pallet-covers",
+        "name": "Insulated pallet covers for wrapped loads",
+        "reason": "Wrapped pallets with corner protectors.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-drum-covers",
+        "name": "Reflective insulated drum covers",
+        "reason": "Round drums with a top opening.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-ibc-covers",
+        "name": "Insulated IBC tote covers with access flaps",
+        "reason": "IBC frames with cap and valve access.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-roll-cage-covers",
+        "name": "Insulated roll cage covers with a front curtain",
+        "reason": "Wheeled cages that open from the front.",
+        "concept": true
+      },
+      {
+        "slug": "insulated-shipping-container-liners",
+        "name": "Reflective thermal liners for shipping containers",
+        "reason": "Interior panels for a shipping container.",
+        "concept": true
+      },
+      {
+        "slug": "epe-foam-foil-insulation-rolls",
+        "name": "Foil-faced EPE foam insulation rolls",
+        "reason": "Foil-faced foam for cut panels.",
+        "concept": true
+      },
+      {
+        "slug": "foil-bubble-insulation-rolls",
+        "name": "Reflective bubble insulation rolls",
+        "reason": "Bubble sheet for a wrapping trial.",
+        "concept": true
+      }
+    ],
+    "questions": [
+      [
+        "Can one cover fit different pallet heights?",
+        "Try the shortest and tallest wrapped loads. Check how much material gathers near the base of the short load and how much of the tall load remains exposed."
+      ],
+      [
+        "Does a thermal cover control the cargo temperature?",
+        "A passive cover changes heat transfer. It supplies no active cooling or heating. Verify cargo temperatures on the intended route and retain any required temperature control equipment."
+      ]
+    ],
+    "contact": [
+      "Send a marked load drawing",
+      "Give the maximum wrapped dimensions, opening locations, handling equipment and number of covers. Mark any areas that must remain visible or accessible."
+    ],
+    "compare": "Covers and roll materials by load type"
+  },
+  {
+    "slug": "custom-printed-packaging",
+    "name": "Custom printing",
+    "title": "Custom Printed Insulated Bags and Artwork Proofs",
+    "description": "Plan a logo print on nonwoven, foil or iridescent bags. Check seams, handle positions and colour samples before approving artwork for a production run.",
+    "photo": "print-roll",
+    "alt": "Red printed film travelling through the press rollers",
+    "related": "bakery-cake-packaging",
+    "guide": "custom-bag-order-checklist",
+    "intro": "Hold a filled bag by its handles before you sign off the logo. A centred mark on a flat drawing can disappear into a fold when someone carries the order.",
+    "checks": [
+      [
+        "Mark the visible panel",
+        "Ask for the print area on the finished size. Mark the seals, base fold, zipper and handle attachments on the drawing. If two bag sizes share artwork, check the smallest panel at actual print size first."
+      ],
+      [
+        "Use the intended surface",
+        "A textile panel scatters light differently from a glossy film. Turn an iridescent sample towards a window and away again. If a small line of type disappears, adjust the contrast or move it to a plain panel before proofing."
+      ],
+      [
+        "What to approve at the press",
+        "Ask which printing process suits the artwork and quantity. Review the proof on the agreed material and keep a signed sample with its colour reference. For a repeat order, include a photo of the previous run and identify the panel to match."
+      ]
+    ],
+    "products": [
+      {
+        "slug": "self-seal-non-woven-delivery-bags",
+        "name": "Custom printed self-seal insulated takeaway bags",
+        "reason": "Printed nonwoven with a self-seal top.",
+        "concept": false
+      },
+      {
+        "slug": "hand-finished-gusseted-foil-bags",
+        "name": "Hand-finished gusseted foil bags",
+        "reason": "Confirm placement across hand-finished folds.",
+        "concept": false
+      },
+      {
+        "slug": "iridescent-blue-insulated-cooler-bags",
+        "name": "Iridescent blue insulated bakery bags",
+        "reason": "Blue iridescent panel for a contrast check.",
+        "concept": false
+      },
+      {
+        "slug": "iridescent-orange-insulated-cooler-bags",
+        "name": "Iridescent orange insulated cake bags",
+        "reason": "Orange sheen under a zip lid.",
+        "concept": false
+      },
+      {
+        "slug": "iridescent-pink-insulated-cooler-bags",
+        "name": "Iridescent pink insulated bakery bags",
+        "reason": "Pink iridescent surface for light artwork trials.",
+        "concept": false
+      },
+      {
+        "slug": "lake-blue-insulated-cooler-bags",
+        "name": "Lake blue zippered insulated bakery bags",
+        "reason": "Lake blue textile as a matte comparison.",
+        "concept": false
+      },
+      {
+        "slug": "red-insulated-cooler-bags",
+        "name": "Red insulated bakery bags with zip lids",
+        "reason": "Red panel for a high-contrast mark.",
+        "concept": false
+      },
+      {
+        "slug": "yellow-insulated-cooler-bags",
+        "name": "Yellow insulated bakery bags with carry handles",
+        "reason": "Yellow shell with visible handle attachments.",
+        "concept": false
+      }
+    ],
+    "questions": [
+      [
+        "Is a screen preview enough for colour approval?",
+        "A screen shows emitted light. A printed bag reflects the light in the room. Compare a physical proof on the intended surface with your colour reference under agreed lighting."
+      ],
+      [
+        "Can one print file cover several stores?",
+        "Keep the common brand artwork together and list each store address or language version separately. Show quantities per version so the print setup and packing can be quoted accurately."
+      ]
+    ],
+    "contact": [
+      "Request an artwork review",
+      "Send a vector logo or clear preview, panel size, colour references, quantity per design and destination. If the bag size is undecided, include the packed item dimensions."
+    ],
+    "compare": "Surfaces to sample with your logo"
+  }
+]
