@@ -7,12 +7,12 @@
     "es": "Base de cajas cerradas y altura apilada"
   },
   "measure": {
-    "en": "Measure the largest closed box including projecting tabs, then the full dispatch stack. The opening must pass that box while level; pizza diameter alone does not identify the required bag dimensions.",
+    "en": "Measure the outside of the folded box including tabs. Stack the usual number of boxes and measure again from base to top lid.",
     "zh": "测量最大封盖盒体，计入突出盒舌，再量完整出餐叠层；开口需让盒体水平通过，披萨直径不能代替袋体需求尺寸。",
     "es": "Mida la caja cerrada mayor con pestañas y la pila completa del envío. Debe pasar nivelada por la abertura; el diámetro de pizza no define las medidas de bolsa."
   },
   "check": {
-    "en": "Load the complete dispatch stack, close the zip lid and lift without tilting the boxes. Check the front tabs, corner clearance and the support under the lowest box before agreeing a box count.",
+    "en": "Slide the stack in and remove the lowest box. Check for bent corners and whether the flap still covers the full opening.",
     "zh": "装入完整出餐叠层，拉好上盖后保持盒体水平提起；确认装盒数前检查前部盒舌、角部余量与最底盒的支撑。",
     "es": "Cargue toda la pila, cierre la tapa y levante sin inclinar las cajas. Revise pestañas delanteras, esquinas y apoyo de la caja inferior antes de acordar capacidad."
   },
@@ -22,7 +22,7 @@
     "es": "Especifique bolsa de base ancha, cremallera y asas. No incluye cajas de pizza ni comida. Es aislamiento pasivo sin calefacción eléctrica; cantidad de cajas y duración requieren el ensayo acordado."
   },
   "construction": {
-    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "en": "The seam around the opening and the thickness of the lining reduce entry clearance. Agree the flap depth with the stack in place.",
     "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
     "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
   },
@@ -87,8 +87,15 @@
     }
   },
   "intro": {
-    "en": "Plan a low, wide zippered bag around your closed pizza boxes.",
+    "en": "The lid tabs and front corners of a pizza box often catch first. Check the opening with your largest closed box and a full stack.",
     "zh": "按披萨盒尺寸和叠放高度规划宽底拉链包，以现有配送包为参考，样品确认结构。",
     "es": "Bolsa baja y ancha con cremallera, definida según las cajas de pizza cerradas."
+  },
+  "english": {
+    "name": "Insulated pizza delivery bags for stacked boxes",
+    "material": "Nonwoven outer fabric and foil-lined interior",
+    "question": "Can I order by pizza diameter?",
+    "answer": "Use the box dimensions. The corners, tabs and lid folds vary between box suppliers, even for the same pizza size.",
+    "request": "Send the largest box footprint, boxes per trip and number of delivery bags."
   }
 }

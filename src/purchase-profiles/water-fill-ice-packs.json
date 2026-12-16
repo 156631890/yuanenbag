@@ -7,12 +7,12 @@
     "es": "Formato existente y perfil lleno"
   },
   "measure": {
-    "en": "Select an existing pack format and describe its position in the insulated box. Confirm the fill mark and inlet closure, then measure the prepared pack so coolant space is allowed for the actual shipping condition.",
+    "en": "Use the designated fill amount for the sample. Measure its thickest point after freezing and check the gap between the tray and carton wall.",
     "zh": "选择现有冰袋规格并说明箱内位置，确认注水标记和入口封闭后测量准备好的冰袋，为真实运输状态留出冰源空间。",
     "es": "Elija un formato existente y su posición en la caja. Confirme marca de llenado y cierre de entrada y mida el acumulador preparado para reservar su espacio real."
   },
   "check": {
-    "en": "Prepare the selected sample using its agreed instructions, measure the filled and frozen profile, and trial its placement in the complete insulated pack. Record initial product temperature, pack count and route conditions for the packing test.",
+    "en": "Prepare and freeze a sample as directed. Check the closure and position it beside your actual goods before settling on the number per box.",
     "zh": "按选定样品的约定说明准备冰袋，测量填充及冷冻后的轮廓，并在完整保温包装中试放；测试时记录产品初始温度、冰袋数量与路线条件。",
     "es": "Prepare la muestra según sus instrucciones, mida el perfil lleno y congelado y pruebe su posición en el embalaje térmico completo. Registre temperatura inicial, número de acumuladores y condiciones de ruta."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización del refrigerante no incluye bolsa térmica, caja ni contenido. Separe preparación, estado de suministro, unidad y diseño; las etiquetas de muestra no confirman existencias actuales."
   },
   "construction": {
-    "en": "Match the pack film, filling or absorbent format, inlet and sealed edges to the selected product. Existing formats and custom printing have different order terms; do not assume a printed order allows a size change.",
+    "en": "Review the inlet, closure and printed face on the chosen stock format. Confirm the supplied state and preparation method for that pack.",
     "zh": "按选定产品核对袋膜、填充或吸水结构、入口及封边；现有规格与定制印刷分别确认订购条件，不能将加印默认理解为可改尺寸。",
     "es": "Relacione película, relleno o formato absorbente, entrada y bordes con el producto elegido. Formatos existentes e impresión tienen condiciones distintas; imprimir no implica cambiar medidas."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A water-fill coolant option for use inside insulated bags and boxes.",
+    "en": "Select a water-fill pouch by its filled shape and available space in the carton. Allow for the extra thickness after freezing.",
     "zh": "适用于保温袋、保温箱的注水式蓄冷配套。",
     "es": "Opción de frío rellenable con agua para bolsas y cajas térmicas."
+  },
+  "english": {
+    "name": "Water-fill ice packs for insulated shipping boxes",
+    "material": "Fillable film pouch with an inlet and sealed edges",
+    "question": "Can I change the pouch dimensions when I add a logo?",
+    "answer": "Printing is available on existing sizes. Choose a pouch that fits after filling and freezing, then use the artwork area for that size.",
+    "request": "Send the existing size, number of packs, print file and delivery destination."
   }
 }

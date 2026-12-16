@@ -7,12 +7,12 @@
     "es": "Carga envuelta incluidos salientes"
   },
   "measure": {
-    "en": "Measure the widest wrapped load, including overhang, and height from pallet deck to load top. State where the open lower edge should sit; nominal pallet dimensions alone can understate the cover needed.",
+    "en": "Measure the widest wrapped length and width. Record the height from the intended lower edge to the highest carton, including top boards.",
     "zh": "测量含缠膜和突出部分的最大货堆，记录托盘面至货顶的高度，并说明开放下缘的位置；仅提供托盘名义尺寸可能不足。",
     "es": "Mida la carga envuelta máxima, incluidos salientes, y altura desde plataforma hasta arriba. Indique dónde termina el borde abierto; las medidas nominales del palé pueden ser insuficientes."
   },
   "check": {
-    "en": "Fit the sample to the actual loaded equipment, operate the required access points and check clearance during handling. Record any place where the cover catches a fitting or obstructs normal access before approving production.",
+    "en": "Lower the sample over a wrapped load. Look for corners that catch and check that the skirt stays clear of pallet entry points.",
     "zh": "将样品套在实际装载设备上，操作所需接口并检查搬运余量；生产确认前记录罩体是否挂住突出件或阻碍正常操作。",
     "es": "Instale la muestra en el equipo real cargado, opere los accesos y revise holguras durante el manejo. Registre enganches u obstrucciones antes de aprobar producción."
   },
@@ -22,7 +22,7 @@
     "es": "La funda cubre techo y cuatro lados y queda abierta abajo. Palé, carga, refrigerante y aislamiento de base aparte no se incluyen salvo indicación. Confirme borde inferior y holgura de manejo."
   },
   "construction": {
-    "en": "Define the reflective laminate, joins, binding and fastening positions around the actual equipment. Mark service openings and lower edges on a drawing; layer thickness and usable clearances are confirmed for the order.",
+    "en": "Choose the foam thickness and corner seams around the load profile. Specify where the skirt should end in relation to the deck.",
     "zh": "围绕实物设备确认反射复合层、拼接、包边及固定位置，在图上标明操作口与下缘；材料厚度和可用余量按订单确认。",
     "es": "Defina laminado, uniones, ribetes y fijaciones según el equipo real. Marque accesos y bordes inferiores en un plano; confirme espesor y holguras para el pedido."
   },
@@ -87,8 +87,16 @@
     }
   },
   "intro": {
-    "en": "Five-sided covers for palletized goods, with a closed top, four sides and an open bottom.",
+    "en": "Size the hood around the finished load. Stretch film, corner boards and overhanging cartons can all extend past the pallet edges.",
     "zh": "用于整托货物包装的五面保温罩，覆盖顶部和四侧，底部开放，从货物上方套入。",
     "es": "Fundas de cinco caras para mercancía paletizada, con techo cerrado, cuatro laterales y base abierta."
+  },
+  "english": {
+    "name": "Insulated pallet covers for wrapped loads",
+    "material": "Flexible foil-faced foam with joined side panels",
+    "question": "Can we use one hood for pallets with different heights?",
+    "answer": "Compare the shortest and tallest loads. Extra material can bunch on the shorter one, while a tall load may leave the bottom row exposed.",
+    "request": "Send the smallest and largest wrapped load sizes, skirt position and pallet count.",
+    "illustrated": true
   }
 }

@@ -7,12 +7,12 @@
     "es": "Distribución de envases en la base ancha"
   },
   "measure": {
-    "en": "Arrange the actual closed meal containers across the base before measuring the complete width, depth and height. Include lid rims and any separate coolant; specify the zipper opening needed to load the arrangement without tilting containers.",
+    "en": "Lay out the lidded trays with the side dishes and cutlery. Measure across the whole row, then record the height of the loaded stack.",
     "zh": "先将实际封盖餐盒沿底部排列，再测组合后的宽、深、高；计入盒盖边缘及另配冰源，并说明水平装入所需的拉链开口。",
     "es": "Distribuya los recipientes cerrados sobre la base y mida ancho, fondo y alto del conjunto. Incluya bordes y refrigerante aparte; especifique abertura para cargar sin inclinar los envases."
   },
   "check": {
-    "en": "Trial the full horizontal meal-box layout, close the zipper and lift using both handles. Check support beneath the outermost containers and whether the packed load remains balanced during handover.",
+    "en": "Lift the handles until they meet. Check that the sides do not squeeze the outer trays or cause one lid to ride over the next.",
     "zh": "按完整横向餐盒布局试装，拉好拉链后用双提手提起；检查最外侧餐盒下方支撑以及交接时的装载平衡。",
     "es": "Pruebe la distribución horizontal completa, cierre la cremallera y levante con ambas asas. Revise apoyo de envases exteriores y equilibrio al entregar."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
   },
   "construction": {
-    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "en": "The base joins and side seams take up space at the lower corners. Check the inside span and the zip opening against the same tray layout.",
     "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
     "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A red, wide-base insulated bag shown for meal packaging.",
+    "en": "Use the wider base to place meal containers side by side. Measure the full row across the lids before deciding how many trays can travel flat.",
     "zh": "目录展示红色宽底保温包，用于餐饮打包选型。",
     "es": "Bolsa térmica roja de base ancha para comida preparada."
+  },
+  "english": {
+    "name": "Wide-base insulated bags for takeaway meals",
+    "material": "Nonwoven shell, EPE foam and foil lining",
+    "question": "Should I order a wider bag or stack the meal boxes?",
+    "answer": "Choose a wider base if the lids cannot bear weight from above. For stable, stackable boxes, try a taller sample and compare handling on your route.",
+    "request": "Send a top-down photo of the meal layout, its width and depth, loaded weight and quantity."
   }
 }

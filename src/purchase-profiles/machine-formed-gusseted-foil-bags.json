@@ -7,12 +7,12 @@
     "es": "Base de caja, tapa saliente y altura cerrada"
   },
   "measure": {
-    "en": "Provide closed-box length, width and height and the number packed together. If the lid projects beyond the base, give both widths; the base can fit while the wider lid still catches the opening.",
+    "en": "Show the flat panel dimensions and opened base depth separately. Mark the widest lid edge and the height of the packed carton.",
     "zh": "提供封盖盒体长宽高及每袋盒数；盒盖突出盒底时同时提供两处宽度，底部放得下并不意味着宽盒盖能通过袋口。",
     "es": "Indique largo, ancho y alto de la caja cerrada y cuántas van juntas. Si la tapa sobresale de la base, mida ambas; que la base quepa no asegura que pase la tapa."
   },
   "check": {
-    "en": "Set the closed box into the opened base, then check the widest lid as it passes the mouth. Close the top with the box standing level; note any corner that catches, compresses or prevents closure.",
+    "en": "Try several samples in succession at the packing bench. Check how easily each base opens and whether the corners sit flat.",
     "zh": "将封盖盒体放入展开底部，核对最宽盒盖能否通过袋口；保持盒体水平完成封口，记录卡角、挤压或无法合口的位置。",
     "es": "Coloque la caja cerrada en la base abierta y compruebe que la tapa más ancha pase por la boca. Cierre manteniendo la caja nivelada e identifique esquinas que se atasquen o compriman."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización debe identificar fabricación manual o mecanizada, medidas, espesor e impresión. Cajas y bases de tarta no se incluyen salvo indicación."
   },
   "construction": {
-    "en": "Check the formed base, corner folds and seal positions on the selected format. Compare hand-finished and machine-formed samples against the same box rather than treating their construction or minimum orders as interchangeable.",
+    "en": "The forming pattern sets the base folds and seal locations. Confirm the foam specification and usable width on the finished bag.",
     "zh": "按选定款式检查成型底部、角部折叠和封边位置。使用同一盒体比较手工与机械成型样品，分别确认结构和起订条件。",
     "es": "Revise base formada, pliegues de esquina y sellos del formato elegido. Compare muestras manuales y mecanizadas con la misma caja; sus estructuras y mínimos se confirman por separado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A machine-formed standing foil format shown for grocery packing.",
+    "en": "For repeat packing runs, check the formed base against the box your team handles most often. Fold positions affect how easily the box drops in.",
     "zh": "目录中的机械成型立体铝箔袋，展示于商超包装场景。",
     "es": "Formato térmico con base mecanizada para embalaje de supermercado."
+  },
+  "english": {
+    "name": "Machine-formed gusseted foil bags",
+    "material": "Machine-formed foil-faced EPE foam with sealed gussets",
+    "question": "Can a machine-formed bag use my hand-finished bag drawing?",
+    "answer": "Use the drawing as a starting point. Compare the two formed samples because seal positions and corner folds can change the internal space.",
+    "request": "Send the current drawing, packed box size, run quantity and print requirements."
   }
 }

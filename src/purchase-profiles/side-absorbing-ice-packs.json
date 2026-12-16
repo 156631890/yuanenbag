@@ -7,12 +7,12 @@
     "es": "Espesor preparado y colocación"
   },
   "measure": {
-    "en": "Specify the selected absorbing format and available pack-out space. Confirm soaking and draining instructions, then check the expanded pack and frozen profile against the contents and closure.",
+    "en": "Measure the dry pack and the prepared pack separately. Record thickness near the centre as well as along the sealed border.",
     "zh": "注明选定的吸水结构与可用装箱空间，确认浸泡、沥水说明，再按膨胀及冷冻后的轮廓核对内装物和合盖余量。",
     "es": "Indique formato absorbente y espacio disponible. Confirme remojo y escurrido y compruebe perfil expandido y congelado respecto al contenido y cierre."
   },
   "check": {
-    "en": "Prepare the selected sample using its agreed instructions, measure the filled and frozen profile, and trial its placement in the complete insulated pack. Record initial product temperature, pack count and route conditions for the packing test.",
+    "en": "Prepare a small batch according to its instructions. Check consistency across the batch and fit the frozen packs along the carton wall.",
     "zh": "按选定样品的约定说明准备冰袋，测量填充及冷冻后的轮廓，并在完整保温包装中试放；测试时记录产品初始温度、冰袋数量与路线条件。",
     "es": "Prepare la muestra según sus instrucciones, mida el perfil lleno y congelado y pruebe su posición en el embalaje térmico completo. Registre temperatura inicial, número de acumuladores y condiciones de ruta."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización del refrigerante no incluye bolsa térmica, caja ni contenido. Separe preparación, estado de suministro, unidad y diseño; las etiquetas de muestra no confirman existencias actuales."
   },
   "construction": {
-    "en": "Match the pack film, filling or absorbent format, inlet and sealed edges to the selected product. Existing formats and custom printing have different order terms; do not assume a printed order allows a size change.",
+    "en": "Identify the absorbent side on the sample and check the bond along the perimeter. Ask which film and absorbent material the quoted pack uses.",
     "zh": "按选定产品核对袋膜、填充或吸水结构、入口及封边；现有规格与定制印刷分别确认订购条件，不能将加印默认理解为可改尺寸。",
     "es": "Relacione película, relleno o formato absorbente, entrada y bordes con el producto elegido. Formatos existentes e impresión tienen condiciones distintas; imprimir no implica cambiar medidas."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A water-activated ice-pack format identified as side-absorbing on the supplied samples.",
+    "en": "Check which face takes up water before preparing these packs. Compare the frozen profile with the gap beside your product tray.",
     "zh": "样品标注为“双侧吸自吸水冰袋”，适合按保温箱装载方案选配。",
     "es": "Formato de acumulador activado por agua, identificado en las muestras como de absorción lateral."
+  },
+  "english": {
+    "name": "Side-absorbing ice packs for insulated cartons",
+    "material": "Printed face, absorbent reverse panel and sealed edges",
+    "question": "Does side absorption mean the pack has to lie sideways in the box?",
+    "answer": "The name describes how water enters during preparation. Choose the packing position after checking the prepared shape and testing the complete carton.",
+    "request": "Send the pack reference, space beside the tray, number per carton and total quantity."
   }
 }

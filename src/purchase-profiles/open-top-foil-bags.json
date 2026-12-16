@@ -7,12 +7,12 @@
     "es": "Contorno lleno y margen para cierre aparte"
   },
   "measure": {
-    "en": "Measure the filled tray or wrapped product at its widest outline and state the packing orientation. Leave space for the separately agreed closing method; this open-top format does not have an adhesive strip.",
+    "en": "Measure the filled item across the thickest point. Add the space needed above it for your closing step and identify the open end.",
     "zh": "按装好后的餐盘或包裹最宽外廓测量，注明放入方向，并为另行约定的封口留出空间；平口款不带自粘胶条。",
     "es": "Mida el contorno máximo de bandeja llena o producto envuelto e indique orientación. Reserve espacio para el cierre acordado aparte; este formato abierto no lleva adhesivo."
   },
   "check": {
-    "en": "Insert the full pack without bending its lid, then inspect the edges and the chosen closure. Check whether your workflow also needs an outer carton; a flexible pouch does not define the outer shipping package.",
+    "en": "Run a sample through the same loading and closing steps used on your line. Check for pinched corners and a flat top edge.",
     "zh": "装入完整包装，避免挤弯盒盖，再核对边封与约定的封口。根据打包流程另行确认外箱；软袋本身不能代替运输外包装设计。",
     "es": "Introduzca el paquete sin doblar la tapa y revise bordes y cierre acordado. Determine si necesita caja exterior; la bolsa flexible no define el embalaje de transporte."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice bolsa y cierre acordado aparte de envases, refrigerantes y cajas exteriores. Separe medida existente, espesor y cantidad impresa en la solicitud."
   },
   "construction": {
-    "en": "Confirm the foil-facing composition, foam layer and bonded edges together. State whether dimensions describe the bag body, usable interior or sealing flap so the quoted format matches the loading method.",
+    "en": "Check the bonded side edges and clear mouth width. Confirm that your chosen closing method suits the laminate on a trial piece.",
     "zh": "一并确认铝箔面层成分、泡棉层及封边；注明尺寸指袋身、可用内部空间还是封口翻边，使报价规格与装入方式一致。",
     "es": "Confirme composición de la cara reflectante, espuma y bordes unidos. Aclare si las medidas corresponden al cuerpo, espacio útil o solapa para ajustar formato y carga."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "An open-top foil and foam pouch for barbecue, seafood and takeaway packaging.",
+    "en": "Choose an open mouth when your packing process supplies the closure. Reserve enough length above the contents for the fold or seal you use.",
     "zh": "用于烧烤、海鲜与外卖包装的平口铝箔复合袋。",
     "es": "Bolsa de aluminio y espuma de boca abierta para parrilla, marisco y comida para llevar."
+  },
+  "english": {
+    "name": "Open-top foil insulated pouches",
+    "material": "Open-ended foil-faced EPE foam pouch",
+    "question": "Is an adhesive strip included on the open-top style?",
+    "answer": "This style leaves the mouth open. If the operator needs a peel-and-seal flap, compare the self-adhesive version before ordering.",
+    "request": "Send the packed dimensions, closing method, size breakdown and quantity."
   }
 }

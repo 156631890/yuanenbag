@@ -7,12 +7,12 @@
     "es": "Envases cerrados y carga por abertura"
   },
   "measure": {
-    "en": "Give the outside dimensions and filled weight of the closed containers in one order. Check the base arrangement and hand space at the open top; a closure must be specified separately if the workflow needs one.",
+    "en": "Arrange the closed containers in the bag as they will travel. Measure the base area, tallest lid and hand clearance above it.",
     "zh": "提供一单封盖容器的外尺寸和装载重量，核对底部排列及敞口处的手部操作空间；流程需要封口时另行列明。",
     "es": "Indique medidas exteriores y peso lleno de los envases de un pedido. Revise distribución de base y espacio para manos en la abertura; especifique cierre aparte si se necesita."
   },
   "check": {
-    "en": "Load the closed containers and carry the sample through the intended handover. Check the flat base, paper-handle attachment and exposed open top; develop any requested closure as a separate specified option.",
+    "en": "Carry a sample with the usual order weight and inspect the handle bonds and bottom folds. Include any condensation expected on the route.",
     "zh": "装入封盖容器，按交接流程提携样品，检查平底、纸提手连接与敞口状态；需要封口时另行确认该配置。",
     "es": "Cargue los envases cerrados y pruebe el transporte previsto. Revise base, fijación de asas de papel y abertura; cualquier cierre se desarrolla como opción especificada aparte."
   },
@@ -22,7 +22,7 @@
     "es": "La bolsa tiene exterior de papel e interior reflectante; no se describe como totalmente de papel. Envases y refrigerante van aparte; las declaraciones de eliminación dependen del laminado completo."
   },
   "construction": {
-    "en": "Specify paper grade, inner facing, any insulating middle layer, bonding, gussets and paper-handle attachment. Confirm printing on the selected paper rather than assuming the illustrated finish is the supplied material.",
+    "en": "Specify the paper grade, laminate and handle attachment. If you need a middle insulating layer, include it in the sample request.",
     "zh": "列明纸种、内层、中间隔热层（如有）、复合、侧褶及纸提手连接；按所选纸材确认印刷，展示效果不能直接作为供货材质。",
     "es": "Defina papel, cara interior, aislamiento intermedio si procede, adhesión, fuelles y asas. Confirme impresión sobre el papel elegido; la imagen no determina el material suministrado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A made-to-order insulated carry bag with a kraft-paper exterior, a reflective inner layer, a broad flat base and short flat paper handles.",
+    "en": "This open-top design pairs a kraft paper exterior with a reflective lining. Check the base against a full takeaway order before choosing the handle length.",
     "zh": "按需定制的纸基保温配送袋采用牛皮纸外层、银色反射内层、宽平底与短纸提手。",
     "es": "Bolsa térmica a medida con exterior de papel kraft, capa interior reflectante, base plana ancha y asas cortas de papel."
+  },
+  "english": {
+    "name": "Insulated kraft paper takeaway bags",
+    "material": "Proposed kraft paper shell, reflective facing and paper handles",
+    "question": "Does the reflective lining make the paper bag waterproof?",
+    "answer": "A lining alone does not establish water resistance. Test the paper, joints and base with your actual containers before specifying it for damp conditions.",
+    "request": "Send your typical order weight, container layout, paper finish and print quantity."
   }
 }

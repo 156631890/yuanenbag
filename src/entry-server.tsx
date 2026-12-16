@@ -3,6 +3,7 @@ import { guideImages } from './guide-images'
 import { collectionContent } from './collection-content'
 import { classificationFor, productClassifications, productFamilies, productMaterials } from './product-classification'
 import { collections, collectionFor, collectionProducts } from './collections'
+import { purchaseProfile } from './purchase-profile.server'
 import { renderToString } from 'react-dom/server'
 import App from './App'
 import { productImages, productImageFile } from './product-media'
@@ -21,7 +22,10 @@ export const documentationAudit = qualityDocuments
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!))
 const absolute = (path: string) => new URL(path, brand.site).href
 export function render(path = '/', indexable = false) {
-  const { lang, page } = resolveRoute(path)
+  const { lang, page: route } = resolveRoute(path)
+  const profile = lang==='en' && route.type==='bag' && route.slug ? purchaseProfile(route.slug) : null
+  const copy = profile?.english
+  const page = profile ? {...route, title:{...route.title,en:profile.english.name+' | YUANEN'},description:{...route.description!,en:profile.intro.en}} : route
   const url = absolute(href(page.path, lang))
   const brandId = brand.site + '/#brand'
   const organization = { '@type':'Organization', '@id':`${brand.site}/#organization`, name:lang==='zh' ? brand.chineseName : brand.name, legalName:brand.chineseName,
@@ -59,8 +63,8 @@ export function render(path = '/', indexable = false) {
   if (page.type === 'about') graph.push({'@type':'FAQPage',inLanguage:locales[lang].tag,mainEntity:plantQuestions.map(({q,a})=>({'@type':'Question',name:q[lang],acceptedAnswer:{'@type':'Answer',text:a[lang]}}))})
   if (page.type === 'home' || page.type === 'bag') {
     const bag = bags.find(b=>b.slug===page.slug)
-    const questions = bag ? [{q:bag.question,a:bag.answer},productEnquiryFAQ(bag.slug)||faq[2],commercialFAQ(bag.slug)||faq[3]] : faq
-    graph.push({'@type':'FAQPage',mainEntity:questions.map(item=>({'@type':'Question',name:item.q[lang],acceptedAnswer:{'@type':'Answer',text:item.a[lang]}}))})
+    const questions = bag ? [{q:copy?{...bag.question,en:copy.question}:bag.question,a:copy?{...bag.answer,en:copy.answer}:bag.answer},productEnquiryFAQ(bag.slug)||faq[2],commercialFAQ(bag.slug)||faq[3]] : faq
+    graph.push({'@type':'FAQPage',inLanguage:locales[lang].tag,mainEntity:questions.map(item=>({'@type':'Question',name:item.q[lang],acceptedAnswer:{'@type':'Answer',text:item.a[lang]}}))})
   }
   if (page.type === 'guide') graph.push({...((page.slug === 'insulated-bag-materials') ? {image:absolute(href('/', 'en')+guideImages[page.slug])} : {}),'@type':'Article',headline:page.title[lang].split(' | ')[0],description:page.description![lang],inLanguage:locales[lang].tag,dateModified:guides.find(guide=>guide.slug===page.slug)!.dateModified,author:{'@id':organization['@id']},publisher:{'@id':organization['@id']},mainEntityOfPage:{'@id':`${url}#webpage`}})
   const editorialArticle = page.type === 'editorialArticle' ? editorialArticles.find(article => article.slug === page.slug)! : undefined
@@ -84,8 +88,8 @@ export function render(path = '/', indexable = false) {
     webPage.image = productImages(currentBag).map(({file})=>absolute(href('/', 'en')+`images/products/${productImageFile(file)}`))
     graph.push({
       '@type':'Service', '@id':serviceId, url,
-      name:tx('Custom manufacturing: ', '按需定制：', 'Fabricación a medida de ')[lang] + currentBag.name[lang],
-      serviceType:currentBag.name[lang], description:page.description![lang],
+      name:copy ? copy.name+' | YUANEN' : tx('Custom manufacturing: ', '按需定制：', 'Fabricación a medida de ')[lang] + currentBag.name[lang],
+      serviceType:copy?.name || currentBag.name[lang], description:page.description![lang],
       provider:{'@id':organization['@id']}, brand:{'@id':brandId},
       mainEntityOfPage:{'@id':webPage['@id']}, image:webPage.image
     })

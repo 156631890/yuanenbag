@@ -3,6 +3,7 @@ import type { Text } from './data'
 export type PurchaseProfile = {
   slug: string
   family: string
+  english: {name:string;material:string;question:string;answer:string;request:string;illustrated?:boolean}
   intro: Text
   label: Text
   measure: Text

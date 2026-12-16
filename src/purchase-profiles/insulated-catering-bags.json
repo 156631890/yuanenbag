@@ -7,12 +7,12 @@
     "es": "Bandeja tapada, bordes, asas y entrada"
   },
   "measure": {
-    "en": "Measure a tray with its lid clipped on, including rim and projecting grips. State which edge enters first and how staff support it so the front opening can be assessed against the real loading movement.",
+    "en": "Include handles and lid clips in the tray width. Measure the stack height with lids on, then note the direction the trays enter.",
     "zh": "测量扣好盖的餐盘，计入盘沿和突出把手；说明哪一边先装入以及人员如何托盘，以便按真实动作核对前部开口。",
     "es": "Mida la bandeja con tapa cerrada, borde y asas salientes. Indique qué lado entra primero y cómo se sostiene para revisar la abertura frontal según la carga real."
   },
   "check": {
-    "en": "With tray lids clipped shut, load through the front and lift using the agreed side grips. Check that the tray stays level and that rims or handles do not catch the opening.",
+    "en": "Slide a full tray into the lowest position and remove it again while keeping it level. Check whether the door folds clear of the tray.",
     "zh": "扣好餐盘盖，从前部装入并使用约定侧握把提起；检查餐盘是否保持水平、盘沿和把手是否卡住开口。",
     "es": "Cierre las tapas de bandeja, cargue por delante y levante con las asas laterales acordadas. Revise nivelación y que bordes o asas no se atasquen."
   },
@@ -22,7 +22,7 @@
     "es": "Acuerde bolsa frontal, asas laterales y apoyo de base. Bandejas, tapas y comida van aparte; revise el manejo cargado antes de aprobar la carga de uso."
   },
   "construction": {
-    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "en": "Look at the binding around the front opening and the path of the zip. Both can reduce the clear width at the corners.",
     "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
     "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
   },
@@ -87,8 +87,15 @@
     }
   },
   "intro": {
-    "en": "A made-to-order navy, front-opening insulated carrier for lidded catering trays.",
+    "en": "A front opening lets staff slide trays into the bag. Size the entrance for the tray rim and the hands holding it.",
     "zh": "面向带盖餐盘的深蓝色前开式保温包。",
     "es": "Bolsa térmica a medida azul marino con apertura frontal para bandejas con tapa."
+  },
+  "english": {
+    "name": "Front-opening insulated catering bags",
+    "material": "Nonwoven outer fabric with a foil lining",
+    "question": "Will a tray fit if the outside bag width matches the tray width?",
+    "answer": "The lining, insulation and seams use some of that width. Ask for the clear opening and usable inside width on the sample drawing.",
+    "request": "Send your tray model, rim-to-rim dimensions, stack count and number of carriers."
   }
 }

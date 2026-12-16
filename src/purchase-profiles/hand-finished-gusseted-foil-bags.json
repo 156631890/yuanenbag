@@ -7,12 +7,12 @@
     "es": "Base de caja, tapa saliente y altura cerrada"
   },
   "measure": {
-    "en": "Provide closed-box length, width and height and the number packed together. If the lid projects beyond the base, give both widths; the base can fit while the wider lid still catches the opening.",
+    "en": "Provide the box footprint, rim width and packed height. Mark any corner that needs extra clearance on a photo or drawing.",
     "zh": "提供封盖盒体长宽高及每袋盒数；盒盖突出盒底时同时提供两处宽度，底部放得下并不意味着宽盒盖能通过袋口。",
     "es": "Indique largo, ancho y alto de la caja cerrada y cuántas van juntas. Si la tapa sobresale de la base, mida ambas; que la base quepa no asegura que pase la tapa."
   },
   "check": {
-    "en": "Set the closed box into the opened base, then check the widest lid as it passes the mouth. Close the top with the box standing level; note any corner that catches, compresses or prevents closure.",
+    "en": "Load the sample and inspect the bottom folds from inside. Compare several pieces if a tight fit matters on your packing line.",
     "zh": "将封盖盒体放入展开底部，核对最宽盒盖能否通过袋口；保持盒体水平完成封口，记录卡角、挤压或无法合口的位置。",
     "es": "Coloque la caja cerrada en la base abierta y compruebe que la tapa más ancha pase por la boca. Cierre manteniendo la caja nivelada e identifique esquinas que se atasquen o compriman."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización debe identificar fabricación manual o mecanizada, medidas, espesor e impresión. Cajas y bases de tarta no se incluyen salvo indicación."
   },
   "construction": {
-    "en": "Check the formed base, corner folds and seal positions on the selected format. Compare hand-finished and machine-formed samples against the same box rather than treating their construction or minimum orders as interchangeable.",
+    "en": "Check the overlap at the corner joins and the position of each seam. The finished base is the useful dimension for a rigid box.",
     "zh": "按选定款式检查成型底部、角部折叠和封边位置。使用同一盒体比较手工与机械成型样品，分别确认结构和起订条件。",
     "es": "Revise base formada, pliegues de esquina y sellos del formato elegido. Compare muestras manuales y mecanizadas con la misma caja; sus estructuras y mínimos se confirman por separado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A standing foil bag with a formed base, shown in the catalog as the hand-finished construction.",
+    "en": "Hand-finished gussets let you review the base shape around a particular box. Start with a folded sample when the corners are a close fit.",
     "zh": "目录中的手工立体结构，底部展开后形成装载空间。",
     "es": "Estructura con base formada, presentada en el catálogo como acabado manual."
+  },
+  "english": {
+    "name": "Hand-finished gusseted foil bags",
+    "material": "Foil-faced EPE foam with hand-finished folds",
+    "question": "When should I compare a machine-formed version?",
+    "answer": "If you run the same size repeatedly, quote both methods at your expected volume. Compare the formed corners, order minimums and fit with the same box.",
+    "request": "Send a box drawing, foam thickness and the order quantity for each size."
   }
 }

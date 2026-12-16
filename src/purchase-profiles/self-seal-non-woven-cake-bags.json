@@ -7,12 +7,12 @@
     "es": "Base de tarta, altura de caja y abertura"
   },
   "measure": {
-    "en": "Measure the board and closed cake box including projecting edges. Try the box level through the bag mouth, then check the base and adhesive closure against the decorated height.",
+    "en": "Use the outer box width and depth, even if the cake is round. Include a separate board or projecting tab in the measurement.",
     "zh": "测量蛋糕底板和封盖蛋糕盒，计入突出边缘；盒体水平通过袋口后，核对底部与胶口封合是否为装饰高度留足空间。",
     "es": "Mida base y caja cerrada con salientes. Introduzca la caja nivelada por la boca y revise base y cierre adhesivo según la altura decorada."
   },
   "check": {
-    "en": "Use the closed food box or filled cup carrier to check the opening, standing base and adhesive overlap. Keep the sealing area free of folds and check the bonded handles with the intended packed load.",
+    "en": "Place the finished box inside and press down the flap. Check for pressure on the lid while lifting and for movement at the base.",
     "zh": "使用封盖餐盒或装好饮品的杯托核对开口、立体底部及胶口搭接；检查封口处是否起褶，并按实际装载检查热合提手。",
     "es": "Pruebe abertura, base y solape adhesivo con la caja cerrada o el portavasos lleno. Revise pliegues en el cierre y las asas adheridas con la carga prevista."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice la bolsa aparte de caja, base y decoración de tarta. Revise el formato con el paquete cerrado antes de aprobar color y diseño."
   },
   "construction": {
-    "en": "Review the non-woven exterior, insulating lining, bonded handles and adhesive flap as one finished bag. On a stock-size print order, keep dimensions unchanged; a different size requires its own production quotation.",
+    "en": "The lower gusset supports the box footprint. At the top, check the distance between the handle bonds and the adhesive strip.",
     "zh": "将无纺布外层、保温内衬、热合提手和自粘翻盖作为成品整体核对。现有尺寸加印时不改尺寸；变更尺寸需另行核算生产报价。",
     "es": "Revise exterior no tejido, forro aislante, asas adheridas y solapa como una bolsa terminada. La impresión en una medida existente conserva las dimensiones; otra medida requiere cotización de producción."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "Self-seal non-woven insulated bags for cakes, with bonded handles and a gusseted shape for takeaway packaging.",
+    "en": "For a boxed cake, check the board against the expanded base and the decorated lid against the flap. Both need to fit without tilting the cake.",
     "zh": "自粘封口无纺布保温蛋糕袋，搭配热压提手与立体侧褶结构，适合餐饮包装。",
     "es": "Bolsas térmicas no tejidas con cierre adhesivo para tartas, asas termoselladas y fuelle lateral."
+  },
+  "english": {
+    "name": "Self-seal insulated cake bags with handles",
+    "material": "Insulated nonwoven panels, bonded handles and an adhesive flap",
+    "question": "Should I choose an adhesive flap or a zip lid for cake orders?",
+    "answer": "For a sealed counter handoff, trial the flap. If the carrier needs to open and close several times on a route, compare a zippered cake bag.",
+    "request": "Send the cake board size, closed box height, artwork and expected order quantity."
   }
 }

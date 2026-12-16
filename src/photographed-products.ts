@@ -76,7 +76,7 @@ const createNonwovenDelivery = (slug:string, enName:string, zhName:string, esNam
   slug, collection:'yuanen-2026', catalogPage:10,
   name:t(`${enName} self-seal non-woven insulated bags`,`自粘封口无纺布保温${zhName}`,`Bolsas térmicas no tejidas para ${nonwovenSpanishUse[esName]||esName} con cierre adhesivo`),
   seoTitle:t(`${enName} Self-Seal Non-Woven Insulated Bags | YUANEN`,`自粘封口无纺布保温${zhName} | 远恩`,`Bolsas térmicas no tejidas para ${nonwovenSpanishUse[esName]||esName} | YUANEN`),
-  short:t(`Self-seal bags for ${esName}`,`自粘封口无纺布保温${zhName}`,`Bolsas térmicas para ${nonwovenSpanishUse[esName]||esName}`),
+  short:t(`Self-seal bags for ${esName==='bakery'?'baked goods':esName}`,`自粘封口无纺布保温${zhName}`,`Bolsas térmicas para ${nonwovenSpanishUse[esName]||esName}`),
   intro:t(({
     'cakes':'Measure the cake box at its widest point, including the lid. The base should sit flat and the flap should close without pressing on the box.',
     'milk tea':'Measure the loaded cup tray and the height of the tallest lid. Leave room above the cups for the adhesive flap to close.',

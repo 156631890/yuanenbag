@@ -7,12 +7,12 @@
     "es": "Base de caja de panadería y espacio de cierre"
   },
   "measure": {
-    "en": "Provide the widest closed bakery box and packed height. Include any board or gift wrap, then check that the gusset supports the box and leaves enough adhesive-flap overlap above it.",
+    "en": "Measure the closed pastry box with any paper band attached. Record the width across the lid, base depth and packed height.",
     "zh": "提供封盖烘焙盒最宽底面与装载高度，计入底板或礼品包装，检查立体底部能否托住盒体并在上方留下足够胶口搭接。",
     "es": "Indique base máxima de caja cerrada y altura cargada, incluidas base o envoltura. Revise apoyo del fuelle y solape adhesivo suficiente sobre la caja."
   },
   "check": {
-    "en": "Use the closed food box or filled cup carrier to check the opening, standing base and adhesive overlap. Keep the sealing area free of folds and check the bonded handles with the intended packed load.",
+    "en": "Ask a member of the counter team to pack a sample as they would during a rush. Check whether the corners catch and the flap closes in one fold.",
     "zh": "使用封盖餐盒或装好饮品的杯托核对开口、立体底部及胶口搭接；检查封口处是否起褶，并按实际装载检查热合提手。",
     "es": "Pruebe abertura, base y solape adhesivo con la caja cerrada o el portavasos lleno. Revise pliegues en el cierre y las asas adheridas con la carga prevista."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice bolsa de panadería e impresión aparte de cajas, bases y envoltorios. Acuerde color, área de diseño y holgura de cierre con el pedido real."
   },
   "construction": {
-    "en": "Review the non-woven exterior, insulating lining, bonded handles and adhesive flap as one finished bag. On a stock-size print order, keep dimensions unchanged; a different size requires its own production quotation.",
+    "en": "Check where the side folds meet the bottom panel. The adhesive flap must reach the front face above the box without pressing down on the lid.",
     "zh": "将无纺布外层、保温内衬、热合提手和自粘翻盖作为成品整体核对。现有尺寸加印时不改尺寸；变更尺寸需另行核算生产报价。",
     "es": "Revise exterior no tejido, forro aislante, asas adheridas y solapa como una bolsa terminada. La impresión en una medida existente conserva las dimensiones; otra medida requiere cotización de producción."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "Self-seal non-woven insulated bags for bakery, with bonded handles and a gusseted shape for takeaway packaging.",
+    "en": "A pastry box needs a flat base and enough room to lift it out level. Choose the gusset depth around the box corners and the widest lid.",
     "zh": "自粘封口无纺布保温烘焙袋，搭配热压提手与立体侧褶结构，适合餐饮包装。",
     "es": "Bolsas térmicas no tejidas con cierre adhesivo para panadería, asas termoselladas y fuelle lateral."
+  },
+  "english": {
+    "name": "Self-seal insulated bags for bakery boxes",
+    "material": "Laminated nonwoven outer layer, insulated lining and bonded handles",
+    "question": "Can one size work for a pastry box and a loaf?",
+    "answer": "Compare the two loaded shapes. A loaf may need more height while the pastry box needs a wider base. Try both before ordering a shared size.",
+    "request": "Send your pastry box dimensions, a photo of the closed box and the quantity per design."
   }
 }

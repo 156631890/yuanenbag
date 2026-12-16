@@ -7,12 +7,12 @@
     "es": "Ancho, longitud, espesor EPE y unidad"
   },
   "measure": {
-    "en": "State rolls or cut sheets first. Give usable width and length with units, EPE thickness and quantity in rolls or sheets; agree core and splice requirements for rolls and cut tolerances for sheets.",
+    "en": "Give the finished cut width, trim allowance, foam thickness and metres per roll. Include the core bore and maximum roll diameter your stand accepts.",
     "zh": "先注明整卷还是裁片，再提供可用幅宽、带单位的长度、EPE 厚度和卷数或片数；整卷约定纸芯与接头，裁片约定裁切公差。",
     "es": "Indique rollos o láminas, ancho útil, longitud con unidad, espesor EPE y cantidad en rollos o piezas. Acuerde núcleo y empalmes para rollos y tolerancias para cortes."
   },
   "check": {
-    "en": "Trial the roll or sheet in the intended cutting and wrapping process. Check usable width, thickness measurement, edge condition and facing adhesion; for rolls, also agree core size, splice policy and unwinding direction.",
+    "en": "Feed a sample through the cutting and folding steps. Inspect the fold for separation and check the finished part against the pattern.",
     "zh": "在实际裁切或包覆流程中试用卷材或片材，核对可用幅宽、测厚方法、切边及面层复合；整卷还需约定纸芯、接头与放卷方向。",
     "es": "Pruebe el material en el corte o envoltura previstos. Revise ancho útil, método de espesor, bordes y adhesión; en rollos acuerde núcleo, empalmes y sentido de desenrollado."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice rollos y láminas por separado con sus unidades, embalajes y tolerancias. Bolsas terminadas, cajas y equipos de envoltura no se incluyen."
   },
   "construction": {
-    "en": "Specify the reflective facing and the foam or bubble substrate separately. Review the complete laminate and agreed measurement method; a silver surface alone does not identify its composition or thermal performance.",
+    "en": "The foam forms the body of the roll. The reflective face goes on the specified side. Check the bond at a cut edge and on a folded sample.",
     "zh": "分别确认反射面层与泡棉或气泡基材，核对完整复合层及约定的测量方法；银色外观本身不能判断材料成分或温控性能。",
     "es": "Especifique cara reflectante y base de espuma o burbujas por separado. Revise laminado y método de medición; el aspecto plateado no identifica composición ni prestaciones térmicas."
   },
@@ -74,8 +74,16 @@
     }
   ],
   "intro": {
-    "en": "Flexible EPE foam with a reflective facing, supplied as rolls or cut sheets for packaging conversion and secondary wrapping.",
+    "en": "Choose foil-faced EPE foam by the usable width and foam thickness your cutting line needs. Roll length and core size matter at the unwind stand.",
     "zh": "由柔性 EPE 泡棉与反射面层复合，可按卷或裁切片材供货，用于包装加工及外包装包覆。",
     "es": "Espuma EPE flexible con cara reflectante, en rollos o láminas cortadas para transformación y envoltura secundaria."
+  },
+  "english": {
+    "name": "Foil-faced EPE foam insulation rolls",
+    "material": "Reflective facing laminated to EPE foam",
+    "question": "Can we compare two quotes by price per roll?",
+    "answer": "Only if the usable width, length and laminate match. For different roll sizes, compare the cost per usable square metre and account for trim waste.",
+    "request": "Send your cut layout, foam thickness, roll width and total metres required.",
+    "illustrated": true
   }
 }

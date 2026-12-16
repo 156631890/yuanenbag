@@ -7,12 +7,12 @@
     "es": "Contorno del carro y holgura de ruedas"
   },
   "measure": {
-    "en": "Include hinges and handles in maximum cage width, depth and height above the deck. Mark front access, brakes and castors so the curtain and lower hem do not obstruct normal handling.",
+    "en": "Measure across the outer rails and over the tallest point. Note the distance from the lower rail to the top of the castors.",
     "zh": "最大宽深高计入铰链和把手，高度从底座以上起算；标出前部装卸、刹车与脚轮位置，避免前帘和下缘妨碍操作。",
     "es": "Incluya bisagras y asas en ancho, fondo y alto máximos sobre la plataforma. Marque acceso frontal, frenos y ruedas para situar cortina y borde inferior."
   },
   "check": {
-    "en": "Fit the sample to the actual loaded equipment, operate the required access points and check clearance during handling. Record any place where the cover catches a fitting or obstructs normal access before approving production.",
+    "en": "Fit the sample on an empty cage, open the curtain and turn the wheels fully. Check the hem at every corner before loading.",
     "zh": "将样品套在实际装载设备上，操作所需接口并检查搬运余量；生产确认前记录罩体是否挂住突出件或阻碍正常操作。",
     "es": "Instale la muestra en el equipo real cargado, opere los accesos y revise holguras durante el manejo. Registre enganches u obstrucciones antes de aprobar producción."
   },
@@ -22,7 +22,7 @@
     "es": "Acuerde funda, cortina frontal unida arriba, cierres laterales solapados y borde inferior. Carro y mercancía no se incluyen; conserve acceso a ruedas y frenos."
   },
   "construction": {
-    "en": "Define the reflective laminate, joins, binding and fastening positions around the actual equipment. Mark service openings and lower edges on a drawing; layer thickness and usable clearances are confirmed for the order.",
+    "en": "Mark the curtain fasteners, corner joins and lower hem on a cage drawing. Keep push handles and moving parts accessible.",
     "zh": "围绕实物设备确认反射复合层、拼接、包边及固定位置，在图上标明操作口与下缘；材料厚度和可用余量按订单确认。",
     "es": "Defina laminado, uniones, ribetes y fijaciones según el equipo real. Marque accesos y bordes inferiores en un plano; confirme espesor y holguras para el pedido."
   },
@@ -74,8 +74,16 @@
     }
   ],
   "intro": {
-    "en": "Flexible insulated covers for wheeled roll cages used in retail replenishment and distribution handovers.",
+    "en": "A roll cage cover needs to clear the wheels when the cage moves. Choose the curtain opening around the side your team loads first.",
     "zh": "用于商超补货与物流交接的带轮周转笼车保温罩。",
     "es": "Fundas flexibles para carros de jaula con ruedas en reposición comercial y distribución."
+  },
+  "english": {
+    "name": "Insulated roll cage covers with a front curtain",
+    "material": "Reflective laminate with bound edges and a front curtain",
+    "question": "Can a pallet hood work on a roll cage?",
+    "answer": "A hood may cover the load but obstruct the opening or wheels. A cage pattern allows for the curtain, handles and ground clearance.",
+    "request": "Send front and side views, rail dimensions, loading side and number of cages.",
+    "illustrated": true
   }
 }

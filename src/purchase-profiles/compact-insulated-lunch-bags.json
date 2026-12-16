@@ -7,12 +7,12 @@
     "es": "Fiambrera llena y cierres de tapa"
   },
   "measure": {
-    "en": "Measure the filled lunch box including lid clips, then add separately selected snacks or coolant. Trial removal through the unzipped lid so usable opening and internal space are checked together.",
+    "en": "Close the clips and measure across them. If you include a drink, stand it in its usual position and measure the entire arrangement.",
     "zh": "测量含盖扣的已装午餐盒，再加入另选点心或冰源；通过拉开上盖取放实物，一并核对可用开口和内部空间。",
     "es": "Mida la fiambrera llena incluidos cierres y añada aperitivos o refrigerante aparte. Pruebe extracción por la tapa abierta para comprobar abertura e interior juntos."
   },
   "check": {
-    "en": "Load the intended closed containers, close the zipper and lift using the handles. Check that the lid does not press on the food box and that the base stays supported during handover.",
+    "en": "Pack a typical lunch, close the zip and lift the handles together. The bottle should stay upright without tipping the box.",
     "zh": "装入实际封盖容器，拉好拉链后用提手提起；核对上盖是否挤压餐盒、交接过程中底部是否得到支撑。",
     "es": "Cargue los envases cerrados, cierre la cremallera y levante por las asas. Revise que la tapa no presione las cajas y que la base quede apoyada durante la entrega."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
   },
   "construction": {
-    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "en": "Choose the lining and insulation together. Thicker padding takes up room at the sides, particularly where the lunch box clips project.",
     "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
     "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A compact handled lunch cooler with a zip-around lid and a flat base for packed meals and snacks.",
+    "en": "This compact lunch bag fits around a meal container. Lid clips and a bottle beside the box can change the size you need.",
     "zh": "小型手提午餐保温包，采用环绕式拉链上盖与平底结构，适合盒装午餐及点心包装选型。",
     "es": "Bolsa térmica compacta para almuerzo, con asas, tapa con cremallera y base plana para comida envasada y aperitivos."
+  },
+  "english": {
+    "name": "Small zippered insulated lunch bags",
+    "material": "Textile shell with a zip lid and twin handles",
+    "question": "Should I size the bag for the lunch box or for the drink?",
+    "answer": "Use the combined footprint and the height of the taller item. A bottle beside the box adds width, while one laid on top adds height.",
+    "request": "Send a photo of a packed lunch, the box size, bottle height and quantity."
   }
 }

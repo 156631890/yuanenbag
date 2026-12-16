@@ -7,12 +7,12 @@
     "es": "Interior útil de caja y solape superior"
   },
   "measure": {
-    "en": "Supply usable internal box length, width and height after any existing inserts. Include product layout and coolant space so the liner base and top overlap can be developed inside the box.",
+    "en": "Measure inside the assembled carton from wall to wall and from the base to the closed flaps. Mark where the top of the liner needs to overlap.",
     "zh": "提供扣除既有内置件后的箱内可用长宽高，加入产品排列与冰源空间，以便确定内衬底部和箱内顶部搭接。",
     "es": "Indique largo, ancho y alto interiores útiles tras insertos existentes. Añada distribución de productos y refrigerante para definir base y solape superior dentro de la caja."
   },
   "check": {
-    "en": "Trial the liner in the actual outer box with the planned products and coolant. Check the corners, top overlap and whether the outer box closes without forcing the liner into the contents.",
+    "en": "Fit a liner into a carton, load the full order and close both layers. Check for gaps at the corners and pressure on the carton lid.",
     "zh": "在实际外箱中放入内衬、产品和计划冰源，核对四角、顶部搭接及外箱合盖，避免内衬被强行挤入内装物。",
     "es": "Pruebe el revestimiento en la caja real con productos y refrigerante. Revise esquinas, solape superior y cierre de la caja sin forzar el revestimiento contra el contenido."
   },
@@ -22,7 +22,7 @@
     "es": "Se cotiza el revestimiento. Cajas de cartón o espuma, mercancía y refrigerante se especifican aparte; la caja ilustrada no determina el suministro."
   },
   "construction": {
-    "en": "Specify the liner laminate, base folds, joining method and top closure around the usable box interior. Keep the liner dimensions distinct from the box external shipping dimensions.",
+    "en": "The foam type, thickness and top overlap depend on the carton. Where two panels meet, the folded material can be thicker than a single wall.",
     "zh": "围绕箱体可用内空间确认内衬复合层、底部折叠、连接及顶部闭合；内衬尺寸与外箱运输外尺寸分开标注。",
     "es": "Defina laminado, pliegues de base, uniones y cierre superior según el interior útil. Distinga las medidas del revestimiento de las exteriores de la caja."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "Foil-faced insulating bags used as liners inside an outer shipping box.",
+    "en": "A foil liner takes up space inside the carton. Start with the box’s inside dimensions, then check the room left for products and cold packs.",
     "zh": "铝箔保温袋作为外箱内衬使用，实拍展示内衬置入泡沫箱后折叠闭合的装箱方式。",
     "es": "Bolsas aislantes aluminizadas utilizadas como revestimiento interior de una caja de envío."
+  },
+  "english": {
+    "name": "Foil insulated liners for shipping boxes",
+    "material": "Foil-faced liner with folded corners",
+    "question": "Can I order a liner using the size printed on the carton?",
+    "answer": "Check what the printed size represents. If it gives outside measurements, measure the inside as well so the board thickness is accounted for.",
+    "request": "Send the inside carton size, a photo of the contents and liners required per order."
   }
 }

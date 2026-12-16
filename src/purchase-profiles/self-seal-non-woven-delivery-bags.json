@@ -7,12 +7,12 @@
     "es": "Distribución de envases y cierre superior"
   },
   "measure": {
-    "en": "Set out the complete takeaway order with boxes closed. Send its overall footprint and height, then check the adhesive overlap and handle clearance with the same container arrangement.",
+    "en": "Measure the widest closed container, the front-to-back depth and the full stack. Compare those figures with the opened sample, including room for the flap.",
     "zh": "将整单封盖外卖餐盒实际排列，提供组合外廓底面和高度，再按同一排列检查胶口搭接及提手操作空间。",
     "es": "Distribuya el pedido completo con envases cerrados. Envíe base y altura totales y compruebe solape adhesivo y espacio de asas con esa disposición."
   },
   "check": {
-    "en": "Use the closed food box or filled cup carrier to check the opening, standing base and adhesive overlap. Keep the sealing area free of folds and check the bonded handles with the intended packed load.",
+    "en": "Pack your bestselling order and your largest order in the same sample. Check the base, seal and logo position with the handles raised.",
     "zh": "使用封盖餐盒或装好饮品的杯托核对开口、立体底部及胶口搭接；检查封口处是否起褶，并按实际装载检查热合提手。",
     "es": "Pruebe abertura, base y solape adhesivo con la caja cerrada o el portavasos lleno. Revise pliegues en el cierre y las asas adheridas con la carga prevista."
   },
@@ -22,7 +22,7 @@
     "es": "Separe bolsa, portavasos, recipientes y refrigerante. Acuerde color y método de impresión antes de aprobar el diseño; un color de muestra no reserva existencias."
   },
   "construction": {
-    "en": "Review the non-woven exterior, insulating lining, bonded handles and adhesive flap as one finished bag. On a stock-size print order, keep dimensions unchanged; a different size requires its own production quotation.",
+    "en": "Check the print panel between the handle bonds and the fold line. The adhesive strip needs a smooth surface above the packed meal.",
     "zh": "将无纺布外层、保温内衬、热合提手和自粘翻盖作为成品整体核对。现有尺寸加印时不改尺寸；变更尺寸需另行核算生产报价。",
     "es": "Revise exterior no tejido, forro aislante, asas adheridas y solapa como una bolsa terminada. La impresión en una medida existente conserva las dimensiones; otra medida requiere cotización de producción."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "Self-seal insulated bags with bonded handles for takeaway meals, tea and coffee.",
+    "en": "Start with one of five standard sizes for a printed takeaway bag. Use your packed meal to check the fit before ordering a custom size.",
     "zh": "自封口、粘合提手保温袋，适合外卖餐盒、茶饮和咖啡包装。",
     "es": "Bolsas térmicas con cierre autoadhesivo y asas adheridas para comida, té y café."
+  },
+  "english": {
+    "name": "Custom printed self-seal insulated takeaway bags",
+    "material": "Laminated nonwoven exterior, insulated lining and bonded handles",
+    "question": "Do I need a custom size to print my logo?",
+    "answer": "You can print on a standard size if it fits. A change to the bag dimensions starts at 5,000 pieces. Printing minimums depend on the method and artwork.",
+    "request": "Send a standard size or your packed meal measurements, artwork, quantity and delivery city."
   }
 }

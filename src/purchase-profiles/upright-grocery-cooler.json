@@ -7,12 +7,12 @@
     "es": "Bandejas selladas, orientación y refrigerante"
   },
   "measure": {
-    "en": "Describe one typical grocery order, including the widest sealed tray and taller packed items. State their upright or flat orientation and coolant position; check usable bag height and zipper clearance without pressing tray lids.",
+    "en": "Stand the tallest item alongside the widest tray. Measure the combined footprint and the height to the top of the cap, including any coolant underneath.",
     "zh": "描述一组典型商超订单，计入最宽密封托盘与较高商品；注明直立或平放方向及冰源位置，核对袋内可用高度与拉链余量，避免挤压托盘盖。",
     "es": "Describa un pedido típico con la bandeja sellada más ancha y artículos altos. Indique orientación vertical o plana y refrigerante; revise altura útil y cierre sin presionar tapas."
   },
   "check": {
-    "en": "Pack the actual grocery mix and coolant, close the zipper and carry using the handles. Check that tray seals stay clear of the closure, taller goods remain in the planned orientation and the base supports the full arrangement.",
+    "en": "Load a typical mixed order and lift the handles. Check whether tall items lean into lighter packages or press against the zip.",
     "zh": "放入实际混合商品及冰源，拉好拉链后提起；核对托盘封口不被夹压、较高商品保持计划朝向，以及底部能否承托整组排列。",
     "es": "Cargue compras y refrigerante reales, cierre y transporte por las asas. Revise sellos alejados del cierre, orientación de artículos altos y apoyo de la base bajo toda la carga."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
   },
   "construction": {
-    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "en": "Check the lining at the base and the zip clearance above the tallest carton. The chosen foam thickness affects the inside width.",
     "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
     "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
   },
@@ -79,8 +79,15 @@
     "es": "Si el reparto incluye carne envasada, describa una carga típica: ancho de la bandeja sellada mayor, orientación y posición del refrigerante. Pruebe esa disposición y cierre sin presionar la tapa. Incluya cantidad, logotipo y destino."
   },
   "intro": {
-    "en": "Custom insulated grocery bags with a zipper and carry handles for fresh-food and seafood packing.",
+    "en": "Use an upright bag when bottles or tall cartons need to travel standing up. Check how much base space remains for chilled trays and ice packs.",
     "zh": "立式拉链保温购物袋，适用于商超生鲜及包装海鲜。",
     "es": "Bolsas térmicas personalizadas para la compra, con cremallera, formato vertical y asas."
+  },
+  "english": {
+    "name": "Upright insulated grocery bags for food delivery",
+    "material": "Nonwoven exterior, EPE foam insulation and foil lining",
+    "question": "Is an upright bag a good choice for a wide grocery tray?",
+    "answer": "Only if the tray sits flat on the base. If it has to tilt, compare a wider meal carrier or separate the tall items from the trays.",
+    "request": "Send the tallest bottle height, tray footprint, cold-pack layout and bag quantity."
   }
 }

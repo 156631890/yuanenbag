@@ -2,7 +2,7 @@
   "slug": "insulated-shipping-container-liners",
   "family": "liner",
   "intro": {
-    "en": "Suspended reflective liners for the roof and walls of dry freight containers, with a roll-up entrance curtain and open bottom. Passive insulation only; required refrigerated transport must remain in place.",
+    "en": "A suspended liner follows the inside of the container. Plan the fixing points and doorway clearance before deciding the panel sizes.",
     "zh": "用于干货集装箱顶面与内壁的悬挂式反射内衬，配上卷门帘，底部开放。采用被动隔热，不能替代货物所需的冷藏运输。",
     "es": "Revestimiento reflectante suspendido para techo y paredes de contenedores secos, con cortina enrollable y base abierta. Es aislamiento pasivo; mantenga el transporte refrigerado necesario."
   },
@@ -17,12 +17,12 @@
     "es": "Confirmar según ajuste, laminado y suspensión"
   },
   "measure": {
-    "en": "Record internal L × W × H with units: rear inner wall to closed-door plane, between side walls, and floor to the lowest roof obstruction. Provide the clear door opening and permitted attachment positions. Check usable cargo clearance again with the liner installed.",
+    "en": "Measure the clear internal length, width and height. Mark the door opening, projections and spacing between usable fixing points.",
     "zh": "记录箱内净长 L × 净宽 W × 净高 H 及单位：后端内壁至闭门平面、两侧内壁之间、地板至最低顶部障碍物。另提供门口净空和可用固定点位置；安装后复核货物可用空间。",
     "es": "Anote L × W × H interiores y unidades: pared interior trasera al plano de puerta cerrada, entre paredes laterales y del suelo al obstáculo superior más bajo. Indique hueco de entrada y fijaciones permitidas; vuelva a medir el espacio útil con el revestimiento instalado."
   },
   "construction": {
-    "en": "Match roof, side and rear panels and the roll-up curtain to the container. Confirm laminate layers, seam reinforcement, suspension hardware and side closures by sample. The illustrated open bottom leaves the container floor exposed.",
+    "en": "The roof, sides and rear panel meet at reinforced seams. Match the suspension layout to the permitted attachment points in the container.",
     "zh": "顶面、侧面、后端和上卷门帘按箱体匹配，复合层、加强拼缝、悬挂件与两侧开合通过样品确认。图示开放底部，集装箱地板保持裸露。",
     "es": "Ajuste techo, laterales, panel trasero y cortina enrollable al contenedor. Confirme capas, uniones reforzadas, suspensión y cierres laterales con la muestra. La base abierta ilustrada deja el suelo expuesto."
   },
@@ -32,7 +32,7 @@
     "es": "La cotización define paneles flexibles y cortina. Detalle cintas, conectores y aislamiento o protección del suelo por separado. Contenedor, mercancía, palés, sujeción de carga, refrigeración y equipos de manejo no se incluyen salvo cotización expresa. La suspensión no sirve para sujetar mercancía."
   },
   "check": {
-    "en": "Trial-fit the sample in the actual container using only permitted attachment points. Open, secure and close the curtain; check that it clears the loading path and door seals. Check seams and edges for snagging, then verify cargo clearance and the agreed floor arrangement without driving over an unverified soft liner. Approve the fit drawing, accessory list and sample version before production. Thermal performance requires a separate test of the complete packed system.",
+    "en": "Trial the layout in the intended container model. Check that the entrance rolls clear and the panels leave enough space for loading.",
     "zh": "样品在实际箱体上试装，仅使用允许的固定点；展开、卷起固定并闭合门帘，确认不占装卸通道、不夹门封。检查拼缝与边缘是否挂碰，复核装载净空和约定底部结构，不让叉车驶过未经确认的软内衬。生产前确认适配图、配件清单与样品版本；温控性能须另测完整装载系统。",
     "es": "Pruebe la muestra en el contenedor real con fijaciones permitidas. Abra, recoja y cierre la cortina sin invadir la ruta de carga ni las juntas de puerta. Revise enganches, uniones, holguras y suelo acordado; no circule sobre un revestimiento flexible sin verificar. Apruebe plano, accesorios y versión de muestra antes de producir. Valide el comportamiento térmico mediante un ensayo separado del sistema completo."
   },
@@ -87,5 +87,13 @@
         "es": "El suelo soporta carga y manejo; acuerde las capas de suelo aparte."
       }
     }
-  ]
+  ],
+  "english": {
+    "name": "Reflective thermal liners for shipping containers",
+    "material": "Reflective composite panels and a roll-up entrance curtain",
+    "question": "Does a standard container length tell you which liner to supply?",
+    "answer": "We also need the internal height, door clearance and fixing layout. Standard and high-cube equipment can need different panels and suspension lengths.",
+    "request": "Send the container model, interior drawing, fixing-point photos and shipment quantity.",
+    "illustrated": true
+  }
 }

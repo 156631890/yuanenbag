@@ -7,12 +7,12 @@
     "es": "Distribución de envases y cierre superior"
   },
   "measure": {
-    "en": "Set out the complete takeaway order with boxes closed. Send its overall footprint and height, then check the adhesive overlap and handle clearance with the same container arrangement.",
+    "en": "Arrange the full order on a counter and measure its footprint and height. Include any sauce cup clipped to the lid or packed beside the tray.",
     "zh": "将整单封盖外卖餐盒实际排列，提供组合外廓底面和高度，再按同一排列检查胶口搭接及提手操作空间。",
     "es": "Distribuya el pedido completo con envases cerrados. Envíe base y altura totales y compruebe solape adhesivo y espacio de asas con esa disposición."
   },
   "check": {
-    "en": "Use the closed food box or filled cup carrier to check the opening, standing base and adhesive overlap. Keep the sealing area free of folds and check the bonded handles with the intended packed load.",
+    "en": "Take the packed sample from the counter to the delivery box. Check for trays sliding sideways or a raised lid pulling on the seal.",
     "zh": "使用封盖餐盒或装好饮品的杯托核对开口、立体底部及胶口搭接；检查封口处是否起褶，并按实际装载检查热合提手。",
     "es": "Pruebe abertura, base y solape adhesivo con la caja cerrada o el portavasos lleno. Revise pliegues en el cierre y las asas adheridas con la carga prevista."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice la bolsa aparte de envases, cubiertos y refrigerante. Indique distribución completa e impresión para adaptar la cotización a la entrega real."
   },
   "construction": {
-    "en": "Review the non-woven exterior, insulating lining, bonded handles and adhesive flap as one finished bag. On a stock-size print order, keep dimensions unchanged; a different size requires its own production quotation.",
+    "en": "The side gussets open around the container stack. Check the handle bonds and keep the adhesive area clear of the top tray.",
     "zh": "将无纺布外层、保温内衬、热合提手和自粘翻盖作为成品整体核对。现有尺寸加印时不改尺寸；变更尺寸需另行核算生产报价。",
     "es": "Revise exterior no tejido, forro aislante, asas adheridas y solapa como una bolsa terminada. La impresión en una medida existente conserva las dimensiones; otra medida requiere cotización de producción."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "Self-seal non-woven insulated bags for food service, with bonded handles and a gusseted shape for takeaway packaging.",
+    "en": "A restaurant order often includes more than the main tray. Check how sauce cups, side dishes and cutlery fit before choosing a bag.",
     "zh": "自粘封口无纺布保温餐饮袋，搭配热压提手与立体侧褶结构，适合餐饮包装。",
     "es": "Bolsas térmicas no tejidas con cierre adhesivo para restauración, asas termoselladas y fuelle lateral."
+  },
+  "english": {
+    "name": "Self-seal insulated bags for restaurant delivery",
+    "material": "Laminated nonwoven body, insulating layer and self-seal flap",
+    "question": "What if our lunch and dinner orders use different trays?",
+    "answer": "Compare the two footprints and heights. If a smaller order moves around in the larger bag, ask for separate sizes and split the quotation by volume.",
+    "request": "Send photos of your two most common orders, container sizes and monthly quantities."
   }
 }

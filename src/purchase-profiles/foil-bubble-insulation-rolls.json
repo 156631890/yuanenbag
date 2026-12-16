@@ -7,12 +7,12 @@
     "es": "Ancho útil y estructura de burbujas"
   },
   "measure": {
-    "en": "State roll or sheet dimensions and the agreed bubble and facing construction. Identify the thickness measurement method and quantity unit; bubble height and complete laminate thickness must not be mixed in the same comparison.",
+    "en": "Measure the panel before folding and mark the bend lines. Include web width, bubble height, roll length and any limit on outside diameter.",
     "zh": "注明卷材或片材尺寸，以及约定的气泡与面层结构；列明测厚方法及计量单位，比较时区分气泡高度与完整复合层厚度。",
     "es": "Indique medidas de rollo o lámina y estructura de burbujas y cara. Defina método de espesor y unidad; distinga altura de burbuja de espesor total del laminado."
   },
   "check": {
-    "en": "Trial the roll or sheet in the intended cutting and wrapping process. Check usable width, thickness measurement, edge condition and facing adhesion; for rolls, also agree core size, splice policy and unwinding direction.",
+    "en": "Fold the sample around the tightest corner in your design. Check how much the folded edge projects and whether it interferes with closing the box.",
     "zh": "在实际裁切或包覆流程中试用卷材或片材，核对可用幅宽、测厚方法、切边及面层复合；整卷还需约定纸芯、接头与放卷方向。",
     "es": "Pruebe el material en el corte o envoltura previstos. Revise ancho útil, método de espesor, bordes y adhesión; en rollos acuerde núcleo, empalmes y sentido de desenrollado."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice rollos y láminas por separado con sus unidades, embalajes y tolerancias. Bolsas terminadas, cajas y equipos de envoltura no se incluyen."
   },
   "construction": {
-    "en": "Specify the reflective facing and the foam or bubble substrate separately. Review the complete laminate and agreed measurement method; a silver surface alone does not identify its composition or thermal performance.",
+    "en": "Specify the bubble profile and the facing on each side. Ask for a cut section so you can see the air cells and the bonded surfaces.",
     "zh": "分别确认反射面层与泡棉或气泡基材，核对完整复合层及约定的测量方法；银色外观本身不能判断材料成分或温控性能。",
     "es": "Especifique cara reflectante y base de espuma o burbujas por separado. Revise laminado y método de medición; el aspecto plateado no identifica composición ni prestaciones térmicas."
   },
@@ -74,8 +74,16 @@
     }
   ],
   "intro": {
-    "en": "Foil-faced insulated bubble wrap combining a reflective facing with formed air cells, supplied in rolls for cutting and wrapping secondary packaging.",
+    "en": "For a folded liner or wrap, check how the bubble layer bends at the corners. A flat swatch will only show part of the finished thickness.",
     "zh": "由反射面层与成型气泡层复合的柔性保温卷材，用于包装加工与外包装包覆。",
     "es": "Rollo flexible que combina una cara reflectante con celdas de aire moldeadas para cortar y envolver embalajes secundarios."
+  },
+  "english": {
+    "name": "Reflective bubble insulation rolls",
+    "material": "Reflective facing over a bubble layer",
+    "question": "Should I choose bubble insulation or EPE foam?",
+    "answer": "Try both at the same finished dimensions. Compare the space left inside the liner, the folded corners and the way each material feeds through your equipment.",
+    "request": "Share your finished panel size, fold pattern and required roll quantity.",
+    "illustrated": true
   }
 }

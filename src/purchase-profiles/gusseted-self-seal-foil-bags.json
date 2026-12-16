@@ -7,12 +7,12 @@
     "es": "Base de caja, tapa saliente y altura cerrada"
   },
   "measure": {
-    "en": "Provide closed-box length, width and height and the number packed together. If the lid projects beyond the base, give both widths; the base can fit while the wider lid still catches the opening.",
+    "en": "Measure the box at its rim, then measure the base and closed height. Show the flap as a separate dimension on your drawing.",
     "zh": "提供封盖盒体长宽高及每袋盒数；盒盖突出盒底时同时提供两处宽度，底部放得下并不意味着宽盒盖能通过袋口。",
     "es": "Indique largo, ancho y alto de la caja cerrada y cuántas van juntas. Si la tapa sobresale de la base, mida ambas; que la base quepa no asegura que pase la tapa."
   },
   "check": {
-    "en": "Set the closed box into the opened base, then check the widest lid as it passes the mouth. Close the top with the box standing level; note any corner that catches, compresses or prevents closure.",
+    "en": "Test the widest lid first. If the flap pulls at the corners, check both the bag depth and the clear space above the box.",
     "zh": "将封盖盒体放入展开底部，核对最宽盒盖能否通过袋口；保持盒体水平完成封口，记录卡角、挤压或无法合口的位置。",
     "es": "Coloque la caja cerrada en la base abierta y compruebe que la tapa más ancha pase por la boca. Cierre manteniendo la caja nivelada e identifique esquinas que se atasquen o compriman."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización debe identificar fabricación manual o mecanizada, medidas, espesor e impresión. Cajas y bases de tarta no se incluyen salvo indicación."
   },
   "construction": {
-    "en": "Check the formed base, corner folds and seal positions on the selected format. Compare hand-finished and machine-formed samples against the same box rather than treating their construction or minimum orders as interchangeable.",
+    "en": "The side folds create depth. The top flap needs a flat landing area above the contents, away from the raised edge of the lid.",
     "zh": "按选定款式检查成型底部、角部折叠和封边位置。使用同一盒体比较手工与机械成型样品，分别确认结构和起订条件。",
     "es": "Revise base formada, pliegues de esquina y sellos del formato elegido. Compare muestras manuales y mecanizadas con la misma caja; sus estructuras y mínimos se confirman por separado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "A standing foil-faced insulated pouch with a gusseted base and an adhesive top flap for boxed-food packing.",
+    "en": "This foil bag opens into a base for a food box. An adhesive flap folds over the top once the widest part of the lid is inside.",
     "zh": "立体底部搭配带胶折口，适合盒装食品的保温包装选型。",
     "es": "Bolsa térmica con exterior aluminizado, base con fuelle y solapa autoadhesiva para alimentos envasados."
+  },
+  "english": {
+    "name": "Self-seal gusseted foil bags for food boxes",
+    "material": "Foil-faced foam, sealed gussets and adhesive flap",
+    "question": "Why does the box fit but the flap barely reach?",
+    "answer": "The lid can push the front and back panels apart near the opening. Try a deeper gusset or more clear height before changing the adhesive.",
+    "request": "Send a side view of the closed box, the lid width and the number of bags."
   }
 }

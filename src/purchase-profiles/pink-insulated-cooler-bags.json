@@ -7,12 +7,12 @@
     "es": "Caja de pastelería cerrada y distribución"
   },
   "measure": {
-    "en": "Measure the widest closed bakery or meal box, including its board and lid overhang. Lay out all boxes in one load, then check zip access, base support and the handle position against that arrangement.",
+    "en": "Measure from the bottom of the board to the highest point of the closed packaging. Include any topper packed above the lid.",
     "zh": "测量封盖烘焙盒或餐盒的最宽处，计入底板和突出盒盖；排列每次全部盒体，再按该布局检查拉链开口、底部支撑与提手位置。",
     "es": "Mida la caja cerrada más ancha, incluida base y tapa saliente. Distribuya todas las cajas de una carga y revise cremallera, apoyo de base y asas según ese conjunto."
   },
   "check": {
-    "en": "Load the intended closed containers, close the zipper and lift using the handles. Check that the lid does not press on the food box and that the base stays supported during handover.",
+    "en": "Lift the cake box straight out with both hands. Check that the zip teeth clear the corners and that the handles fall away from the opening.",
     "zh": "装入实际封盖容器，拉好拉链后用提手提起；核对上盖是否挤压餐盒、交接过程中底部是否得到支撑。",
     "es": "Cargue los envases cerrados, cierre la cremallera y levante por las asas. Revise que la tapa no presione las cajas y que la base quede apoyada durante la entrega."
   },
@@ -22,7 +22,7 @@
     "es": "La cotización cubre la bolsa especificada. Envases, bases de tartas, envoltorios de regalo y refrigerantes se suministran aparte salvo que figuren en la cotización."
   },
   "construction": {
-    "en": "Agree exterior, insulating layer and lining as separate parts of the specification. Mark zipper travel, handle attachment and the print area on the approved layout; colour names and sample photographs do not specify the laminate.",
+    "en": "Review the pink outer fabric next to the binding and zip tape. Choose lining thickness with the required inside height in mind.",
     "zh": "分别确认外层、隔热层与内衬；在确认图上标明拉链开合范围、提手连接和印刷区域。颜色名称与样品照片不能代替复合层规格。",
     "es": "Defina exterior, aislamiento y forro por separado. Marque recorrido de cremallera, fijación de asas y área de impresión en el plano aprobado; nombres de color y fotos no definen el laminado."
   },
@@ -74,8 +74,15 @@
     }
   ],
   "intro": {
-    "en": "Pink insulated cooler bags with carry handles, a zip lid and a flat base for food, bakery and delivery packaging.",
+    "en": "For a cake box with a tall lid, the space under the zip matters as much as the base. Try the pink bag with the box fully decorated.",
     "zh": "粉色保温包采用手提提手、拉链上盖与平底结构，适合食品、烘焙及配送包装。",
     "es": "Bolsas térmicas rosa con asas, tapa con cremallera y base plana para alimentos, pastelería y reparto."
+  },
+  "english": {
+    "name": "Pink zippered insulated cake bags",
+    "material": "Pink textile shell with insulation, lining and zip closure",
+    "question": "Can I add a ribbon around the box after the sample is approved?",
+    "answer": "Check the fit again if the ribbon adds height or width. A raised bow can press against the zip even when the undecorated box fits.",
+    "request": "Send the decorated box dimensions, pink colour reference and number of bags."
   }
 }

@@ -7,12 +7,12 @@
     "es": "Ancho, grosor del paquete y solape adhesivo"
   },
   "measure": {
-    "en": "Measure the widest filled edge, total length and thickness, including lids and rims. Separate bag-body height from the adhesive flap; the pack must pass the mouth and still leave enough flap to close flat.",
+    "en": "Measure the filled width, thickness and length. Mark the pouch body and flap separately on your drawing so the two lengths cannot be confused.",
     "zh": "测量装好后最宽边、总长和厚度，计入盖沿；袋身高度与胶口翻边分开标注，内装物既要能通过袋口，也要保留平整封口的搭接。",
     "es": "Mida borde lleno más ancho, largo y grosor, incluidas tapas y rebordes. Separe altura del cuerpo y solapa; el paquete debe pasar y dejar solape para cerrar plano."
   },
   "check": {
-    "en": "Insert the full pack without bending its lid, then inspect the edges and the chosen closure. Check whether your workflow also needs an outer carton; a flexible pouch does not define the outer shipping package.",
+    "en": "Slide in a full pack, peel the strip and fold the flap once. Check that it lies flat across the entire width without a raised centre.",
     "zh": "装入完整包装，避免挤弯盒盖，再核对边封与约定的封口。根据打包流程另行确认外箱；软袋本身不能代替运输外包装设计。",
     "es": "Introduzca el paquete sin doblar la tapa y revise bordes y cierre acordado. Determine si necesita caja exterior; la bolsa flexible no define el embalaje de transporte."
   },
@@ -22,7 +22,7 @@
     "es": "Cotice bolsa y cierre acordado aparte de envases, refrigerantes y cajas exteriores. Separe medida existente, espesor y cantidad impresa en la solicitud."
   },
   "construction": {
-    "en": "Confirm the foil-facing composition, foam layer and bonded edges together. State whether dimensions describe the bag body, usable interior or sealing flap so the quoted format matches the loading method.",
+    "en": "Check the seam width at both sides and the placement of the adhesive strip. The clear opening is narrower than the outside panel.",
     "zh": "一并确认铝箔面层成分、泡棉层及封边；注明尺寸指袋身、可用内部空间还是封口翻边，使报价规格与装入方式一致。",
     "es": "Confirme composición de la cara reflectante, espuma y bordes unidos. Aclare si las medidas corresponden al cuerpo, espacio útil o solapa para ajustar formato y carga."
   },
@@ -87,8 +87,15 @@
     }
   },
   "intro": {
-    "en": "A peel-and-seal opening with heat-sealed edges for packing takeaway containers, bakery boxes and fresh food.",
+    "en": "A peel-and-seal flap closes this flat pouch. Choose the body length around the packed item and reserve a separate area for the adhesive to land.",
     "zh": "自粘封口搭配热压封边，适合餐盒、烘焙盒与生鲜包装。",
     "es": "Abertura autoadhesiva y bordes termosellados para envases de comida, cajas de pastelería y alimentos frescos."
+  },
+  "english": {
+    "name": "Self-adhesive foil insulated pouches",
+    "material": "Foil-faced EPE foam with an adhesive closing flap",
+    "question": "Does the listed length include the flap?",
+    "answer": "Ask for the body length and flap length as separate figures. Use the body measurement to check the contents and the flap measurement to check overlap.",
+    "request": "Send your filled pack size, preferred flap length and quantity for each pouch size."
   }
 }

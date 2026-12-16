@@ -155,3 +155,9 @@ body .product-page .gallery-main .gallery-enlarge{top:12px;right:12px;bottom:aut
 body .gallery-main img[src*="studio13/"]{background:#f6f6f4}
 body .bag-visual:has(img[src*="studio13/"]){background:#f6f6f4}
 body .product-page .gallery-main img[src*="studio13/"]{mix-blend-mode:normal}
+
+html:lang(en) body main .product-intro h1{font-size:clamp(32px,3.05vw,50px);line-height:1.13;letter-spacing:-.032em;text-wrap:balance}
+html:lang(en) .product-page :is(.product-intro .lead,.quote-prep,.spec-table strong,.detail-columns p,.purchase-decision-grid p){text-wrap:pretty}
+html:lang(en) .product-page .quote-prep{font-size:15px;line-height:1.5;color:#364d59}
+html:lang(en) .product-page .faq-section h2{letter-spacing:-.02em}
+@media(max-width:650px){html:lang(en) body main .product-intro h1{font-size:clamp(27px,7.15vw,34px)}html:lang(en) .product-page .product-intro .lead{font-size:16px;line-height:1.48}}
