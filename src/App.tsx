@@ -76,7 +76,7 @@ function Header({lang,path,enquiryBag,quoteSlug}:{lang:Lang;path:string;enquiryB
   const nav=[['/products/',l(lang,'Products','产品中心')],['/applications/',l(lang,'Applications','应用场景')],['/customization/',l(lang,'Customization','定制服务')],['/about/',l(lang,'Our factory','实力工厂')],['/guides/',l(lang,'Resources','采购指南')]]
   return <><div className="topline"><div className="container"><span>{l(lang,'INSULATED PACKAGING · MADE IN CHINA','保温包装 · 中国制造')}</span>{lang==='zh' ? <a className="domestic-link" href={localProduct || brand.domesticSite}>{localProduct ? '国内采购 · 查看此款' : '国内采购 · 远恩官网'} <span aria-hidden="true">→</span></a> : <span>{l(lang,'WENZHOU · SHANDONG · HUNAN','温州 · 山东 · 湖南 | 三地生产布局')}</span>}</div></div><header className="header" ref={header}><div className="container header-inner"><Logo lang={lang}/><nav className={open?'nav is-open':'nav'} id="main-navigation" aria-label={l(lang,'Main navigation','主导航')}>
       <div className="ye-ranges" data-interactive={interactive || undefined}
-        onPointerEnter={e=>{if(e.pointerType==='mouse'&&matchMedia('(min-width:961px)').matches){expand(true);header.current?.querySelector('details')?.removeAttribute('open')}}}
+        onPointerOver={e=>{if(!ranges&&e.pointerType==='mouse'&&matchMedia('(min-width:961px)').matches){expand(true);header.current?.querySelector('details')?.removeAttribute('open')}}}
         onPointerLeave={e=>{if(e.pointerType==='mouse'&&!e.currentTarget.querySelector(':focus-visible'))expand(false)}}
         onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))expand(false)}}>
         <a href={href('/products/',lang)} aria-current={/^\/(products|collections)\//.test(path)?'page':undefined}>{nav[0][1]}</a>
