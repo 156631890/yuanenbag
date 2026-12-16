@@ -8,3 +8,5 @@ dist/
 .verification/
 *.log
 *.tsbuildinfo
+/server/desk-private.mjs
+/public/ye-inbox-verification.txt

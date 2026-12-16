@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import nodemailer from 'nodemailer'
 
-const maxBytes = 24_000
+const maxBytes = 2_830_000
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/
 const fields = { name: 80, email: 160, company: 140, bag: 120, style: 100, usage: 100, dimensions: 100, destination: 100, postalCode: 20, orderMethod: 20, stockSize: 80, bagColour: 80, details: 3000 }
 
@@ -26,7 +26,7 @@ function validate(body) {
   return { ...result, quantity, ...(body.quantityUnit && { quantityUnit: body.quantityUnit }), lang: body.lang }
 }
 
-function smtpConfig(env) {
+export function smtpConfig(env) {
   const { SMTP_HOST: host, SMTP_USER: user, SMTP_PASS: pass } = env
   const port = Number(env.SMTP_PORT || 465)
   const to = env.ENQUIRY_TO || 'info@yuanenbag.com'
@@ -36,9 +36,17 @@ function smtpConfig(env) {
     disableFileAccess: true, disableUrlAccess: true, to }
 }
 
+export function notification(config,data,reference,photo) {
+  return {
+    from:{name:'YUANEN',address:config.auth.user},to:config.to,replyTo:{name:data.name,address:data.email},
+    subject:`[YUANEN enquiry] ${data.bag} · ${reference}`,
+    text:`New website enquiry\nReference: ${reference}\n\n${Object.entries(data).map(([key,value])=>key+': '+value).join('\n\n')}\n\nReference image: ${photo?'In private inbox':'None'}\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`
+  }
+}
+
 // These bounds protect a warm function instance. They are not a distributed quota.
 // No contact data is stored: only salted digests, counts and delivery references.
-export function createEnquiryHandler({ env = process.env, createTransport = nodemailer.createTransport, now = Date.now } = {}) {
+export function createEnquiryHandler({ env = process.env, createTransport = nodemailer.createTransport, store, now = Date.now } = {}) {
   const attempts = new Map(), delivered = new Map(), pending = new Set()
   const salt = randomUUID()
   const digest = value => createHash('sha256').update(salt + value).digest('hex')
@@ -59,6 +67,7 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
       if (req.body !== undefined) {
         const raw = typeof req.body === 'string' || Buffer.isBuffer(req.body) ? req.body.toString() : JSON.stringify(req.body)
         if (Buffer.byteLength(raw) > maxBytes) return reply(413, { error: 'too_large' })
+        if(raw.length>24000&&!raw.includes('"image"'))return reply(413,{error:'too_large'})
         body = JSON.parse(raw)
       } else {
         const chunks = []; let bytes = 0
@@ -70,16 +79,19 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
         body = JSON.parse(Buffer.concat(chunks).toString('utf8'))
       }
     } catch { return reply(400, { error: 'invalid_json' }) }
+    const image=body?.image??''
+    if(typeof image!=='string' || image.length>2796204 || (image&&!store))return reply(422,{error:'invalid_image'})
+    if(Buffer.byteLength(JSON.stringify(body??{}))-image.length>24000)return reply(413,{error:'too_large'})
     const data = validate(body)
     if (!data) return reply(400, { error: 'invalid_fields' })
     const config = smtpConfig(env)
-    if (!config) return reply(503, { error: 'mail_unavailable' })
+    if (!config && !store) return reply(503, { error: 'mail_unavailable' })
     const time = now()
     for (const [key, item] of attempts) if (item.until <= time) attempts.delete(key)
     for (const [key, item] of delivered) if (item.until <= time) delivered.delete(key)
-    const fingerprint = digest(JSON.stringify(data))
+    const fingerprint = digest(JSON.stringify(data)+image)
     const previous = delivered.get(fingerprint)
-    if (previous) return reply(200, { ok: true, reference: previous.reference })
+    if (previous) return reply(200, previous.result)
     if (pending.has(fingerprint)) { res.setHeader('Retry-After', '15'); return reply(409, { error: 'already_sending' }) }
     const ip = req.headers['x-vercel-forwarded-for'] || req.socket?.remoteAddress || 'unknown'
     const keys = [digest(String(ip)), digest(data.email.toLowerCase())]
@@ -92,22 +104,38 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
     }
     pending.add(fingerprint)
     const reference = `YE-${randomUUID()}`
-    let transport
+    let transport, saved=false
+    const done=async mail=>{
+      if(saved){
+        try{await store({action:'result',id:reference,attempt:1,mail})}catch{console.error('status_unconfirmed',reference)}
+      }
+      const result={ok:true,reference,saved,mail}
+      delivered.set(fingerprint,{result,until:time+600000})
+      return reply(200,result)
+    }
     try {
-      const { to, ...options } = config
-      transport = createTransport(options)
-      const info = await transport.sendMail({
-        from: { name: 'YUANEN', address: config.auth.user },
-        to, replyTo: { name: data.name, address: data.email },
-        subject: `[YUANEN enquiry] ${data.bag} · ${reference}`,
-        text: `New website enquiry\nReference: ${reference}\n\n${Object.entries(data).map(([key, value]) => `${key}: ${value}`).join('\n\n')}\n\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`,
-      })
+      if(store){
+        data.source=['direct','internal','google','bing','baidu','ai','social','other','domestic','campaign'].includes(body.source)?body.source:'unknown'
+        try{
+          const receipt=await store({action:'save',id:reference,data,image})
+          if(receipt.duplicate)return reply(200,{ok:true,reference:receipt.id,saved:true,mail:'duplicate'})
+          saved=true
+        }catch(e){
+          if(e.status===422)return reply(422,{error:'invalid_image'})
+          console.error('enquiry_store_unconfirmed',reference)
+          if(image)return reply(503,{error:'storage_unavailable'})
+        }
+      }
+      if(!config){if(saved)return await done('failed');return reply(503,{error:'mail_unavailable'})}
+      const { to,...options }=config
+      transport=createTransport(options)
+      const info=await transport.sendMail(notification(config,data,reference,Boolean(image)))
       if (!info.accepted?.some(address => String(address).toLowerCase() === to.toLowerCase()) || info.rejected?.length) throw new Error('recipient_rejected')
-      delivered.set(fingerprint, { reference, until: time + 600000 })
-      return reply(200, { ok: true, reference })
+      return await done('accepted')
     } catch {
       // Never log the form, SMTP response, credentials or customer address.
       console.error('enquiry_mail_failed', reference)
+      if(saved)return await done('failed')
       return reply(502, { error: 'mail_failed', reference })
     } finally { pending.delete(fingerprint); transport?.close() }
   }

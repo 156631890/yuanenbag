@@ -92,21 +92,44 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       details.reportValidity()
       return
     }
-    const payload={...Object.fromEntries(data.entries()),lang,consent:data.get('consent')==='on'}
+    const file=data.get('image')
+    data.delete('image')
+    const source=(window as Window & {yeSource?:()=>string}).yeSource?.()||'unknown'
+    const payload={...Object.fromEntries(data.entries()),lang,source,consent:data.get('consent')==='on',image:''}
     inFlight.current=true;setSending(true);setError('')
     const controller=new AbortController()
     const timeout=setTimeout(()=>controller.abort(),65000)
     try {
+      if(file instanceof File && file.size){
+        const invalid=t('Please use a JPG, PNG or WebP up to 2 MB and 12 MP, with no side over 5000 px.','请选择 2 MB 以内的 JPG、PNG 或 WebP，最多 1200 万像素，长边不超过 5000 像素。','Use JPG, PNG o WebP de hasta 2 MB y 12 MP, con un máximo de 5000 px por lado.')
+        if(file.size>2097152||!['image/jpeg','image/png','image/webp'].includes(file.type)){setError(invalid);return}
+        try{
+          const bitmap=await createImageBitmap(file)
+          const ok=bitmap.width*bitmap.height<=12000000&&Math.max(bitmap.width,bitmap.height)<=5000
+          bitmap.close()
+          if(!ok){setError(invalid);return}
+          payload.image=await new Promise<string>((resolve,reject)=>{
+            const reader=new FileReader()
+            reader.onerror=()=>reject()
+            reader.onload=()=>resolve(String(reader.result).split(',')[1])
+            reader.readAsDataURL(file)
+          })
+        }catch{setError(invalid);return}
+      }
       const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
       const result=await response.json().catch(()=>null)
       if(!response.ok||result?.ok!==true||typeof result.reference!=='string') {
+        if(payload.image && [413,422,503].includes(response.status)){
+          setError(t('Image submission was not confirmed. Try a smaller picture or remove it and send it by email.','图片提交未确认。请缩小图片，或移除图片后改用邮件补充。','No se confirmó la imagen. Pruebe una más pequeña o retírela y envíela por correo.'))
+          return
+        }
         setError(response.status===429
           ?t('Too many attempts. Please wait 10 minutes or contact us directly below.','提交次数较多，请等候 10 分钟，或通过下方邮箱、WhatsApp 联系我们。','Demasiados intentos. Espere 10 minutos o contáctenos directamente abajo.')
           :t('Your enquiry could not be confirmed as sent. Your details are still here. Please contact us by email or WhatsApp below.','未能确认询盘发送成功，填写内容已保留。请通过下方邮箱或 WhatsApp 联系我们。','No se pudo confirmar el envío. Sus datos se conservan. Contáctenos por correo o WhatsApp abajo.'))
         return
       }
       setSent(result.reference)
-      trackEnquiry('enquiry_sent')
+      if(result.mail==='accepted')trackEnquiry('enquiry_sent')
     } catch {
       setError(t('The connection was interrupted. Delivery is unconfirmed; your details are still here. Contact us below before resending to avoid duplicates.','连接中断，暂时无法确认发送结果，填写内容已保留。请先通过下方联系方式核实，避免重复提交。','La conexión se interrumpió y el envío no está confirmado. Sus datos se conservan. Contáctenos antes de reenviar para evitar duplicados.'))
     } finally {
@@ -150,15 +173,20 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       {!isMaterialProduct&&!foilHint&&<div className="field-row"><label>{dimensionLabel}<input name="dimensions" maxLength={100} placeholder={dimensionExample}/></label></div>}
       </details>
       <label>{t('Project details (min. 10 characters) *','详细需求（至少 10 个字）*','Detalles (mín. 10 caracteres) *')}<textarea onInput={e=>e.currentTarget.setCustomValidity('')} name="details" rows={5} required minLength={10} maxLength={3000} placeholder={isContainer?t('Container type, internal L × W × H and units, permitted fixing points, door opening, loading layout and floor requirements. Leave unknown values blank.','箱型、箱内净长 × 净宽 × 净高及单位、允许使用的固定点、门口净空、装载图与底部要求。未知项可留空。','Tipo, L × W × H interiores y unidades, fijaciones permitidas, entrada, carga y suelo. Deje datos desconocidos en blanco.'):isNonwoven?t('Tell us what you pack, your printing requirements and target arrival date. If size or colour is undecided, ask us to recommend options.','说明内装物、印刷需求与期望收货日期。尺寸或颜色尚未确定时，可以请我们推荐。','Indique contenido, impresión y fecha de llegada deseada. Si no sabe la medida o el color, solicite una recomendación.'):isTrolley?t('Trolley model, lower anchor position, wheel/ground clearance, bag internal W × D × H with units, packed weight and artwork. Unknown measurements can remain blank.','车型、下部固定位置、轮子及地面间隙、袋体内部宽 × 深 × 高与单位、装载重量和印刷。未知尺寸可留空。','Modelo, fijación inferior, espacio de ruedas/suelo, ancho × fondo × alto interiores con unidades, peso y diseño. Puede dejar medidas desconocidas en blanco.'):isWine?t('Bottle types, bottle count, measured size, total filled weight, artwork and route. Leave unmeasured sizes blank.','瓶型、装瓶数量、实测尺寸、装满后的总重量、印刷与路线。尚未测量的尺寸可留空。','Tipos de botella, cantidad, medidas, peso total, diseño y ruta. Deje en blanco las medidas desconocidas.'):isDrum?t('Drum model, bung positions, cap removal clearance, laminate, quantity and destination.','桶型、桶塞位置、取盖空间、复合材料、数量及目的地。','Modelo de bidón, tapones, espacio para retirar la tapa, laminado, cantidad y destino.'):isIBC?t('IBC model, external envelope, cap and valve positions, connection clearance, laminate, quantity and destination.','吨桶型号、外廓、桶盖与阀门位置、接头余量、复合材料、数量及目的地。','Modelo IBC, contorno, tapa y válvula, espacio de conexiones, laminado, cantidad y destino.'):isCage?t('Cage model, external envelope, front access, wheel and brake clearance, laminate, quantity and destination.','笼车型号、外廓、前帘开口、脚轮与刹车余量、复合材料、数量及目的地。','Modelo, contorno exterior, acceso frontal, espacio de ruedas y frenos, laminado, cantidad y destino.'):isBubbleRoll?t('Rolls or sheets, quantity unit, facing and bubble construction, dimensions, core, destination and target date.','整卷或裁片、数量单位、面层与气泡结构、尺寸、纸芯、目的地与目标日期。','Rollos o láminas, unidad, cara y burbujas, medidas, núcleo, destino y fecha.'):isRoll?t('Rolls or cut sheets, quantity unit, facing and foam requirements, dimensions, core, destination and target date.','整卷或裁片、数量单位、面层及泡棉要求、尺寸、纸芯、目的地与目标日期。','Rollos o láminas, unidad, cara reflectante, espuma, medidas, núcleo, destino y fecha.'):isPallet?t('Goods, route and exposure time, ambient conditions, open-bottom fit, material preferences, sample or production quantity and target date. Unknown details can be discussed.','货物类别、路线与暴露时间、环境条件、开放底部适配、材料要求、样品或批量需求及目标日期。未知信息可沟通确认。','Mercancía, ruta, tiempo de exposición, ambiente, base abierta, material, muestras o producción y fecha. Los datos pendientes pueden acordarse.'):t('Materials, printing, intended use, target delivery date and any testing requirements…','材质、印刷、用途、目标交期及测试要求……')}/></label>
+      <label style={{minWidth:0}}>{t('Reference photo, dimensions or design preview (optional)','参考照片、尺寸图或设计预览（选填）','Foto, medidas o vista previa del diseño (opcional)')}
+        <input style={{maxWidth:'100%',width:'100%',minWidth:0}} type="file" name="image" accept="image/jpeg,image/png,image/webp"/>
+        <small>{t('One JPG, PNG or WebP, up to 2 MB. No confidential files or IDs. Stored in China for quotation and follow-up.','限 1 张 JPG、PNG 或 WebP，2 MB 以内。请勿上传证件或机密文件。资料保存在中国，用于报价与跟进。','Un JPG, PNG o WebP de hasta 2 MB. No adjunte documentos de identidad ni archivos confidenciales. Se guarda en China para cotizar y dar seguimiento.')}</small>
+        <button type="button" style={{alignSelf:'start',textDecoration:'underline',padding:'6px 0'}} onClick={()=>{const field=form.current?.querySelector<HTMLInputElement>('input[type=file]');if(field)field.value='';setError('')}}>{t('Remove image','移除图片','Quitar imagen')}</button>
+      </label>
       <label className="check-field"><input name="consent" type="checkbox" required/><span>{t('I have read the ','我已阅读')}<a href={href('/privacy/',lang)} target="_blank" rel="noreferrer">{t('privacy information','隐私说明')}</a>{t(' and agree to be contacted about this enquiry.','，并同意就本次询价接收联系。',' y acepto que me contacten sobre esta consulta.')}</span></label>
       <div className="button-row"><button className="button primary" type="submit" disabled={sending||Boolean(sent)}>{sending?t('Sending…','正在发送…','Enviando…'):sent?t('Enquiry sent','已提交询盘','Consulta enviada'):t('Send enquiry','发送询盘','Enviar consulta')}<ArrowUpRight size={18}/></button><button className="button outline" type="button" onClick={prepare} disabled={sending}>{t('Preview / download brief','预览 / 下载需求单','Ver / descargar consulta')}</button></div>
       </fieldset>
       <div ref={status} tabIndex={-1} role={error?'alert':'status'} aria-live="polite" className="enquiry-status">
-        {sent&&<><strong>{t('Thank you. Our mail server has accepted your enquiry.','感谢您，邮件服务器已接收本次询盘。','Gracias. Nuestro servidor de correo ha aceptado su consulta.')}</strong><p>{t('Our team will reply to your email after reviewing the requirements. Keep this reference for follow-up:','我们将核对需求后回复您的邮箱。请保留此编号以便查询：','Nuestro equipo revisará los requisitos y responderá a su correo. Guarde esta referencia:')} <span style={{overflowWrap:'anywhere'}}>{sent}</span></p>{brand.email&&<a className="button outline" href={'mailto:'+brand.email+'?subject='+encodeURIComponent(sent+' | '+(selectedBag?.name[lang]||'YUANEN'))} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Follow up by email','凭编号补充资料','Enviar más información')}</a>}</>}
+        {sent&&<><strong>{t('Thank you. We have received your enquiry.','已收到您的需求，请保留咨询编号。','Gracias. Hemos recibido su consulta.')}</strong><p>{t('Our team will reply to your email after reviewing the requirements. Keep this reference for follow-up:','我们将核对需求后回复您的邮箱。请保留此编号以便查询：','Nuestro equipo revisará los requisitos y responderá a su correo. Guarde esta referencia:')} <span style={{overflowWrap:'anywhere'}}>{sent}</span></p>{brand.email&&<a className="button outline" href={'mailto:'+brand.email+'?subject='+encodeURIComponent(sent+' | '+(selectedBag?.name[lang]||'YUANEN'))} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Follow up by email','凭编号补充资料','Enviar más información')}</a>}</>}
         {error&&<p>{error}</p>}
         {error&&<div className="button-row"><a className="button outline" href={emailLink} onClick={()=>trackEnquiry('enquiry_email_open')}><Mail size={18}/>{brand.email}</a><a className="button outline" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></div>}
       </div>
-      <p className="form-note">{t('Your requirements are sent to our team by email. Prices, specifications and delivery dates require written confirmation.','需求将通过邮件提交给我们。价格、规格及交期以书面确认为准。','Sus requisitos se envían a nuestro equipo por correo. Precios, especificaciones y plazos requieren confirmación por escrito.')}</p>
+      <p className="form-note">{t('Prices, specifications and delivery dates require written confirmation.','价格、规格及交期以书面确认为准。','Precios, especificaciones y plazos requieren confirmación por escrito.')}</p>
     </form>
     <aside className="enquiry-contact"><div className="contact-facts"><p>{officeLabel[lang]}<strong>{officeAddress[lang]}</strong></p><p>{hoursLabel[lang]}<strong>{officeHours[lang]}</strong></p><p>{t('COMPANY','企业')}<strong>{lang === 'en' ? 'Wenzhou Yuanen Crafts Co., Ltd.' : brand.chineseName}</strong></p><p>{t('Telephone','联系电话','Teléfono')}{brand.phones.map(phone=><a key={phone} href={`tel:${phone.replace(/\s/g,'')}`}>{phone}</a>)}</p>{brand.email&&<p>{t('Email','邮箱')}<a href={emailLink} onClick={()=>trackEnquiry('enquiry_email_open')}>{brand.email}</a></p>}{brand.whatsapp&&<p>WHATSAPP<a href={whatsappUrl} target="_blank" rel="noreferrer">{brand.whatsapp}</a></p>}</div><p className="small muted">{t('Send your requirements directly to our team. You can also download a copy for your records.','填写需求后可直接提交给我们，也可下载需求单留存。','Envíe sus requisitos directamente a nuestro equipo o descargue una copia.')}</p></aside>
     <dialog ref={dialog} className="brief-dialog" onClose={()=>setBrief('')} aria-labelledby="brief-title"><button className="icon-button close-dialog" onClick={()=>dialog.current?.close()} aria-label={t('Close','关闭')}><X/></button><div className="success-icon"><Check/></div><h2 id="brief-title">{t('Your brief is ready.','需求单已生成。')}</h2><p>{sent?t('Save a copy of your submitted enquiry.','保存已提交询盘的副本。','Guarde una copia de la consulta enviada.'):t('Review and save your draft. It has not been sent.','请核对并保存草稿。需求单尚未发送。')}</p><textarea aria-label={t('Enquiry draft','询价草稿')} value={brief} readOnly rows={13}/><div className="button-row"><button className="button primary" onClick={download}><Download size={18}/>{t('Download brief','下载需求单')}</button>{brand.email&&<a className="button outline" onClick={()=>trackEnquiry('enquiry_email_open')} href={`mailto:${brand.email}?subject=${encodeURIComponent(isContainer?t('Container liner enquiry — YUANEN','集装箱保温内衬询价 — 远恩','Consulta de revestimiento térmico — YUANEN'):isTrolley?t('Shopping trolley bag enquiry — YUANEN','购物拉车外挂保温袋询价 — 远恩','Consulta de bolsa para carro — YUANEN'):isWine?t('Wine bag enquiry — YUANEN','分隔式酒瓶保温袋询价 — 远恩','Consulta de bolsa térmica para vino — YUANEN'):isDrum?t('Drum cover enquiry — YUANEN','工业圆桶保温罩询价 — 远恩','Consulta de funda para bidón — YUANEN'):isIBC?t('IBC cover enquiry — YUANEN','吨桶保温罩询价 — 远恩','Consulta de funda IBC — YUANEN'):isCage?t('Roll cage cover enquiry — YUANEN','笼车保温罩询价 — 远恩','Consulta de funda para carro — YUANEN'):isPallet?t('Pallet cover enquiry — YUANEN','托盘保温罩询价 — 远恩','Consulta de funda para palé — YUANEN'):t('Custom bag enquiry — YUANEN','包装袋定制询价 — 远恩'))}&body=${encodeURIComponent(brief)}`}><Mail size={18}/>{t('Open email app','打开邮件应用')}</a>}</div></dialog>

@@ -13,6 +13,28 @@
   </head>
   <body>
     <div id="root"><!--app-html--></div>
+    <script>
+      // Keep a coarse channel only after consent. Never persist a URL or a search term.
+      (() => {
+        function channel() {
+          try {
+            const key='ye-channel'
+            if(!['granted','ads-granted'].includes(localStorage.getItem('yuanen-measurement-choice-v2'))){sessionStorage.removeItem(key);return 'unknown'}
+            const host=document.referrer?new URL(document.referrer).hostname:''
+            const q=new URLSearchParams(location.search)
+            const prior=JSON.parse(sessionStorage.getItem(key)||'null')
+            const from=domain=>host===domain||host.endsWith('.'+domain)
+            const tags={google:['google.com','google.co.uk','google.es','google.com.hk'],bing:['bing.com'],baidu:['baidu.com'],domestic:['yuanenbag.cn'],ai:['chatgpt.com','perplexity.ai','deepseek.com','claude.ai','gemini.google.com'],social:['linkedin.com','facebook.com','instagram.com']}
+            const value=q.has('utm_campaign')?'campaign':host===location.hostname?(prior&&Date.now()-prior.at<1800000?prior.value:'internal'):!host?'direct':Object.keys(tags).reverse().find(k=>tags[k].some(from))||'other'
+            sessionStorage.setItem(key,JSON.stringify({value,at:Date.now()}))
+            return value
+          } catch {return 'unknown'}
+        }
+        window.yeSource=channel
+        channel()
+        addEventListener('pagehide',channel)
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
