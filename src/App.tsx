@@ -29,42 +29,10 @@ function Logo({lang}:{lang:Lang}) {
     <img className="brand-logo" src={`${import.meta.env.BASE_URL}${brand.logo.file}`} alt={tx('YUANEN logo','远恩 YUANEN 品牌标志','Logotipo de YUANEN')[lang]} loading="eager" {...responsiveImage(brand.logo.file,'(max-width:360px) 146px, (max-width:650px) 168px, 216px')} />
   </a>
 }
-// Only cross-link styles confirmed in both catalogues. Other products use the domestic homepage.
-const domesticStyles = new Set([
-  'coffee-insulated-cooler-bags',
-  'compact-insulated-lunch-bags',
-  'double-film-self-absorbing-ice-packs',
-  'foil-insulated-box-liners',
-  'gold-trim-insulated-cake-bags',
-  'gusseted-foil-cake-bags',
-  'gusseted-self-seal-foil-bags',
-  'hand-finished-gusseted-foil-bags',
-  'iridescent-blue-insulated-cooler-bags',
-  'iridescent-orange-insulated-cooler-bags',
-  'iridescent-pink-insulated-cooler-bags',
-  'lake-blue-insulated-cooler-bags',
-  'machine-formed-gusseted-foil-bags',
-  'open-top-foil-bags',
-  'pink-insulated-cooler-bags',
-  'red-insulated-cooler-bags',
-  'segmented-ice-sheets',
-  'self-absorbing-ice-packs',
-  'self-adhesive-foil-bags',
-  'self-seal-non-woven-bakery-bags',
-  'self-seal-non-woven-cake-bags',
-  'self-seal-non-woven-delivery-bags',
-  'self-seal-non-woven-food-service-bags',
-  'self-seal-non-woven-milk-tea-bags',
-  'side-absorbing-ice-packs',
-  'square-zipper-cake-cooler',
-  'upright-grocery-cooler',
-  'water-fill-ice-packs',
-  'wide-base-meal-cooler',
-  'yellow-insulated-cooler-bags',
-])
 function Header({lang,path,enquiryBag}:{lang:Lang;path:string;enquiryBag:string}) {
-  const style = path.match(/^[/]products[/]([^/]+)[/]$/)?.[1]
-  const localProduct = style && domesticStyles.has(style) ? brand.domesticSite + 'product/' + style + '/' : ''
+  // Only these two catalogues have verified domestic equivalents (24 + 6 styles).
+  const style = lang==='zh' && bags.find(b=>path==='/products/'+b.slug+'/')
+  const localProduct = style && (style.collection==='yuanen-2026' || style.collection==='yuanen-photos-2026') && brand.domesticSite+'product/'+style.slug+'/'
   const languageQuery=path==='/contact/'&&bags.some(item=>item.slug===enquiryBag)
     ? `?${new URLSearchParams({bag:enquiryBag})}` : ''
   const [open,setOpen]=useState(false)
