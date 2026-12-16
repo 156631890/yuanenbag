@@ -1,9 +1,9 @@
 import type { Text } from './data'
 export const collectionContent:Record<string,{answer:Text;checks:Text[]}> = {
- 'insulation-rolls-sheets':{answer:{en:'Choose rolls for variable cutting lengths and sheets for agreed repeated dimensions. Confirm the actual laminate and conversion method with a sample before ordering.',zh:'变长裁切可评估整卷供货，重复尺寸可评估裁片；订购前用样品确认实际复合结构与加工方式。',es:'Elija rollos para longitudes variables y láminas para medidas repetidas. Confirme laminado y método con una muestra.'},checks:[{en:'State width, length, thickness and units; distinguish rolls from sheets.',zh:'注明宽度、长度、厚度及单位，数量区分卷或片。',es:'Indique ancho, largo, espesor y unidades; distinga rollos de láminas.'},{en:'Agree core, tolerances, splices and protective packing.',zh:'约定纸芯、公差、接头及保护包装。',es:'Acuerde núcleo, tolerancias, empalmes y protección.'},{en:'Validate the complete package for the intended route and contents.',zh:'按货物与实际路线验证完整包装。',es:'Valide el embalaje completo para la ruta y contenido.'}]},
+ 'insulation-rolls-sheets':{answer:{en:'If you cut several liner sizes on one bench, order a roll wide enough for your largest blank. For a single carton size, try a cut sheet. Fold it into the box and check that the lid still sits flat.',zh:'变长裁切可评估整卷供货，重复尺寸可评估裁片；订购前用样品确认实际复合结构与加工方式。',es:'Elija rollos para longitudes variables y láminas para medidas repetidas. Confirme laminado y método con una muestra.'},checks:[{en:'State width, length, thickness and units; distinguish rolls from sheets.',zh:'注明宽度、长度、厚度及单位，数量区分卷或片。',es:'Indique ancho, largo, espesor y unidades; distinga rollos de láminas.'},{en:'Agree core, tolerances, splices and protective packing.',zh:'约定纸芯、公差、接头及保护包装。',es:'Acuerde núcleo, tolerancias, empalmes y protección.'},{en:'Validate the complete package for the intended route and contents.',zh:'按货物与实际路线验证完整包装。',es:'Valide el embalaje completo para la ruta y contenido.'}]},
   "foil-insulated-packaging": {
     "answer": {
-      "en": "Choose the format around the filled container and the packing workflow. Flat self-seal pouches close with an adhesive flap; gusseted bags add depth for boxes; open-top bags need a separately agreed closure. A box liner fits inside an outer shipping container, which is specified separately.",
+      "en": "For a flat pack, allow enough film above the contents to fold the adhesive flap onto a smooth surface. A deep tray may need a gusset to keep its base level. For an open-top bag, agree how your team will close it.",
       "zh": "按装好后的容器和打包流程选袋型：平面自粘袋用胶条翻盖封口；立体袋为餐盒增加底部空间；平口袋需要另行约定封口方式；箱内衬放入外运输容器使用，外箱需单独确认。",
       "es": "Elija según el envase lleno y el proceso de embalaje. Las bolsas planas autoadhesivas cierran con solapa; las de base ofrecen profundidad; las abiertas necesitan un cierre acordado. El revestimiento va dentro de un contenedor exterior que se especifica por separado."
     },
@@ -27,7 +27,7 @@ export const collectionContent:Record<string,{answer:Text;checks:Text[]}> = {
   },
   "insulated-takeaway-totes": {
     "answer": {
-      "en": "An open-top paper tote suits a different packing workflow from a self-seal non-woven tote. Compare container clearance, base support, closure and handle attachment. A reflective lining does not establish a temperature rating or direct food-contact suitability.",
+      "en": "A paper tote gives counter staff quick access to add a drink or receipt. For a sealed handoff to a courier, try a non-woven bag with an adhesive flap. Check the fit with the lid clipped on. A reflective lining alone gives no temperature guarantee or assurance of suitability for direct food contact.",
       "zh": "敞口纸基手提袋与自粘封口无纺布手提袋对应不同打包流程。选型时比较容器净空、底部支撑、封口及提手连接；不能仅凭反射内层认定保温时长或直接食品接触适用性。",
       "es": "Una bolsa de papel abierta requiere un proceso distinto al de una bolsa autoadhesiva no tejida. Compare espacio, apoyo de base, cierre y fijación de asas. Un forro reflectante no determina rendimiento térmico ni aptitud para contacto alimentario."
     },
@@ -51,7 +51,7 @@ export const collectionContent:Record<string,{answer:Text;checks:Text[]}> = {
   },
   "custom-cooler-bags": {
     "answer": {
-      "en": "Choose the carrier around the item your team loads and lifts out at each stop. Measure it with the lid, packaging and any coolant in place.",
+      "en": "For deliveries with several stops, check that the next order slides out without tipping the others. For a printed cooler that goes home with the customer, load a sample and see where the handles fall across the logo.",
       "zh": "先看装好后的食品形状：蛋糕盒需要足够的开口和底部空间；餐盒可采用宽底横向排布；直立商超包装需确认高度和冰源空间。在确定印刷与大货数量前，先核对装载样品。",
       "es": "Empiece por la forma del alimento embalado. Las cajas de tartas requieren abertura y base adecuadas; las comidas pueden necesitar una base ancha; las compras verticales requieren altura y espacio para refrigerante. Revise una muestra cargada antes de definir impresión y cantidad."
     },
@@ -75,7 +75,7 @@ export const collectionContent:Record<string,{answer:Text;checks:Text[]}> = {
   },
   "insulated-box-liners-pallet-covers": {
     "answer": {
-      "en": "Choose a box liner for the inside of a separately specified outer container. Choose a pallet hood for the top and sides of a stable pallet load. The open-bottom hood is not a lifting device or load restraint. For a wheeled roll cage, choose a front-opening cage cover with wheel and brake clearance. For an IBC cover, measure the cage and locate the top cap and lower valve. For a round drum cover, measure outside diameter and height, then check room to lift the circular cap. None replaces required refrigerated storage or transport.",
+      "en": "A liner fits inside a separate shipping carton. A thermal pallet cover slips over a wrapped load. For a roll cage, check the door, wheels and brakes. On drums and IBCs, mark where staff need access to the cap or valve. A cover cannot secure a load or replace required refrigeration.",
       "zh": "箱内衬适配另行确认的外运输容器内部；托盘罩覆盖稳定整托货堆的顶部与四侧。开放底部的罩体不是起吊或货物固定工具，带轮笼车采用前帘开合的笼车罩，并预留脚轮和刹车间隙。IBC 吨桶罩按框架外廓选配，分别核对顶部加注口和底部出液阀。工业圆桶罩按最大外径和总高选配，并预留圆顶盖取盖空间。各类产品均不能替代必要的冷藏储运。",
       "es": "El revestimiento se adapta al interior de un contenedor exterior acordado por separado. La funda cubre la parte superior y los lados de una carga estable. La base abierta no permite elevar ni sujetar la mercancía. Para carros con ruedas, elija una funda frontal que deje libres ruedas y frenos. Para una funda IBC, mida el bastidor y ubique tapa y válvula inferior. Para bidones redondos, mida diámetro y altura y deje espacio para retirar la tapa circular. Ninguno sustituye la refrigeración necesaria."
     },
@@ -99,7 +99,7 @@ export const collectionContent:Record<string,{answer:Text;checks:Text[]}> = {
   },
   "ice-packs-for-shipping": {
     "answer": {
-      "en": "Water-fill packs need filling and inlet closure; self-absorbing formats need the specified soaking and draining procedure; segmented sheets arrange separate coolant cells around the contents. All formats need preparation and shipment testing matched to the selected sample. None establishes a universal shipping duration.",
+      "en": "Water-fill packs suit a bench with a filling point and room to check each closure. Absorbent packs need space to soak and drain. Try segmented sheets around an uneven load. Test the full carton over your route before setting a delivery window.",
       "zh": "注水袋需完成灌装与进水口封闭，自吸袋需按对应说明吸水和沥水，分格冰片可把独立蓄冷单元布置在内装物周围。各款都需按确认样品准备并做运输测试，不能统一承诺保冷时长。",
       "es": "Los acumuladores rellenables requieren llenado y cierre; los autoabsorbentes, absorción y escurrido indicados; las láminas distribuyen celdas alrededor del contenido. Todos requieren preparación y ensayos del envío según la muestra. Ninguno garantiza una duración universal."
     },
