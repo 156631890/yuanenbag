@@ -138,3 +138,20 @@ body .footer-top a:hover{text-decoration:underline;text-underline-offset:4px}
 html:lang(zh) body main :is(h1,h2,h3){letter-spacing:0;line-height:1.32;font-weight:600}
 body .factory-heading .eyebrow,body .factory-hero-label,body .application-mark,body .factory-story .eyebrow{display:none}body .factory-heading .lead{line-height:1.6}body .factory-hero img{border-radius:0}
 @media(min-width:961px) and (hover:hover){.ye-ranges:not([data-interactive]):hover #ye-list[hidden]{display:block}}
+
+/* Product samples and workshop photography */
+body .collection-showcase .collection-tile .collection-image.studio-line img.product-reference{object-fit:cover;object-position:center 55%}
+body .collection-showcase .collection-tile .collection-image{background:#f6f6f4}
+body .gallery-status{gap:12px;align-items:center;line-height:1.45}
+.gallery-status span:last-child{white-space:nowrap}
+.reel-study{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-block:12px 46px}
+.reel-study figure{margin:0}
+.reel-study img{display:block;aspect-ratio:1.6;width:100%;height:auto;object-fit:cover}
+.reel-study figcaption{margin-top:12px;font-size:16px;line-height:1.55;color:#354753}
+@media(max-width:730px){.reel-study{grid-template-columns:1fr;padding-bottom:24px}.reel-study figcaption{font-size:15px}}
+@media(max-width:760px){body .collection-showcase .collection-tile .collection-image.studio-line img.product-reference{object-fit:contain}}
+
+body .product-page .gallery-main .gallery-enlarge{top:12px;right:12px;bottom:auto;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;gap:0;justify-content:center;font-size:0;background:#fff;color:#143a57}
+body .gallery-main img[src*="studio13/"]{background:#f6f6f4}
+body .bag-visual:has(img[src*="studio13/"]){background:#f6f6f4}
+body .product-page .gallery-main img[src*="studio13/"]{mix-blend-mode:normal}

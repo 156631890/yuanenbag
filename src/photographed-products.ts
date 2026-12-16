@@ -76,8 +76,13 @@ const createNonwovenDelivery = (slug:string, enName:string, zhName:string, esNam
   slug, collection:'yuanen-2026', catalogPage:10,
   name:t(`${enName} self-seal non-woven insulated bags`,`自粘封口无纺布保温${zhName}`,`Bolsas térmicas no tejidas para ${nonwovenSpanishUse[esName]||esName} con cierre adhesivo`),
   seoTitle:t(`${enName} Self-Seal Non-Woven Insulated Bags | YUANEN`,`自粘封口无纺布保温${zhName} | 远恩`,`Bolsas térmicas no tejidas para ${nonwovenSpanishUse[esName]||esName} | YUANEN`),
-  short:t(`${enName} self-seal insulated bags`,`自粘封口无纺布保温${zhName}`,`Bolsas térmicas para ${nonwovenSpanishUse[esName]||esName}`),
-  intro:t(`Self-seal non-woven insulated bags for ${enName.toLowerCase()}, with bonded handles and a gusseted shape for takeaway packaging. Confirm the loaded fit, material layers and artwork before ordering.`,`自粘封口无纺布保温${zhName}，搭配热压提手与立体侧褶结构，适合餐饮包装。下单前请确认装载空间、材料层结构与图稿。`,`Bolsas térmicas no tejidas con cierre adhesivo para ${nonwovenSpanishUse[esName]||esName}, asas termoselladas y fuelle lateral. Confirme ajuste, capas y diseño antes de pedir.`),
+  short:t(`Self-seal bags for ${esName}`,`自粘封口无纺布保温${zhName}`,`Bolsas térmicas para ${nonwovenSpanishUse[esName]||esName}`),
+  intro:t(({
+    'cakes':'Measure the cake box at its widest point, including the lid. The base should sit flat and the flap should close without pressing on the box.',
+    'milk tea':'Measure the loaded cup tray and the height of the tallest lid. Leave room above the cups for the adhesive flap to close.',
+    'bakery':'Use the largest pastry box you sell to check the base width. Try lifting the sample by both handles to check that the box stays level.',
+    'food service':'Stack the containers as you would for delivery. Measure the widest lid and the full stack height, including any sauces packed on top.'
+  } as Record<string,string>)[esName],`自粘封口无纺布保温${zhName}，搭配热压提手与立体侧褶结构，适合餐饮包装。下单前请确认装载空间、材料层结构与图稿。`,`Bolsas térmicas no tejidas con cierre adhesivo para ${nonwovenSpanishUse[esName]||esName}, asas termoselladas y fuelle lateral. Confirme ajuste, capas y diseño antes de pedir.`),
   material:t('Laminated non-woven exterior, insulation, lining, self-seal flap and bonded handles','覆膜无纺布外层、隔热层、内衬、自粘封口与热压提手','Exterior no tejido laminado, aislamiento, forro, solapa adhesiva y asas termoselladas'),
   use:t(`${enName} delivery · Takeaway · Branded packaging`,`${zhName}配送 · 外卖 · 品牌包装`,`Reparto de ${nonwovenSpanishUse[esName]||esName} · Comida para llevar · Embalaje de marca`),
   group:'delivery',type:'cooler',category:'non-woven',color:'#d8d1bd',styles:['handle','ultrasonic'],uses:['thermal','promotion'],
@@ -87,8 +92,8 @@ const createNonwovenDelivery = (slug:string, enName:string, zhName:string, esNam
     t('Review the handle attachment, self-seal closure, lining and print area on a physical sample.','以实物样品核对提手连接、自粘封口、内衬与印刷区域。','Revise asas, cierre adhesivo, forro y área de impresión con una muestra física.'),
     t('Confirm MOQ, sample cost, artwork and lead time in the written quotation.','在书面报价中确认起订量、样品费用、图稿与交期。','Confirme mínimo, muestra, diseño y plazo en la cotización escrita.'),
   ],
-  question:t(`How do I order ${nonwovenSpanishUse[esName]||esName} self-seal insulated bags?`,`如何采购自粘封口无纺布保温${zhName}？`,`¿Cómo pedir bolsas térmicas para ${nonwovenSpanishUse[esName]||esName}?`),
-  answer:t('Send the packed product dimensions, quantity, preferred colour and artwork. Confirm the final size, structure and production terms with a sample and written quotation.','请提供装载产品尺寸、数量、目标颜色与图稿，并通过样品和书面报价确认最终尺寸、结构与生产条件。','Envíe medidas, cantidad, color y diseño. Confirme tamaño, estructura y condiciones con una muestra y cotización escrita.'),
+  question:t(`What measurements do you need for ${esName} bags?`,`如何采购自粘封口无纺布保温${zhName}？`,`¿Cómo pedir bolsas térmicas para ${nonwovenSpanishUse[esName]||esName}?`),
+  answer:t('Send the length, width and height of the packed order. A photo with a ruler alongside helps us check the fit. For a quote, include your quantity and any artwork.','请提供装载产品尺寸、数量、目标颜色与图稿，并通过样品和书面报价确认最终尺寸、结构与生产条件。','Envíe medidas, cantidad, color y diseño. Confirme tamaño, estructura y condiciones con una muestra y cotización escrita.'),
 })
 
 export const additionalInsulatedBags:Bag[] = [

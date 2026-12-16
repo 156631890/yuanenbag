@@ -76,24 +76,22 @@ export function productImages(bag: Bag): ProductImage[] {
   if (bag.slug === cateringBag.slug) return cateringImages
   if (bag.slug === pizzaDeliveryBag.slug) return pizzaDeliveryImages
   if (bag.slug==='double-film-self-absorbing-ice-packs') return [
-    {file: productPresentations[bag.slug], kind: 'visualization'},
-    {file: 'packy/double-film-self-absorbing-ice-packs-secondary.webp', kind: 'photograph'},
+    sampleImage('photos-2026-09/double-film-ice-pack-front.webp'),
+    sampleImage('photos-2026-09/double-film-ice-pack-back.webp'),
     {file: 'packy/double-film-self-absorbing-ice-packs-product-display.webp', kind: 'photograph'},
     {file: 'packy/double-film-self-absorbing-ice-packs-cooler-application.webp', kind: 'photograph'},
   ]
   if (bag.slug==='side-absorbing-ice-packs') return [
-    {file: 'packy/side-absorbing-ice-packs-main.webp', kind: 'visualization'},
-    {file: 'packy/side-absorbing-ice-packs-secondary.webp', kind: 'photograph'},
+    sampleImage('photos-2026-09/side-absorbing-ice-pack-front.webp'),
+    sampleImage('photos-2026-09/side-absorbing-ice-pack-back.webp'),
     ...(bag.gallery||[]).slice(1).map(sampleImage),
   ]
   if (bag.collection==='yuanen-photos-2026') return [bag.image!,...(bag.gallery||[])].map(sampleImage)
   if (bag.slug==='water-fill-ice-packs') return [
-    {file: productPresentations[bag.slug], kind: 'visualization'},
-    ...(samplePhotoGalleries[bag.slug]||[]).slice(1).map(sampleImage),
+    ...(samplePhotoGalleries[bag.slug]||[]).map(sampleImage),
     {file: 'packy/water-fill-ice-packs-cooler-application.webp', kind: 'photograph'},
   ]
   if (bag.slug==='self-absorbing-ice-packs') return [
-    {file: productPresentations[bag.slug], kind: 'visualization'},
     ...(samplePhotoGalleries[bag.slug]||[]).map(sampleImage),
     {file: 'packy/self-absorbing-ice-packs-cooler-application.webp', kind: 'photograph'},
   ]
@@ -104,7 +102,8 @@ export function productImages(bag: Bag): ProductImage[] {
     {file: 'packy/segmented-ice-sheets-cooler-application.webp', kind: 'application'},
   ]
   if (bag.slug==='self-seal-non-woven-delivery-bags') return [
-    {file: productPresentations[bag.slug], kind: 'photograph'},
+    sampleImage('standardized/studio13/delivery.webp'),
+    sampleImage('standardized/studio13/delivery-colours.webp'),
     {file: 'packy/self-seal-non-woven-delivery-bags-new/colors.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/food-service.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/meal-delivery.webp', kind: 'photograph'},
@@ -112,14 +111,16 @@ export function productImages(bag: Bag): ProductImage[] {
     {file: 'packy/self-seal-non-woven-delivery-bags-new/meal-scenes.webp', kind: 'photograph'},
   ]
   if (bag.slug==='self-seal-non-woven-food-service-bags') return [
-    {file: productPresentations[bag.slug], kind: 'photograph'},
+    sampleImage('standardized/studio13/meal.webp'),
+    sampleImage('standardized/studio13/meal-sizes.webp'),
     {file: 'packy/self-seal-non-woven-delivery-bags-new/dining-meals.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/dining-group.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/dining-food.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/dining-catering.webp', kind: 'photograph'},
   ]
   if (bag.slug==='self-seal-non-woven-cake-bags') return [
-    {file: productPresentations[bag.slug], kind: 'photograph'},
+    sampleImage('standardized/studio13/cake.webp'),
+    sampleImage('standardized/studio13/cake-sizes.webp'),
     {file: 'packy/self-seal-non-woven-delivery-bags-new/cake-colors.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/cake-desserts.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/cake-display.webp', kind: 'photograph'},
@@ -133,7 +134,8 @@ export function productImages(bag: Bag): ProductImage[] {
     {file: 'packy/self-seal-non-woven-delivery-bags-new/bakery-scene.webp', kind: 'photograph'},
   ]
   if (bag.slug==='self-seal-non-woven-milk-tea-bags') return [
-    {file: productPresentations[bag.slug], kind: 'photograph'},
+    sampleImage('standardized/studio13/tea.webp'),
+    sampleImage('standardized/studio13/tea-sizes.webp'),
     {file: 'packy/self-seal-non-woven-delivery-bags-new/milk-tea-colors.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/milk-tea-drinks.webp', kind: 'photograph'},
     {file: 'packy/self-seal-non-woven-delivery-bags-new/milk-tea-scene.webp', kind: 'photograph'},
@@ -182,6 +184,7 @@ export function productImages(bag: Bag): ProductImage[] {
     {file: 'packy/gusseted-foil-cake-bags-new/04.webp', kind: 'photograph'},
     {file: 'packy/gusseted-foil-cake-bags-new/05.webp', kind: 'photograph'},
   ]
+  if (bag.slug==='square-zipper-cake-cooler') return samplePhotoGalleries[bag.slug].map(sampleImage)
   if (productPresentations[bag.slug]) return [
     {file: productPresentations[bag.slug], kind: 'visualization'},
     {file: `packy/details-v2/${bag.slug}-application-v2.webp`, kind: 'application'},

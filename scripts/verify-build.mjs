@@ -194,14 +194,14 @@ for (const file of files) {
     } else if(ownProduct.collection==='yuanen-photos-2026') {
       if (ownProduct.slug==='double-film-self-absorbing-ice-packs') {
         assert.equal(pageSchema.image.length,4,`Incomplete double-film gallery: ${relative}`)
-        assert(pageSchema.image[0].endsWith('/packy/double-film-self-absorbing-ice-packs-main.webp'),`Incorrect double-film main image: ${relative}`)
-        assert(pageSchema.image[1].endsWith('/packy/double-film-self-absorbing-ice-packs-secondary.webp'),`Incorrect double-film secondary image: ${relative}`)
+        assert(pageSchema.image[0].endsWith('/photos-2026-09/double-film-ice-pack-front.webp'),`Incorrect double-film main image: ${relative}`)
+        assert(pageSchema.image[1].endsWith('/photos-2026-09/double-film-ice-pack-back.webp'),`Incorrect double-film secondary image: ${relative}`)
         assert(pageSchema.image[2].endsWith('/packy/double-film-self-absorbing-ice-packs-product-display.webp'),`Incorrect double-film display image: ${relative}`)
         assert(pageSchema.image[3].endsWith('/packy/double-film-self-absorbing-ice-packs-cooler-application.webp'),`Incorrect double-film application image: ${relative}`)
       } else if (ownProduct.slug==='side-absorbing-ice-packs') {
         assert.equal(pageSchema.image.length,1+ownProduct.gallery.length,`Incomplete side-absorbing gallery: ${relative}`)
-        assert(pageSchema.image[0].endsWith('/packy/side-absorbing-ice-packs-main.webp'),`Incorrect side-absorbing main image: ${relative}`)
-        assert(pageSchema.image[1].endsWith('/packy/side-absorbing-ice-packs-secondary.webp'),`Incorrect side-absorbing second image: ${relative}`)
+        assert(pageSchema.image[0].endsWith('/photos-2026-09/side-absorbing-ice-pack-front.webp'),`Incorrect side-absorbing main image: ${relative}`)
+        assert(pageSchema.image[1].endsWith('/photos-2026-09/side-absorbing-ice-pack-back.webp'),`Incorrect side-absorbing second image: ${relative}`)
         assert(pageSchema.image[2].endsWith(ownProduct.gallery[1]),`Incorrect side-absorbing third photograph: ${relative}`)
       } else {
       assert.equal(pageSchema.image.length,1+ownProduct.gallery.length,`Incomplete real photo gallery: ${relative}`)
@@ -277,7 +277,8 @@ for (const file of files) {
         assert.deepEqual(pageSchema.image.map(sourceImagePath),expectedSelfAdhesiveFoilImages,`Unexpected self-adhesive foil gallery: ${relative}`)
       } else if (selfSealNonWoven) {
         const expectedImages=[
-          '/images/products/packy/self-seal-non-woven-delivery-bags-new/delivery-main.webp',
+          '/images/products/studio13/delivery.webp',
+            '/images/products/studio13/delivery-colours.webp',
           '/images/products/packy/self-seal-non-woven-delivery-bags-new/colors.webp',
           '/images/products/packy/self-seal-non-woven-delivery-bags-new/food-service.webp',
           '/images/products/packy/self-seal-non-woven-delivery-bags-new/meal-delivery.webp',
@@ -288,7 +289,8 @@ for (const file of files) {
       } else if (newNonwovenVariant) {
         if (ownProduct.slug==='self-seal-non-woven-food-service-bags') {
           const expectedFoodServiceImages=[
-            '/images/products/packy/self-seal-non-woven-delivery-bags-new/main.webp',
+            '/images/products/studio13/meal.webp',
+            '/images/products/studio13/meal-sizes.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/dining-meals.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/dining-group.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/dining-food.webp',
@@ -297,7 +299,8 @@ for (const file of files) {
           assert.deepEqual(pageSchema.image.map(sourceImagePath),expectedFoodServiceImages,`Unexpected food service bag gallery: ${relative}`)
         } else if (ownProduct.slug==='self-seal-non-woven-cake-bags') {
           const expectedCakeImages=[
-            '/images/products/packy/self-seal-non-woven-delivery-bags-new/cake.webp',
+            '/images/products/studio13/cake.webp',
+            '/images/products/studio13/cake-sizes.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/cake-colors.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/cake-desserts.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/cake-display.webp',
@@ -315,7 +318,8 @@ for (const file of files) {
           assert.deepEqual(pageSchema.image.map(sourceImagePath),expectedBakeryImages,`Unexpected bakery bag gallery: ${relative}`)
         } else if (ownProduct.slug==='self-seal-non-woven-milk-tea-bags') {
           const expectedMilkTeaImages=[
-            '/images/products/packy/self-seal-non-woven-delivery-bags-new/milk-tea.webp',
+            '/images/products/studio13/tea.webp',
+            '/images/products/studio13/tea-sizes.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/milk-tea-colors.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/milk-tea-drinks.webp',
             '/images/products/packy/self-seal-non-woven-delivery-bags-new/milk-tea-scene.webp',
@@ -331,10 +335,12 @@ for (const file of files) {
       const segmentedIceSheets=ownProduct.slug==='segmented-ice-sheets'
       const waterFillIcePacks=ownProduct.slug==='water-fill-ice-packs'
       const selfAbsorbingIcePacks=ownProduct.slug==='self-absorbing-ice-packs'
-      const expectedGalleryCount=4+(addedGalleryCounts[ownProduct.slug]||0)-(segmentedIceSheets?0:waterFillIcePacks?4:selfAbsorbingIcePacks?3:0)
-      const requiredVisualKinds=segmentedIceSheets?['application','detail']:waterFillIcePacks||selfAbsorbingIcePacks?[]:['application','detail','structure']
+      const cakeSample=ownProduct.slug==='square-zipper-cake-cooler'
+      const expectedGalleryCount=cakeSample?6:4+(addedGalleryCounts[ownProduct.slug]||0)-(segmentedIceSheets?0:waterFillIcePacks?4:selfAbsorbingIcePacks?4:0)
+      const requiredVisualKinds=segmentedIceSheets?['application','detail']:waterFillIcePacks||selfAbsorbingIcePacks||cakeSample?[]:['application','detail','structure']
       assert.equal(pageSchema.image.length,expectedGalleryCount,`Unexpected gallery image count: ${relative}`)
-      const mainImageSuffix=`/packy/${ownProduct.slug}-main.webp`
+      if (cakeSample) for(const url of pageSchema.image) assert(photoSources.some(f=>f.selected&&url.endsWith(f.output)), 'Unverified cake sample')
+      const mainImageSuffix=cakeSample?'/photos-2026-09/mint-cake-bag-front.webp':waterFillIcePacks?'/photos-2026-09/water-fill-ice-pack-range.webp':selfAbsorbingIcePacks?'/photos-2026-09/absorbing-ice-pack-range.webp':`/packy/${ownProduct.slug}-main.webp`
       assert(pageSchema.image[0].endsWith(mainImageSuffix),`Approved main image must stay first: ${relative}`)
       for (const kind of requiredVisualKinds) assert(pageSchema.image.some(url=>url.endsWith(`/packy/details-v2/${ownProduct.slug}-${kind}-v2.webp`)),`Missing product-specific ${kind}: ${relative}`)
       for (const original of [ownProduct.image,...ownProduct.gallery]) assert(!html.includes(`/images/products/${original}`),`Rejected catalog image still displayed: ${relative}`)

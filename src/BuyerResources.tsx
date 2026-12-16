@@ -38,7 +38,7 @@ export function Process({ lang }: Props) {
       <img src={asset('factory/plant16/print-roll.webp')} {...responsiveImage('images/factory/plant16/print-roll.webp','(max-width:520px) calc(100vw - 36px), (max-width:800px) 50vw, (max-width:1150px) 35vw, 467px')} loading="lazy" alt={t('Roll material on the press', '印刷机上的卷材', 'Bobina en la prensa de impresión')} />
       <figcaption>
         <span className="eyebrow">{t('FROM OUR FACTORY', '从工厂到交付', 'DESDE NUESTRA FÁBRICA')}</span>
-        <strong>{t('Your specification.\nOur shared starting point.', '以您的规格，\n作为生产的起点。', 'Su especificación.\nNuestro punto de partida.')}</strong>
+        <strong>{t('Check the print on a sample before the full run.', '以您的规格，\n作为生产的起点。', 'Su especificación.\nNuestro punto de partida.')}</strong>
         <span className="process-location">YUANEN / OEM</span>
       </figcaption>
     </figure>
@@ -52,7 +52,7 @@ export function Process({ lang }: Props) {
 export function ProcessSection({ lang }: Props) {
   return <section className="section container buyer-process-section" id="manufacturing-process">
     <div className="buyer-section-heading">
-      <div><span className="eyebrow">{tx('CUSTOM MANUFACTURING', '定制生产')[lang]}</span><h2>{tx('From Specification to Delivery', '从规格确认到生产交付')[lang]}</h2></div>
+      <div><span className="eyebrow">{tx('CUSTOM MANUFACTURING', '定制生产')[lang]}</span><h2>{tx('How to order a custom bag', '从规格确认到生产交付','Cómo pedir una bolsa personalizada')[lang]}</h2></div>
       <a className="buyer-heading-link" href={href('/customization/', lang)}>{tx('Explore customization', '了解定制流程')[lang]}<ArrowUpRight size={19} /></a>
     </div>
     <Process lang={lang} />
@@ -74,7 +74,7 @@ export function GuideCards({ lang }: Props) {
 export function GuidesSection({ lang }: Props) {
   return <section className="buyer-resources-section" id="buying-guides"><div className="section container">
     <div className="buyer-section-heading">
-      <div><span className="eyebrow">{tx('TECHNICAL & PURCHASING RESOURCES', '选材与采购资源')[lang]}</span><h2>{tx('Packaging Materials & Buying Guides', '包装材质与采购指南')[lang]}</h2></div>
+      <div><span className="eyebrow">{tx('TECHNICAL & PURCHASING RESOURCES', '选材与采购资源')[lang]}</span><h2>{tx('Choosing materials and sizing your bag', '包装材质与采购指南','Cómo elegir materiales y medidas')[lang]}</h2></div>
       <div className="buyer-heading-aside"><p>{tx('Practical guidance to make your next sourcing conversation more productive.', '实用的选材与采购参考，让下一次沟通更有效。')[lang]}</p><a className="buyer-heading-link" href={href('/guides/', lang)}>{tx('All buying guides', '查看全部指南', 'Todas las guías')[lang]}<ArrowUpRight size={19} /></a></div>
     </div>
     <GuideCards lang={lang} />

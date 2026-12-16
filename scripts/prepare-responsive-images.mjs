@@ -12,6 +12,19 @@ for (const { source, file, left, top, width, height } of Object.values(crops)) {
 }
 const standardized = JSON.parse(await readFile('src/standardized-product-images.json', 'utf8'))
 const sources = [
+  'images/products/standardized/studio13/cake.webp',
+  'images/products/standardized/studio13/delivery.webp',
+  'images/products/standardized/studio13/meal.webp',
+  'images/products/standardized/studio13/tea.webp',
+  'images/products/standardized/studio13/meal-sizes.webp',
+  'images/products/standardized/studio13/tea-sizes.webp',
+  'images/products/standardized/studio13/cake-sizes.webp',
+  'images/products/standardized/studio13/delivery-colours.webp',
+  'images/factory/2026/workshop.webp',
+  'images/factory/2026/press-run.webp',
+  'images/factory/2026/outfeed-line.webp',
+  'images/factory/2026/silver-roll.webp',
+
   'images/editorial/flap-edge.webp',
   'images/editorial/navy-swatch.webp',
   'images/editorial/prelay.webp',
