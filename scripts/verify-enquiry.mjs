@@ -83,6 +83,11 @@ const limited = createEnquiryHandler({ env, createTransport: mockTransport })
 for (let n = 0; n < 5; n++) assert.equal((await request(limited, { ...valid, details: valid.details + n })).statusCode, 200)
 assert.equal((await request(limited, { ...valid, details: valid.details + 'next' })).statusCode, 429)
 
+const estimateHandler=createEnquiryHandler({ env, createTransport: mockTransport })
+assert.equal((await request(estimateHandler,{...valid,quantity:''})).statusCode,200)
+assert(sent.at(-1).text.includes('quantity: To confirm'))
+assert.equal((await request(estimateHandler,{...valid,quantity:undefined})).statusCode,400)
+
 // Exercise the actual Node stream boundary used without Vercel's body parser.
 const http = createServer(createEnquiryHandler({ env, createTransport: mockTransport }))
 http.listen(0, '127.0.0.1'); await once(http, 'listening')

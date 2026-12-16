@@ -7,7 +7,6 @@ import { CollectionLinks, ProductBuyingLinks } from './CollectionLinks'
 import { collections, collectionFor } from './collections'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import './quote-prep.css'
-import { trackEnquiry } from './analytics'
 import { ContainerLinerSections, Privacy, ProductPurchaseSummary, ProductPurchaseDetails, NonwovenPurchaseSummary, BuyerQuestions, TrolleyBagSections, WineBagSections, ExpandedOrderGuide, ExpandedComparisonGuide, ExpandedIceGuide, ExpandedGuide, PalletCoverSections, DrumCoverSections, DrumCoverPurchaseIntro, DrumCoverConsiderations, IBCCoverSections, CageCoverSections, BubbleRollSections, InsulationRollSections, CustomerBrands, CollectionPage, BoxLinerApplications, Quality, HomeHero, CollectionShowcase, ReferenceNote, IceCreamDetails, PaperDeliveryDetails, BeverageDetails, MealPrepDetails, MailerDetails, CateringDetails, OrderReference, CustomizationOrderOptions, CatalogPage, Enquiry, ProductSections, EditorialArticlePage, GuidesArchive, IndustryArchive } from '#page-components'
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Layers3, MapPin, Menu, PackageCheck, Snowflake, X } from 'lucide-react'
 import { bags, brand, faq, guides, tx, languages, locales, type Bag, type Lang } from './data'
@@ -124,12 +123,7 @@ export default function App({path='/'}:{path?:string}){
   case'privacy':content=<Privacy lang={lang}/>;break
   default:content=<section className="container not-found"><span className="eyebrow">404</span><h1>{l(lang,'This page has moved out of the bag.','这个页面暂时找不到了。')}</h1><a className="button primary" href={href('/',lang)}>{l(lang,'Back to home','返回首页')}<ArrowRight size={18}/></a></section>
  }
- return <><a className="skip-link" href="#main">{l(lang,'Skip to content','跳转到正文')}</a><Header lang={lang} quoteSlug={page.type==='bag'?page.slug:undefined} path={page.type==='404'?'/':page.path} enquiryBag={enquiryBag}/><main id="main" onClick={event => {
-   if (!(event.target instanceof Element)) return
-   const anchor = event.target.closest('a')
-   if (!anchor) return
-   if (page.type === 'bag' && anchor.origin === window.location.origin && anchor.pathname === href('/contact/',lang) && new URL(anchor.href).searchParams.has('bag')) trackEnquiry('product_quote_click')
- }}><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}<BuyerNote path={page.path} lang={lang}/></main><Footer lang={lang} quoteSlug={page.type==='bag'?page.slug:undefined}/><BackToTop lang={lang} product={page.type==='contact'?bags.find(b=>b.slug===enquiryBag):page.type==='bag'?bags.find(b=>b.slug===page.slug):undefined} pageUrl={`${brand.site}${href(page.type==='404'?'/':page.path,lang)}`}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
+ return <><a className="skip-link" href="#main">{l(lang,'Skip to content','跳转到正文')}</a><Header lang={lang} quoteSlug={page.type==='bag'?page.slug:undefined} path={page.type==='404'?'/':page.path} enquiryBag={enquiryBag}/><main id="main"><Suspense fallback={null}>{content}</Suspense>{lang==='en' && ['/guides/','/guides/insulated-bag-materials/','/guides/custom-bag-order-checklist/'].includes(page.path) && <section className="container page-section"><p><a className="text-link" href={href('/buying-questions/',lang)}>Insulated Bag and Cold-Chain Packaging Buying Questions</a></p></section>}<BuyerNote path={page.path} lang={lang}/></main><Footer lang={lang} quoteSlug={page.type==='bag'?page.slug:undefined}/><BackToTop lang={lang} product={page.type==='contact'?bags.find(b=>b.slug===enquiryBag):page.type==='bag'?bags.find(b=>b.slug===page.slug):undefined} pageUrl={`${brand.site}${href(page.type==='404'?'/':page.path,lang)}`}/><AnalyticsConsent lang={lang} showSettings={page.type==='privacy'}/></>
 }
 
 export function DomesticPurchase() {

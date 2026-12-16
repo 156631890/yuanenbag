@@ -87,7 +87,7 @@ export function startAnalytics() {
   }
   if (!initialized) {
     initialized = true
-    document.addEventListener('click', trackWhatsAppClick, true)
+    document.addEventListener('click', trackContactClick, true)
     win.gtag('consent', 'default', consentSettings())
     win.gtag('set', 'ads_data_redaction', true)
     win.gtag('set', page)
@@ -123,11 +123,12 @@ export function trackEnquiry(event: typeof enquiryEvents[number]) {
   if (event === 'enquiry_whatsapp_open') win.gtag?.('event', 'conversion', { send_to: whatsappConversion, value: 0, currency: 'CNY' })
 }
 
-function trackWhatsAppClick(event: MouseEvent) {
+function trackContactClick(event: MouseEvent) {
   const link = (event.target as Element | null)?.closest?.('a[href]')
   if (!link) return
   try {
     const url = new URL(link.getAttribute('href') || '', window.location.origin)
+    if(url.origin===window.location.origin && url.pathname.endsWith('/contact/') && url.searchParams.has('bag') && document.querySelector('.product-page'))trackEnquiry('product_quote_click')
     if (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'].includes(url.hostname)) {
       trackEnquiry('enquiry_whatsapp_open')
     }

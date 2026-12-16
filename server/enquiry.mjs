@@ -18,6 +18,8 @@ function validate(body) {
   if (result.orderMethod && !['0','1','2'].includes(result.orderMethod)) return null
   if (result.orderMethod) result.orderMethod = ['Stock bag + screen printing', 'Stock size + digital colour print', 'Fully custom production'][Number(result.orderMethod)]
   if (body.consent !== true || !['en', 'zh', 'es'].includes(body.lang) || body.website) return null
+  // An explicitly blank estimate is valid. Missing or malformed fields are not.
+  if (body.quantity === '') return { ...result, quantity: 'To confirm', lang: body.lang }
   const quantity = String(body.quantity ?? '')
   if (!/^\d{1,9}$/.test(quantity) || Number(quantity) < 1 || Number(quantity) > 100000000) return null
   if (body.quantityUnit !== undefined && !['pieces','rolls','sheets'].includes(body.quantityUnit)) return null
