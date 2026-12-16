@@ -23,6 +23,9 @@ const sources = [
   'images/factory/plant16/outfeed.webp',
   'images/factory/plant16/segregation.webp',
   'images/factory/plant16/press.webp',
+  'images/factory/plant16/print-controls.webp',
+  'images/factory/plant16/print-roll.webp',
+  'images/factory/plant16/dispatch-stock.webp',
   'images/factory/plant16/bench.webp',
   'images/factory/plant16/aisle.webp',
 

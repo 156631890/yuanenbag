@@ -49,11 +49,11 @@ const checks=[
  'Una zona señalizada y delimitada por una barrera separa los productos no conformes del resto de las existencias mientras se revisan.')}
 ]
 const order=[
- {file:'press',heading:tx('Confirm the artwork','确认印刷稿','Confirmación del diseño'),
- alt:tx('Operator beside the printing unit and material roll','印刷机旁的操作人员和卷材','Operario junto a la impresora y la bobina'),
+ {file:'print-roll',heading:tx('Confirm the artwork','确认印刷稿','Confirmación del diseño'),
+ alt:tx('Red printed film moving through the rollers','印有红色图案的膜材经过导辊','Película impresa en rojo entre los rodillos'),
  body:tx('Send the print size, placement and colour reference. Ask us to compare conventional and digital printing for your material and order size.','提供图案尺寸、位置和颜色参考，结合材料与数量比较常规印刷和数码印刷。','Indique el tamaño, la posición y el color de referencia. Podemos comparar la impresión convencional y la digital según el material y el volumen del pedido.')},
- {file:'bench',heading:tx('Plan production and dispatch','排产与分批交付','Planificación de la producción y los envíos'),
- alt:tx('Operators at the bag production line','制袋车间的输送台和操作工位','Personal en la línea de fabricación de bolsas'),body:planning}
+ {file:'dispatch-stock',heading:tx('Plan production and dispatch','排产与分批交付','Planificación de la producción y los envíos'),
+ alt:tx('Packed goods grouped along the warehouse aisle','成品分区堆放，仓库中间留出出货通道','Productos embalados y agrupados junto al pasillo del almacén'),body:planning}
 ]
 export function Workshop({lang,mode}:{lang:Lang;mode:'machines'|'checks'|'order'}){
  const isCheck=mode==='checks',isOrder=mode==='order'

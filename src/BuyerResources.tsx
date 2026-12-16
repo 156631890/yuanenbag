@@ -35,11 +35,11 @@ export function Process({ lang }: Props) {
   const t = (en: string, zh: string, es: string) => tx(en, zh, es)[lang]
   return <div className="buyer-process">
     <figure className="process-factory">
-      <img src={asset('factory/2026/longgang-converting.webp')} {...responsiveImage('images/factory/2026/longgang-converting.webp','(max-width:520px) calc(100vw - 36px), (max-width:800px) 50vw, (max-width:1150px) 35vw, 467px')} loading="lazy" alt={t('Material processing at the Longgang factory', '龙港新厂材料加工现场', 'Procesamiento de materiales en Longgang')} />
+      <img src={asset('factory/plant16/print-controls.webp')} {...responsiveImage('images/factory/plant16/print-controls.webp','(max-width:520px) calc(100vw - 36px), (max-width:800px) 50vw, (max-width:1150px) 35vw, 467px')} loading="lazy" alt={t('Operator adjusting the printing press controls', '操作员在印刷机控制面板上调整参数', 'Operario ajustando los controles de la impresora')} />
       <figcaption>
         <span className="eyebrow">{t('FROM OUR FACTORY', '从工厂到交付', 'DESDE NUESTRA FÁBRICA')}</span>
         <strong>{t('Your specification.\nOur shared starting point.', '以您的规格，\n作为生产的起点。', 'Su especificación.\nNuestro punto de partida.')}</strong>
-        <span className="process-location">YUANEN / LONGGANG</span>
+        <span className="process-location">YUANEN / OEM</span>
       </figcaption>
     </figure>
     <ol className="buyer-steps">{steps.map((step, i) => <li key={step.title.en}>

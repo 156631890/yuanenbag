@@ -7,8 +7,9 @@ import BagDrawing from './BagDrawing'
 import { responsiveImage } from './responsive-images'
 
 import { productImages, imageSize, imageUrl, imageLabel } from './product-media'
-export function ProductMedia({bag,lang,detail=false,sizes}:{bag:Bag;lang:Lang;detail?:boolean;sizes?:string}) {
-  const photo=productImages(bag)[0]
+export function ProductMedia({bag,lang,detail=false,sizes,photoIndex=0}:{bag:Bag;lang:Lang;detail?:boolean;sizes?:string;photoIndex?:number}) {
+  const photos=productImages(bag)
+  const photo=photos[photoIndex] ?? photos[0]
   return <>{photo ? <img className={`product-reference ${bag.collection?'own-product':''} ${photo.kind==='visualization'?'generated-product':''}`} src={imageUrl(photo.file)} alt={`${bag.short[lang]} — ${imageLabel(photo.kind,lang)}`} loading={detail?'eager':'lazy'} {...imageSize(photo.file)} {...responsiveImage(`images/products/${photo.file}`,sizes||(detail?'(max-width:650px) calc(100vw - 36px), (max-width:1150px) 50vw, 700px':'(max-width:650px) calc((100vw - 50px)/2), (max-width:960px) calc((100vw - 72px)/2), (max-width:1150px) 34vw, (max-width:1496px) calc((100vw - 152px)/3), 449px'))}/> : <BagDrawing bag={bag} lang={lang} dimensions={detail}/>}</>
 }
 export function ProductCard({bag,lang}:{bag:Bag;lang:Lang;index:number}) {
