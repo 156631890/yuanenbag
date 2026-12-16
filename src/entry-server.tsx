@@ -19,6 +19,7 @@ import {qualityDocuments} from './documentation-data'
 import { archivePath, articlePath, articlesOnPage, editorialArticles } from './editorial'
 
 export const notFoundPaths = languages.map(lang=>href('/404/',lang))
+import {projects,projectFile,casePath} from './projects'
 export const paths = languages.flatMap(lang => pages.filter(page => !page.languages || page.languages.includes(lang)).map(page => href(page.path, lang)))
 export const seoAudit = {pages, collections, collectionContent, collectionProducts, guides, editorialArticles}
 export const catalogAudit = {classificationFor, productClassifications, productFamilies, productMaterials, bags,materialCategories,styleOptions,usageOptions,commercialProfiles,stockSpecifications}
@@ -121,7 +122,9 @@ export function render(path = '/', indexable = false) {
   if (page.type === 'catalog') graph.push({'@type':'CollectionPage','@id':`${url}#collection`,name:page.title[lang],url,inLanguage:locales[lang].tag,mainEntity:{'@type':'ItemList',numberOfItems:bags.length,itemListElement:bags.map((bag,i)=>({'@type':'ListItem',position:i+1,name:bag.name[lang],url:absolute(href(`/products/${bag.slug}/`,lang))}))}})
   if(page.type==='collection'){const c=collections.find(c=>c.slug===page.slug)!;const members=collectionProducts(c);graph.push({'@type':'CollectionPage','@id':`${url}#collection`,name:c.name[lang],url,inLanguage:locales[lang].tag,mainEntity:{'@type':'ItemList',numberOfItems:members.length,itemListElement:members.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name[lang],url:absolute(href(`/products/${b.slug}/`,lang))}))}})}
   const currentBag = bags.find(b=>b.slug===page.slug)
-  const shareImage = order?.photo || factoryPhoto || heroFile || (page.type === 'guide' && page.slug === 'insulated-bag-materials' ? guideImages[page.slug] : undefined) || editorialArticle?.image?.file || (currentBag?.image ? `images/products/${productImageFile(productImages(currentBag)[0].file)}` : 'images/factory/2026/longgang-production.webp')
+  const project=page.type==='case'?projects.find(p=>p.slug===page.slug):undefined
+  if(page.type==='cases') graph.push({'@type':'CollectionPage',url,name:page.title[lang],mainEntity:{'@type':'ItemList',numberOfItems:projects.length,itemListElement:projects.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title[lang],url:absolute(href(casePath(p),lang))}))}})
+  const shareImage = (project?projectFile(project.images[0]):page.type==='cases'?projectFile(projects[3].images[0]):undefined) || order?.photo || factoryPhoto || heroFile || (page.type === 'guide' && page.slug === 'insulated-bag-materials' ? guideImages[page.slug] : undefined) || editorialArticle?.image?.file || (currentBag?.image ? `images/products/${productImageFile(productImages(currentBag)[0].file)}` : 'images/factory/2026/longgang-production.webp')
   // Quote-only pages have no public offer or reviews; retain their gallery on WebPage.
   if (page.type === 'bag' && currentBag?.collection) {
     const webPage = graph.find(item=>item['@type']==='WebPage')!
@@ -150,12 +153,15 @@ export function render(path = '/', indexable = false) {
     `<meta property="og:image" content="${escape(absolute(href('/', 'en')+shareImage))}" />`,
     `<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')}</script>`,
   ].join('\n    ')
-  const clientModules: Record<string,string> = {orderNote:'src/OrderNotes.tsx',material:'src/Materials.tsx',materials:'src/Materials.tsx',application:'src/Applications.tsx',applications:'src/Applications.tsx',buyingQuestions:'src/buyer-questions/buyer-questions.tsx',home:'src/CustomerBrands.tsx',about:'src/FactoryPage.tsx',collection:'src/CollectionPage.tsx',catalog:'src/CatalogBrowser.tsx',bag:'src/ProductSections.tsx',contact:'src/Enquiry.tsx',customization:'src/CustomizationOrderOptions.tsx'}
+  const clientModules: Record<string,string> = {cases:'src/Cases.tsx',case:'src/Cases.tsx',orderNote:'src/OrderNotes.tsx',material:'src/Materials.tsx',materials:'src/Materials.tsx',application:'src/Applications.tsx',applications:'src/Applications.tsx',buyingQuestions:'src/buyer-questions/buyer-questions.tsx',home:'src/CustomerBrands.tsx',about:'src/FactoryPage.tsx',collection:'src/CollectionPage.tsx',catalog:'src/CatalogBrowser.tsx',bag:'src/ProductSections.tsx',contact:'src/Enquiry.tsx',customization:'src/CustomizationOrderOptions.tsx'}
   const clientModule = page.type === 'guide' && page.slug === 'insulated-bag-materials' ? 'src/ExpandedGuide.tsx' : page.slug==='insulated-shipping-container-liners' ? 'src/ContainerLinerSections.tsx' : page.slug==='insulated-shopping-trolley-bags' ? 'src/TrolleyBagSections.tsx' : page.slug==='insulated-wine-bags' ? 'src/WineBagSections.tsx' : page.slug==='insulated-drum-covers' ? 'src/DrumCoverSections.tsx' : page.slug==='insulated-ibc-covers' ? 'src/IBCCoverSections.tsx' : page.slug==='insulated-roll-cage-covers' ? 'src/CageCoverSections.tsx' : page.slug==='foil-bubble-insulation-rolls' ? 'src/BubbleRollSections.tsx' : page.slug==='insulated-pallet-covers' ? 'src/PalletCoverSections.tsx' : page.slug==='epe-foam-foil-insulation-rolls' ? 'src/InsulationRollSections.tsx' : page.type==='guide'&&page.slug==='bag-material-comparison' ? 'src/ExpandedComparisonGuide.tsx' : page.type==='guide'&&page.slug==='ice-pack-selection' ? 'src/ExpandedIceGuide.tsx' : page.type==='guide'&&page.slug==='custom-bag-order-checklist' ? 'src/ExpandedOrderGuide.tsx' : clientModules[page.type]
   const editorialModules = page.type==='custom' && lang==='en' ? ['src/OrderNotes.tsx','src/CustomizationOrderOptions.tsx'] : page.type === 'editorialArticle'
     ? ['src/EditorialArticlePage.tsx', `src/articles/${page.slug}.ts`]
     : ['guides', 'guideArchive', 'industryArchive'].includes(page.type) ? ['src/EditorialPages.tsx'] : []
-  return {html:renderToString(<App path={path}/>),head,lang:locales[lang].tag,url,clientModule,clientModules:editorialModules.length ? editorialModules : clientModule ? [clientModule] : []}
+  const initialModules = editorialModules.length ? editorialModules : clientModule ? [clientModule] : []
+  if (page.type==='bag') initialModules.push('src/ProductStudy.tsx')
+  if (['home','custom','applications'].includes(page.type)) initialModules.push('src/Showroom.tsx')
+  return {html:renderToString(<App path={path}/>),head,lang:locales[lang].tag,url,clientModule,clientModules:initialModules}
 }
 
 const tradingName = 'Wenzhou Yuanen Crafts Co., Ltd.'
@@ -165,5 +171,5 @@ export const factoryGuide = ['# YUANEN | 温州远恩工艺品有限公司',
   '- [International website](' + brand.site + '/)\n- [China website](' + brand.domesticSite + ')\n- [Official Facebook page](' + facebookProfile + ')',
   ...languages.map(lang=>{
  const page=(slug:string)=>brand.site+href(slug,lang)
- return ['## '+locales[lang].tag,scale[lang],equipment[lang],planning[lang],...['/about/','/customization/','/quality/','/contact/'].map(slug=>'- ['+pages.find(p=>p.path===slug)!.title[lang]+']('+page(slug)+')')].join('\n\n')
+ return ['## '+locales[lang].tag,scale[lang],equipment[lang],planning[lang],...['/about/','/cases/','/customization/','/quality/','/contact/'].map(slug=>'- ['+pages.find(p=>p.path===slug)!.title[lang]+']('+page(slug)+')')].join('\n\n')
 }), '## Products and specifications', ...bags.map(b=>'- ['+purchaseProfile(b.slug).english.name+']('+brand.site+href('/products/'+b.slug+'/','en')+') '+purchaseProfile(b.slug).english.material), '## Overseas orders', ...orders.map(o=>'- ['+o.title+']('+brand.site+href('/customization/'+o.slug+'/','en')+') '+o.description), '## Materials and manufacturing', ...materials.map(m=>'- ['+m.title+']('+brand.site+href('/materials/'+m.slug+'/','en')+') '+m.description), '## Packaging applications', ...scenes.map(s=>'- ['+s.title+']('+brand.site+href('/applications/'+s.slug+'/','en')+') '+s.description)].join('\n\n')

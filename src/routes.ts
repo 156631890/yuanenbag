@@ -51,7 +51,13 @@ import orderIndex from './order-index.json'
 const orderCopy = import.meta.env.SSR ? (await import('./order-notes.json')).default : []
 const applicationCopy = import.meta.env.SSR ? (await import('./application-data.json')).default : []
 const englishOnly = (en:string) => ({en,zh:'',es:''})
+// The client resolves one document per navigation. Keep project copy off unrelated routes.
+const caseRoutes:Page[] = import.meta.env.SSR || /\/cases\//.test(window.location.pathname)
+  ? await import('./projects').then(({projects,casePath}) => projects.map(p=>({path:casePath(p),type:'case',slug:p.slug,title:tx(p.title.en+' | YUANEN Projects',p.title.zh+' | 远恩定制案例',p.title.es+' | Proyectos YUANEN'),description:p.note})))
+  : []
 export const pages: Page[] = [
+  {path:'/cases/',type:'cases',title:tx('Custom Packaging Projects & Printed Bags | YUANEN','保温袋客户案例与定制实拍 | 远恩','Proyectos de bolsas personalizadas | YUANEN'),description:tx('Explore printed bag projects in tea shops, cafés, bakeries and takeaway counters with photos, short films and linked packaging options.','查看远恩茶饮、咖啡、烘焙和外卖定制包装实拍，比较图案、提手和袋型，了解相近产品。','Explore ejemplos de bolsas impresas para cafeterías, pastelerías y comida para llevar con fotos, vídeos y opciones de embalaje.')},
+  ...caseRoutes,
   ...orderIndex.map(([slug,title]):Page=>({
     path:'/customization/'+slug+'/',slug,type:'orderNote',languages:['en'],
     title:englishOnly(title+' | YUANEN'),

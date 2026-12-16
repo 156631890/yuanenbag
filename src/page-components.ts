@@ -1,4 +1,6 @@
 import { lazy } from 'react'
+export const ProductStudy = lazy(() => import('./ProductStudy'))
+export const Cases = lazy(() => import('./Cases'))
 export const BuyerQuestions = lazy(() => import('./buyer-questions/buyer-questions'))
 export const ExpandedGuide = lazy(() => import('./ExpandedGuide'))
 
@@ -65,3 +67,7 @@ export const Workshop = lazy(()=>import('./Manufacturing').then(m=>({default:m.W
 export const Applications = lazy(() => import('./Applications'))
 export const Materials = lazy(() => import('./Materials'))
 export const OrderNotes = lazy(() => import('./OrderNotes'))
+
+export const Portfolio = lazy(()=>import('./Showroom').then(m=>({default:m.Portfolio})))
+export const LineFilm = lazy(()=>import('./Showroom').then(m=>({default:m.LineFilm})))
+export const SamplePlan = lazy(()=>import('./Showroom').then(m=>({default:m.SamplePlan})))

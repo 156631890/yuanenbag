@@ -25,7 +25,7 @@ const work=[
 export function Portfolio({lang,inset=false}:Props & {inset?:boolean}){
   return <section className={'projects'+(inset?'':' container')} id="projects">
     <div className="design-label">{tx('Project gallery','定制案例','Proyectos')[lang]}</div>
-    <h2>{tx('Printed bags in use','从袋样到门店','Bolsas impresas en uso')[lang]}</h2>
+    <div className="project-row"><h2>{tx('Printed bags in use','从袋样到门店','Bolsas impresas en uso')[lang]}</h2><a href={href('/cases/',lang)}>{tx('All projects','全部案例','Todos los proyectos')[lang]} ↗</a></div>
     <div className="project-list">{work.map(([photo,slug,title,body])=>{
       const file='images/showroom/'+photo+'.webp'
       return <a key={photo} href={href('/products/'+slug+'/',lang)}>
