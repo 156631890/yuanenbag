@@ -161,3 +161,57 @@ html:lang(en) .product-page :is(.product-intro .lead,.quote-prep,.spec-table str
 html:lang(en) .product-page .quote-prep{font-size:15px;line-height:1.5;color:#364d59}
 html:lang(en) .product-page .faq-section h2{letter-spacing:-.02em}
 @media(max-width:650px){html:lang(en) body main .product-intro h1{font-size:clamp(27px,7.15vw,34px)}html:lang(en) .product-page .product-intro .lead{font-size:16px;line-height:1.48}}
+
+/* Product photography and shared catalogue details */
+body .ye-cover{display:block;background:linear-gradient(115deg,#f3f9ff,#e2effc)}
+body .ye-cover-inner{display:grid;grid-template-columns:46fr 54fr;gap:3%;padding-block:clamp(24px,3vw,46px);min-height:0}
+body .ye-cover-copy{width:auto;min-width:0}
+.ye-origin{display:flex;align-items:center;gap:12px;text-transform:uppercase;font-size:12px;letter-spacing:.16em;font-weight:700;color:#165799;margin-bottom:22px}
+.ye-origin:before{content:'';width:32px;height:3px;background:#ffb923}
+body .ye-cover .ye-cover-copy h1{font-size:clamp(38px,5.05vw,79px);font-weight:600;line-height:1.06;letter-spacing:-.053em}
+body .ye-cover h1 span{color:#075db9}
+body .ye-cover-copy p{font-size:clamp(16px,1.27vw,20px);max-width:42ch;margin:22px 0 30px}
+body .ye-cover .ye-scene{position:relative;inset:auto;z-index:auto;aspect-ratio:1.23;overflow:hidden;border-radius:24px}
+body .ye-scene:after{display:none}
+body .ye-scene img{object-position:68% 50%}
+body .ye-scene .ye-caption{inset:auto 14px 14px auto;background:white;color:#123550;padding:10px 16px;border-radius:30px;font-weight:600}
+body .header .header-quote,body .ye-shop,body .cta-section .button,body .product-detail .button.primary{border-radius:32px}
+body .ye-shop:hover,body .ye-caption:hover{background:#123550;color:white}
+body .collection-showcase .collection-tile .collection-image,body .bag-visual,body .feature-photo{border-radius:16px;overflow:hidden}
+body .section-heading h2,body .feature-copy h2{font-weight:600;letter-spacing:-.035em}
+body .section-heading .text-link{margin-right:0}
+body main:has(>.buyer-note):has(>.cta-section){display:flex;flex-direction:column}
+body main>.cta-section{order:2}
+body .buyer-note{border:0;border-radius:18px;background:#eff6fc;margin-block:32px}
+body .buyer-links{flex-basis:auto}
+body .buyer-links a{text-decoration:none;color:#0057ab}
+body .buyer-links a:after{content:' ↗'}
+body .cta-section{background:linear-gradient(110deg,#004793,#026bcb);padding-block:44px}
+body .cta-section h2{margin:0;font-weight:600;text-wrap:balance}
+body .footer{padding:0 0 24px;background:#0b2238}
+body .footer-top{padding-block:clamp(36px,4vw,64px)}
+body .footer .logo img{filter:brightness(0) invert(1);width:176px}
+body .footer .footer-top>div>p,body .footer .footer-top>div>a:not(.logo){font-size:14px;line-height:1.6;color:#e1edf8;font-weight:400}
+body .footer .footer-label{color:#94caff}
+body .footer-bottom{font-size:12px;color:#bed1e2;border-color:#365068}
+@media(max-width:960px){
+ body .ye-cover .ye-actions{gap:14px}
+ body .ye-shop{padding-inline:14px;gap:10px}
+ body .ye-cover .ye-scene{aspect-ratio:1}
+}
+@media(max-width:760px){
+ body .ye-cover-inner{grid-template-columns:100%;gap:26px;padding-block:34px 20px}
+ body .ye-cover .ye-cover-copy h1{font-size:clamp(32px,10.9vw,60px)}
+ body .ye-origin{margin-bottom:16px;font-size:11px}
+ body .ye-cover-copy p{margin:16px 0 20px}
+ body .ye-cover .ye-scene{aspect-ratio:1.32;border-radius:16px}
+ body .ye-scene .ye-caption{inset:auto 8px 8px auto;padding:6px 12px;min-height:32px}
+ body .cta-section .container{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+}
+body .cta-section>.container{align-items:center}
+body .cta-section h2{grid-row:1/3}
+@media(min-width:761px) and (max-width:1650px){body .footer-bottom{padding-right:64px}}
+@media(max-width:760px){
+ body .cta-section>.container{align-items:flex-start}
+ body .ye-scene .ye-caption{bottom:5px;padding:4px 10px;min-height:26px}
+}
