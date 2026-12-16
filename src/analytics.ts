@@ -41,6 +41,11 @@ function clearMeasurementCookies(id: string, analytics: boolean) {
 export function setAnalyticsChoice(value: AnalyticsChoice) {
   choice = value
   try { window.localStorage.setItem(storageKey, value) } catch { /* Keep this choice for the current page. */ }
+  // Capture consent on the landing page before a buyer navigates to the form.
+  try {
+    if (value !== 'ads-granted') window.sessionStorage.removeItem('ye-channel')
+    ;(window as Window & {yeSource?:()=>string}).yeSource?.()
+  } catch { /* Restricted browser storage must not block checkout. */ }
   const id = analyticsId()
   if (!id) return
   const win = window as AnalyticsWindow
@@ -111,15 +116,27 @@ function safeReferrer() {
 const enquiryEvents = ['enquiry_sent', 'enquiry_draft_prepared', 'enquiry_brief_download', 'enquiry_email_open',
   'product_quote_click', 'enquiry_form_start', 'enquiry_whatsapp_open'] as const
 
-export function trackEnquiry(event: typeof enquiryEvents[number]) {
+const received = new Set<string>()
+export function trackReceipt(result: {ok?:boolean; reference?:unknown; saved?:boolean; mail?:string}) {
+  const ref=result.reference
+  if (result.ok !== true || typeof ref !== 'string' || !/^YE-[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(ref)) return
+  if (result.saved !== true && result.mail !== 'accepted') return
+  if (received.has(ref)) return
+  received.add(ref)
+  trackEnquiry('enquiry_sent', ref)
+}
+
+export function trackEnquiry(event: typeof enquiryEvents[number], receipt?: string) {
   if (!activeId || !choice || choice === 'denied') return
   if (!enquiryEvents.includes(event)) return
   // Only the action is recorded. No form values, mailto link or generated brief.
   const win = window as AnalyticsWindow
+  if(event==='enquiry_sent' && (!receipt || !received.has(receipt)))return
   win.gtag?.('event', event, { send_to: activeId })
-  // The mail service must accept the enquiry before it counts as an Ads lead.
+  if(choice!=='ads-granted') return
+  // Use the opaque receipt to deduplicate retries across page loads.
   // No contact details, project text, invented revenue or click-only actions.
-  if (event === 'enquiry_sent') win.gtag?.('event', 'conversion', { send_to: enquiryConversion })
+  if (event === 'enquiry_sent') win.gtag?.('event', 'conversion', { send_to: enquiryConversion, transaction_id: receipt })
   if (event === 'enquiry_whatsapp_open') win.gtag?.('event', 'conversion', { send_to: whatsappConversion, value: 0, currency: 'CNY' })
 }
 

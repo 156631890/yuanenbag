@@ -25,7 +25,9 @@
             const prior=JSON.parse(sessionStorage.getItem(key)||'null')
             const from=domain=>host===domain||host.endsWith('.'+domain)
             const tags={google:['google.com','google.co.uk','google.es','google.com.hk'],bing:['bing.com'],baidu:['baidu.com'],domestic:['yuanenbag.cn'],ai:['chatgpt.com','perplexity.ai','deepseek.com','claude.ai','gemini.google.com'],social:['linkedin.com','facebook.com','instagram.com']}
-            const value=q.has('utm_campaign')?'campaign':host===location.hostname?(prior&&Date.now()-prior.at<1800000?prior.value:'internal'):!host?'direct':Object.keys(tags).reverse().find(k=>tags[k].some(from))||'other'
+            const paid=localStorage.getItem('yuanen-measurement-choice-v2')==='ads-granted' &&
+              ['gclid','gbraid','wbraid'].some(k=>/^[a-zA-Z0-9_-]{1,256}$/.test(q.get(k)||''))
+            const value=paid||q.has('utm_campaign')?'campaign':host===location.hostname?(prior&&Date.now()-prior.at<1800000?prior.value:'internal'):!host?'direct':Object.keys(tags).reverse().find(k=>tags[k].some(from))||'other'
             sessionStorage.setItem(key,JSON.stringify({value,at:Date.now()}))
             return value
           } catch {return 'unknown'}

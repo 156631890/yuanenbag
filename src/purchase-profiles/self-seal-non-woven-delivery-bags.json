@@ -74,7 +74,7 @@
     }
   ],
   "intro": {
-    "en": "Start with one of five standard sizes for a printed takeaway bag. Use your packed meal to check the fit before ordering a custom size.",
+    "en": "Pack the meal boxes, fold over the flap and press the adhesive strip shut. Choose from five standard sizes or ask for a custom fit.",
     "zh": "自封口、粘合提手保温袋，适合外卖餐盒、茶饮和咖啡包装。",
     "es": "Bolsas térmicas con cierre autoadhesivo y asas adheridas para comida, té y café."
   },
@@ -83,6 +83,6 @@
     "material": "Laminated nonwoven exterior, insulated lining and bonded handles",
     "question": "Do I need a custom size to print my logo?",
     "answer": "You can print on a standard size if it fits. A change to the bag dimensions starts at 5,000 pieces. Printing minimums depend on the method and artwork.",
-    "request": "Send a standard size or your packed meal measurements, artwork, quantity and delivery city."
+    "request": "For a quote, send your box dimensions, bag quantity and delivery city. A photo is fine if you need help choosing a size."
   }
 }

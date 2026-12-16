@@ -62,9 +62,9 @@ try {
     f.analytics.trackEnquiry(action, { name: 'Private Test', email: 'private@example.test', details: 'private project text' })
   }
   f.analytics.trackEnquiry('generate_lead')
-  assert.equal(f.commands().filter(command => command[0] === 'event').length, 6)
+  assert.equal(f.commands().filter(command => command[0] === 'event').length, 4)
   const conversions = f.commands().filter(command => command[1] === 'conversion')
-  assert.deepEqual(conversions, [['event', 'conversion', { send_to: 'AW-18619355184/OVe3COrf-cYdELCgs65F' }]])
+  assert.deepEqual(conversions, [])
   assert(f.commands().some(command => command[0] === 'config' && command[1] === 'AW-18619355184'))
   assert(f.commands().some(command => command[0] === 'set' && command[1] === 'ads_data_redaction' && command[2] === true))
   const consent = f.commands().find(command => command[0] === 'consent')[2]
@@ -74,9 +74,9 @@ try {
   click('https://example.test/?text=private')
   assert.equal(f.commands().length, beforeClick)
   click('https://wa.me/8618969717999?text=private')
-  assert.deepEqual(f.commands().slice(-2), [
+  assert.deepEqual(f.commands().slice(-1), [
     ['event', 'enquiry_whatsapp_open', { send_to: id }],
-    ['event', 'conversion', { send_to: 'AW-18619355184/ViCmCIOAwccdELCgs65F', value: 0, currency: 'CNY' }],
+
   ])
   assert(!JSON.stringify(f.commands()).includes('private'))
   const eventCount = f.commands().filter(command => command[0] === 'event').length
@@ -117,6 +117,20 @@ try {
   const savedAds = await fixture({ saved: 'ads-granted' })
   savedAds.analytics.startAnalytics()
   assert.equal(savedAds.commands().find(c => c[0] === 'consent')[2].ad_storage, 'granted')
+  const ref='YE-01234567-abcd-4567-89ab-0123456789ab'
+  const record=(mail,saved,reference=ref,ok=true)=>savedAds.analytics.trackReceipt({reference,mail,saved,ok})
+  record('failed',false)
+  record('accepted',true,'not-a-receipt')
+  record('accepted',true,ref,false)
+  assert.equal(savedAds.commands().filter(c=>c[1]==='conversion').length,0)
+  record('failed',true)
+  record('duplicate',true)
+  record('accepted',true)
+  assert.deepEqual(savedAds.commands().filter(c=>c[1]==='conversion'),[['event','conversion',{send_to:'AW-18619355184/OVe3COrf-cYdELCgs65F',transaction_id:ref}]])
+  record('accepted',false,ref.slice(0,-1)+'c')
+  savedAds.analytics.trackEnquiry('enquiry_whatsapp_open')
+  assert.equal(savedAds.commands().filter(c=>c[1]==='conversion').length,3)
+  assert.deepEqual(savedAds.commands().at(-1),['event','conversion',{send_to:'AW-18619355184/ViCmCIOAwccdELCgs65F',value:0,currency:'CNY'}])
   savedAds.analytics.setAnalyticsChoice('denied')
   const afterWithdrawal = savedAds.commands().filter(c => c[0] === 'event').length
   savedAds.analytics.trackEnquiry('enquiry_sent')
@@ -134,3 +148,4 @@ try {
   delete globalThis.window
   delete globalThis.document
 }
+await import('./verify-journey.mjs')
