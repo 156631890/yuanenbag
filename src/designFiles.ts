@@ -1,5 +1,6 @@
+import {validFit,type Fit} from './Fit'
 import {fresh,surface,picture,type Mark,type Model} from './mockup'
-export type Layout={color:string;faces:Mark[][]}
+export type Layout={fit?:Fit;color:string;faces:Mark[][]}
 export const blank=():Layout=>({color:'',faces:[[fresh()],[fresh()],[fresh()]]})
 export function save(blob:Blob,name:string){
  const a=document.createElement('a'),url=URL.createObjectURL(blob)
@@ -29,6 +30,7 @@ export async function restore(json:string,model:Model,slug:string){
  const d=JSON.parse(json),data:Layout=d.state
  const valid=(v:number,a:number,b:number)=>Number.isInteger(v)&&v>=a&&v<=b
  const hex=(s:string)=>typeof s==='string'&&/^#[a-f0-9]{6}$/i.test(s)
+ if(data.fit!==undefined&&!validFit(data.fit,model))throw Error()
  if(d.version!==2||d.model!==model||d.slug!==slug||!(data.color===''||hex(data.color))||!Array.isArray(data.faces)||data.faces.length!==3)throw Error()
  const images:Record<string,HTMLImageElement>={}
  for(const group of data.faces){
@@ -53,7 +55,7 @@ export async function pdf(sheet:string,title:string,meta:string,notice:string,mo
  g.fillStyle='#0c334d';g.font='bold 38px Arial';g.fillText(title,60,75,1620)
  g.drawImage(await picture(sheet),60,112,1634,717)
  g.font='24px Arial'
- meta.split('\n').forEach((line,i)=>g.fillText(line,65,885+i*56,1620))
+ meta.split('\n').forEach((line,i)=>g.fillText(line,65,880+i*48,1620))
  g.fillStyle='#0870a8';g.font='bold 25px Arial';g.fillText(notice,65,1155,1600)
  g.fillStyle='#354b5e';g.font='21px Arial';g.fillText('YUANEN   /   yuanenbag.com     ·     info@yuanenbag.com     ·     '+new Date().toLocaleDateString('sv-SE'),65,1200)
  const img=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),stream='q 842 0 0 595 0 0 cm /I Do Q'

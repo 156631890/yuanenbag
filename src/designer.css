@@ -65,3 +65,16 @@
 .orbit-strip input[type=range]{flex:1 1 0;width:0;padding:0}
 .ds-stage .orbit-strip .orbit-save{min-width:58px;font-size:13px}
 @media(max-width:355px){.ds-stage .orbit-strip button{min-width:30px;padding-inline:4px}.ds-stage .orbit-strip .orbit-save{min-width:48px}}
+
+.ds-tools .fit{background:#f1f6fa;border:1px solid #d6e6ee;padding:16px;border-radius:18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);color:#183954}
+.ds-tools .fit>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ds-tools .fit label{display:grid;gap:4px;min-width:0;font-size:14px;font-weight:600}
+.ds-tools .fit-grid label{flex:1 1 0}
+.ds-tools .fit .fit-grid{align-items:end}
+.ds-tools .fit select,.ds-tools .fit input[type=number]{display:block;background:white;border:1px solid #cadce6;min-width:0;width:100%;height:43px;padding:6px;border-radius:9px;color:#17354b;font-size:16px;font-weight:500}
+.ds-tools .fit input[type=range]{width:100%;accent-color:#006ea6;margin:-7px 0;min-height:32px}
+.ds-tools .fit button,.ds-tools .fit-link{border-radius:10px;color:#005c93;background:#fff;padding:8px 12px;border:1px solid #bed5e4;min-height:38px;font-size:14px}
+.ds-tools .fit button[aria-pressed=true],.ds-tools .fit-link{background:#104567;color:white}
+.ds-tools .fit small{font-size:13px;color:#456277;line-height:1.45}
+.ds-stage .orbit small b{font-variant-numeric:tabular-nums;color:#075486}
+@media(max-width:600px){.ds-tools .fit{padding:10px;gap:10px}.ds-tools .fit>div{gap:5px}.ds-tools .fit button{padding:7px}.ds-tools .fit .fit-grid select{font-size:14px;padding:2px}.ds-stage .orbit small{font-size:11px;line-height:1.3}}

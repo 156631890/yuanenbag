@@ -1,13 +1,14 @@
-import Orbit from './Orbit'
+import FitControls,{describe,initial,validFit} from './Fit'
+import Orbit,{textures,render} from './Orbit'
 import {samples,tea,views} from './views'
 import {useEffect,useMemo,useRef,useState} from 'react'
 import {tx,type Lang} from './data'
 import {blank,draft,share,restore,fromLink,save,pdf,type Layout} from './designFiles'
 import {extra,basePanel,surface,draw,picture,artwork,fresh,type Model,type Mark} from './mockup'
 import './designer.css'
-type Props={slug:string;title:string;lang:Lang;model:Model;change:(description:string,image:string,color:string)=>void}
+type Props={catalogue:string;slug:string;title:string;lang:Lang;model:Model;change:(description:string,image:string,color:string)=>void}
 const url=(id:string)=>import.meta.env.BASE_URL+'images/customizer/'+id+'.webp'
-export default function DesignStudio({lang,model,change,slug,title}:Props){
+export default function DesignStudio({catalogue,lang,model,change,slug,title}:Props){
  const t=(...a:Parameters<typeof tx>)=>tx(...a)[lang]
  const sides=[t('Front','正面','Frente'),t('Back','背面','Dorso'),t('Side','侧面','Lateral')]
  const [photo,P]=useState<HTMLImageElement>(),[face,F]=useState(0),[images,I]=useState<Record<string,HTMLImageElement>>({}),[error,E]=useState(false),[preview,V]=useState('')
@@ -35,6 +36,7 @@ export default function DesignStudio({lang,model,change,slug,title}:Props){
   try{
    const result=await restore(json,model,slug)
    if(seq!==timer.current)return
+   if(result.data.fit)mode(1)
    I(old=>({...old,...result.images}));edit(result.data);F(0);setIndex(0)
    note(t('Design loaded','已恢复设计','Diseño cargado'))
   }catch{note(fail)}
@@ -53,11 +55,28 @@ export default function DesignStudio({lang,model,change,slug,title}:Props){
  },[model])
  const panels=useMemo(()=>photo?[0,1,2].map(i=>basePanel(model,photo,color,i,angles[i])):[],[model,photo,color,angles])
  const art=useMemo(()=>faces.map(group=>group.map(m=>images[m.art]?artwork(images[m.art],m.art,m.mode,m.ink):undefined)),[images,JSON.stringify(faces.map(group=>group.map(m=>[m.art,m.ink,m.mode])))])
- const changed=!!color||faces.flat().some(m=>m.art||m.word)
- const meta=['DESIGN / '+model+' / '+(color||'Original'),...faces.map((group,i)=>{
+ const [open,show]=useState(false)
+ const fit=useMemo(()=>state.fit||initial(model),[state.fit,model])
+ useEffect(()=>{
+  const match=catalogue.match(/(\d+)×(\d+)×(\d+)/)
+  const flat=catalogue.match(/(\d+)×(\d+) \+ 4/)
+  if(model==='foil'&&flat){
+   const next={...fit,w:+flat[1]*10,h:+flat[2]*10}
+   if(validFit(next,model))edit({...state,fit:next})
+  }
+  if(!match)return
+  const next={...fit,w:+match[1]*10,d:+match[2]*10,h:+match[3]*10}
+  if(validFit(next,model))edit({...state,fit:next})
+ },[catalogue])
+ const scene={model,lang,face,color,faces,art,photo,fit,open}
+ const active3D=viewMode===1||!!state.fit
+ const skinKey=[fit.w,fit.d,fit.h,fit.edge,fit.finish,fit.seal].join()
+ const skins=useMemo(()=>active3D?textures(scene):[],[model,color,faces,art,skinKey,photo,active3D])
+ const changed=!!state.fit||!!color||faces.flat().some(m=>m.art||m.word)
+ const meta=['DESIGN / '+model+' / '+(color||'Original'),state.fit?describe(fit):'',...faces.map((group,i)=>{
   const parts=group.filter(m=>m.art||m.word).map(m=>[m.art.startsWith('logo-')?'Logo':m.art||m.word,m.art&&m.mode==='original'&&!['smile','tea'].includes(m.art)?'original':m.ink,'XY '+m.x+'%, '+m.y+'%',m.scale+'%',m.angle+'°',m.tile?'repeat':'',m.word?m.font:''].filter(Boolean).join(' · '))
   return parts.length?['Front','Back','Side'][i]+' · '+parts.join(' / '):''
- }).filter(Boolean)].join('\n')
+ })].filter(Boolean).join('\n')
  useEffect(()=>{
  if(!panels.length||!stage.current)return
  draw(stage.current,panels[face],layers,art[face],guides)
@@ -69,10 +88,13 @@ export default function DesignStudio({lang,model,change,slug,title}:Props){
  g.fillStyle='#102f45';g.fillRect(0,0,1800,790)
  g.fillStyle='#fff';g.font='bold 28px Arial'
  g.fillText('YUANEN    /    '+model.toUpperCase()+'    /    '+(color||'Original')+'     ·     '+t('Concept only · confirm with sample','效果示意 · 以打样为准','Boceto · confirmar con muestra'),36,51)
- panels.forEach((p,i)=>{const c=surface();draw(c,p,faces[i],art[i]);g.drawImage(c,12+596*i,86,584,584);g.fillText(sides[i]+(i&&!angles[i]?'  /  '+t('Layout','示意','Esquema'):''),30+i*596,737)})
+ panels.forEach((p,i)=>{const c=surface();if(state.fit){
+   render(c,model,color,skins,[24,204,78][i],14,1,fit)
+   g.fillStyle='#f4f7fa';g.fillRect(12+596*i,86,584,584);g.fillStyle='#fff'
+  }else draw(c,p,faces[i],art[i]);g.drawImage(c,12+596*i,86,584,584);g.fillText(sides[i]+(i&&!state.fit&&!angles[i]?'  /  '+t('Layout','示意','Esquema'):''),30+i*596,737)})
  const data=sheet.toDataURL('image/jpeg',.91)
  V(data);change(meta,data,color)
- },[faces,panels,art,lang])
+ },[faces,panels,art,lang,state.fit,skins])
  async function load(id:string,src:string){
  const seq=++timer.current
  try{
@@ -84,7 +106,7 @@ export default function DesignStudio({lang,model,change,slug,title}:Props){
  }
  const defaultInk=(v:string)=>!v&&['cart','coffee','wide','red'].includes(model)?'#ffffff':v&&[1,3,5].reduce((s,i)=>s+parseInt(v.slice(i,i+2),16),0)<410?'#ffffff':'#102c45'
  function dye(v:string){
-  edit({color:v,faces:faces.map(ms=>ms.map(m=>m.ink===defaultInk(color)?{...m,ink:defaultInk(v)}:m))},'dye')
+  edit({...state,color:v,faces:faces.map(ms=>ms.map(m=>m.ink===defaultInk(color)?{...m,ink:defaultInk(v)}:m))},'dye')
  }
  const palette=['','#103757','#477f6b','#83c1ce','#f4cb58','#ba3943','#e5b5be','#21232b','#fafafa']
  const names=[t('Milk tea','奶茶','Té'),t('Cake','蛋糕','Pastel'),t('Dots','圆点','Puntos')]
@@ -96,7 +118,7 @@ export default function DesignStudio({lang,model,change,slug,title}:Props){
  <button aria-pressed={viewMode===1} onClick={()=>mode(1)}>3D · 360°</button>
  {refs&&<button aria-pressed={viewMode===2} onClick={()=>mode(2)}>{t('Samples','实拍参考','Muestras')}</button>}
  </div>
- {viewMode===1?<Orbit {...{model,lang,face,color,faces,art}}/>:viewMode===2&&refs?<div className="orbit-sample">
+ {viewMode===1?<Orbit {...scene} skins={skins}/>:viewMode===2&&refs?<div className="orbit-sample">
  <img src={import.meta.env.BASE_URL+refs[face]} alt={t('Reference sample','样品参考','Muestra de referencia')}/>
  {model==='tote'&&<button onClick={()=>example(!other)}>{other?t('Coffee bag','咖啡袋','Café'):t('Tea bag','茶饮袋','Té')} ↔</button>}
  <small>{t('Original sample · design changes are shown in Design and 3D','原始样品，设计改动请切换至设计或三维查看','Muestra original · vea los cambios en Diseño y 3D')}</small>
@@ -117,6 +139,8 @@ export default function DesignStudio({lang,model,change,slug,title}:Props){
  <div className="ds-tools">
  <h2>{t('Design your bag','可视化定制','Diseñe su bolsa')}</h2>
  <>
+ {viewMode===1?<><FitControls model={model} lang={lang} f={fit} open={open} toggle={()=>show(!open)} set={(v,key)=>edit({...state,fit:v},key)}/>
+ {!state.fit&&<button className="fit-link" onClick={()=>edit({...state,fit})}>{t('Use these dimensions','采用当前尺寸和工艺','Usar estas medidas')}</button>}</>:<button className="fit-link"  onClick={()=>mode(1)}>{t('3D · Size & finish','3D · 调整尺寸和工艺','3D · Medidas y acabado')} ↗</button>}
  <div className="ds-top"><b>01　{t('Bag colour','袋身颜色','Color')}</b><output>{color||t('Original','原色','Original')}</output></div>
  <div className="ds-chips">{palette.map(c=><button aria-label={c||'Original'} key={c} aria-pressed={color===c} onClick={()=>dye(c)}><span style={{background:c||'linear-gradient(135deg,#eee 46%,#c83131 47% 53%,#fff 54%)'}}/></button>)}
  <label className="ds-color">＋<input aria-label={t('Custom colour','自选颜色','Color personalizado')} type="color" value={color||'#103757'} onChange={e=>dye(e.target.value)}/></label></div>

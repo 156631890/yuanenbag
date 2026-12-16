@@ -10,12 +10,13 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  const t=(...a:Parameters<typeof tx>)=>tx(...a)[lang]
  const [data,set]=useState<Record<string,string>>({}),[error,E]=useState(false)
  const [design,setDesign]=useState({description:'',image:'',color:''})
+ const [revision,bump]=useState(0)
  const [include,attach]=useState(true)
  const single=data.size?data.size.includes('12×10×26'):suggestion?suggestion==='12×10×26':bag.slug.includes('milk-tea')
  const model=template(bag.slug,single)
  const spec=design.description
  const plain=t('Plain','不印刷','Sin impresión')
- const printed=spec.includes('\n')
+ const printed=/\n(Front|Back|Side) ·/.test(spec),built=spec.includes('\n3D ')
  const f=productFamily(bag),roll=f==='rolls',ice=f==='ice',carry=f==='coolers'||f==='takeaway'
  const profile=commercialProfile(bag.slug),rows=profile?stockFor(profile):[]
  const sizes=rows.map(r=>[r.sizeLabel?.[lang],r.dimensions+' cm',r.thickness,r.capacity+(r.group==='segmented'?t(' cells',' 格',' celdas'):'')].filter(Boolean).join(' · '))
@@ -34,10 +35,10 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  }
  const rolls=t('Rolls','卷','Rollos'),sheets=t('Sheets','片','Láminas')
  const units=roll?data.units:bag.slug==='segmented-ice-sheets'?sheets:t('Pieces','件','Unidades')
- const text=[bag.name[lang]+' / '+bag.slug,info,spec,t('Requested specification · subject to factory review','客户需求 · 待工厂确认','Solicitud pendiente de revisión'),...Object.keys(labels).map(k=>k==='units'||(k==='custom'&&data.size)||!data[k]?.trim()?'':labels[k]+' — '+data[k].trim()+(k==='quantity'?' '+(units||pending):''))].filter(Boolean).join('\n')
+ const text=[bag.name[lang]+' / '+bag.slug,info,spec,t('Requested specification · subject to factory review','客户需求 · 待工厂确认','Solicitud pendiente de revisión'),...Object.keys(labels).map(k=>k==='units'||(built&&['size','custom','closure','handle','material'].includes(k))||(k==='custom'&&data.size)||!data[k]?.trim()?'':labels[k]+' — '+data[k].trim()+(k==='quantity'?' '+(units||pending):''))].filter(Boolean).join('\n')
  const contact=href('/contact/',lang)+'?bag='+bag.slug
  return <><button className="pl-link" onClick={back}>← {t('Change product','重新选型','Cambiar producto')}</button>
-  {model&&<DesignStudio slug={bag.slug} title={bag.name[lang]} lang={lang} model={model} change={(description,image,color)=>{setDesign({description,image,color});if(description.includes('\n')&&data.print===plain)set({...data,print:''})}}/>}
+  {model&&<DesignStudio catalogue={(data.size||'')+' #'+revision} slug={bag.slug} title={bag.name[lang]} lang={lang} model={model} change={(description,image,color)=>{setDesign({description,image,color});if(/\n(Front|Back|Side) ·/.test(description)&&data.print===plain)set({...data,print:''})}}/>}
  <form id="specs" className="pl-layout pl-config"  onSubmit={e=>{
  e.preventDefault()
  try{
@@ -52,21 +53,22 @@ export default function Brief({bag,lang,info,suggestion,back}:{bag:Bag;lang:Lang
  </aside>
  <div className="pl-panel"><h2>{t('Size & finish','规格与工艺','Medidas y acabado')}</h2>
  {info&&<strong>{info}</strong>}
- {suggestion&&rows.some(r=>r.dimensions===suggestion)&&<button className="pl-link" type="button" onClick={()=>{
+ {!built&&suggestion&&rows.some(r=>r.dimensions===suggestion)&&<button className="pl-link" type="button" onClick={()=>{
  const index=rows.findIndex(r=>r.dimensions===suggestion)
  if(index>=0)set({...data,size:sizes[index]})
  }}>{t('Use preliminary match','采用初步匹配规格','Usar medida sugerida')} · {suggestion} cm ＋</button>}
- {profile&&<small>{profile.dimensions[lang]}</small>}
- {rows.length>0&&field('size',sizes)}
- {!ice&&!profile?.fixedSizes&&!data.size&&field('custom',undefined,'text',roll?t('Width × length','幅宽 × 卷长','Ancho × largo'):'cm / mm / in')}
+ {built&&<strong>{spec.split('\n')[1]}</strong>}
+ {!built&&profile&&<small>{profile.dimensions[lang]}</small>}
+ {rows.length>0&&(built?<label>{labels.size}<select value="" onChange={e=>{bump(n=>n+1);set({...data,size:e.target.value})}}><option value="" disabled>{t('Replace 3D size','替换三维尺寸','Cambiar medidas 3D')}</option>{sizes.map(v=><option key={v}>{v}</option>)}</select></label>:field('size',sizes))}
+ {!built&&!ice&&!profile?.fixedSizes&&!data.size&&field('custom',undefined,'text',roll?t('Width × length','幅宽 × 卷长','Ancho × largo'):'cm / mm / in')}
  <small>{t('Options below are requests. We check compatibility, pricing and timing before production.','以下为意向选项，工厂将核对可行性、价格和交期。','Confirmaremos viabilidad, precio y plazos de las opciones solicitadas.')}</small>
  <div className="pl-fields">
  <datalist id="pl-materials">{[...new Set(materials)].map(m=><option key={m} value={m}/>)}</datalist>
- {!ice&&field('material',undefined,'text',productMaterialLabel(bag)[lang])}
+ {!built&&!ice&&field('material',undefined,'text',productMaterialLabel(bag)[lang])}
  {!ice&&field('color',undefined,'text',design.color||t('e.g. navy','例如深蓝','Ej. azul marino'))}
  {!roll&&field('print',[...(printed?[]:[plain]),t('Single colour logo','单色标志','Logotipo a un color'),t('Multicolour design','多色图案','Diseño multicolor')])}
- {carry&&field('handle',[t('Short handles','短提手','Asas cortas'),t('Shoulder length','肩背长度','Asas largas')])}
- {f==='coolers'&&field('closure',[t('Zip','拉链','Cremallera'),t('Hook and loop','魔术贴','Cierre de contacto')])}
+ {!built&&carry&&field('handle',[t('Short handles','短提手','Asas cortas'),t('Shoulder length','肩背长度','Asas largas')])}
+ {!built&&f==='coolers'&&field('closure',[t('Zip','拉链','Cremallera'),t('Hook and loop','魔术贴','Cierre de contacto')])}
  </div>
  {!model&&!ice&&<div className="pl-swatches">{shades.map(([name,color])=><button key={name} type="button" title={name} aria-label={name} aria-pressed={data.color===name} onClick={()=>set({...data,color:name})}><span style={{background:color}}/></button>)}</div>}
  <h2>{t('Order details','订单需求','Pedido')}</h2><div className="pl-fields">
