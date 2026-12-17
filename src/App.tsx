@@ -120,16 +120,8 @@ function Footer({ lang, quoteSlug }: Props & {quoteSlug?:string}) {
 }
 export function Breadcrumbs({lang,items}:{lang:Lang;items:{text:string;url?:string}[]}){return <nav className="breadcrumbs" aria-label={l(lang,'Breadcrumb','面包屑导航')}><a href={href('/',lang)}>{l(lang,'Home','首页')}</a>{items.map((i,index)=><span key={index}><span aria-hidden="true">/</span>{i.url?<a href={href(i.url,lang)}>{i.text}</a>:<span aria-current="page">{i.text}</span>}</span>)}</nav>}
 export function SectionTitle({eyebrow,title,text,children}:{eyebrow:string;title:string;text?:string;children?:React.ReactNode}){return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text&&<p>{text}</p>}</div>{children}</div>}
-export function Stats({lang}:Props){
-  const facts = [
-    [tx('3','300','3'),tx('M','万件','M'),tx('Pieces per day','日产能','Unidades al día')],
-    [tx('50','5000','50'),tx('M','万件','M'),tx('Units in stock','常备库存','Unidades en stock')],
-    [tx('28,800','28800','28.800'),tx('m²','㎡','m²'),tx('Total factory site area','全国工厂占地面积','Superficie de los terrenos')],
-    [tx('200','200','200'),tx('+','+','+'),tx('Team members','团队人数','Personas en el equipo')]
-  ]
-  return <div className="ye-figures">{facts.map(([value,unit,label])=><div key={label.en}><strong>{value[lang]}<small>{unit[lang]}</small></strong><span>{label[lang]}</span></div>)}</div>
-}
-export function CapacityNote({lang}:Props){return <p className="capacity-note">{tx('Capacity and stock cover all product lines. Please confirm availability and lead time for your size and print.','日产能和库存为各品类合计，具体款式的库存与交期请按规格和印刷要求确认。','La capacidad y las existencias corresponden al conjunto de productos. Consulte la disponibilidad y el plazo según el tamaño y la impresión.')[lang]}</p>}
+export function Stats({lang}:Props){return <div className="stats"><div><strong>10<span>+</span></strong><span>{l(lang,'Years of packaging experience','年包装行业经验')}</span></div><div><strong>{lang==='es'?'28.800':'28,800'}<span>m²</span></strong><span>{l(lang,'Total factory site area','工厂总占地面积')}</span></div><div><strong>{tx('3M','300万','3 M')[lang]}</strong><span>{l(lang,'Pieces daily capacity¹','件日产能¹')}</span></div></div>}
+export function CapacityNote({lang}:Props){return <p className="capacity-note">{l(lang,'¹ Company-confirmed capacity. Actual output and lead time depend on product specifications and the production schedule.','¹ 产能数据经公司确认。实际产出及交期取决于产品规格与生产排期。')}</p>}
 function BagCard({bag,lang,index}:{bag:Bag;lang:Lang;index:number}) {return <ProductCard bag={bag} lang={lang} index={index}/>}
 function ProductGrid({lang,limit}:{lang:Lang;limit?:number}) {return <div className="product-grid">{(limit?bags.slice(0,limit):['self-seal-non-woven-milk-tea-bags','gusseted-self-seal-foil-bags','square-zipper-cake-cooler','water-fill-ice-packs','self-seal-non-woven-food-service-bags','self-seal-non-woven-cake-bags'].map(slug=>bags.find(b=>b.slug===slug)!)).map((bag,index)=><BagCard key={bag.slug} bag={bag} lang={lang} index={index}/>)}</div>}
 export function CTA({lang,quoteSlug}:Props & {quoteSlug?:string}){return <section className="cta-section"><div className="container"><span className="eyebrow">{l(lang,'YOUR BRAND. YOUR SPECIFICATION.','您的品牌，您的定制方案。')}</span><h2>{quoteSlug&&lang==='en'?'Have a drawing or a sample photo?':l(lang,'Discuss Your Packaging Requirements','咨询您的包装采购需求')}</h2><a className="button light" href={quotePath(lang,quoteSlug)}>{quoteSlug?tx('Request a quote for this product','咨询这款产品','Cotizar este producto')[lang]:l(lang,'Tell us about your project','告诉我们您的需求')}<ArrowUpRight size={18}/></a></div><div className="cta-line" aria-hidden="true"/></section>}

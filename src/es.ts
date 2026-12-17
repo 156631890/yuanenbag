@@ -29,7 +29,7 @@ export const spanish: Record<string, string> = {
   "Years of packaging experience": "Años de experiencia en embalaje",
 
   "WENZHOU · TAIZHOU": "WENZHOU · TAIZHOU",
-  "Combined facility area": "Superficie total de producción",
+  "Total factory site area": "Superficie total de las fábricas",
   "YUANEN operates in Wenzhou and Taizhou, Zhejiang, China. Together the two locations can produce 3 million pieces a day.": "YUANEN opera en Wenzhou y Taizhou, en Zhejiang, China. Su capacidad conjunta es de 3 millones de unidades al día.",
   "Pieces daily capacity¹": "Unidades de capacidad diaria¹",
   "¹ Company-confirmed capacity. Actual output and lead time depend on product specifications and the production schedule.": "¹ Capacidad confirmada por la empresa. La producción real y el plazo de entrega dependen de las especificaciones y de la planificación de producción.",
