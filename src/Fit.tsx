@@ -9,7 +9,7 @@ const sizes:Record<Model,V>={
  mint:[242,183,228],wide:[265,175,130],foil:[200,250,12]
 }
 
-export type Fit={pack?:number[];w:number;d:number;h:number;loop:number;finish:number;seal:number;edge:number}
+export type Fit={strap?:string;pack?:number[];w:number;d:number;h:number;loop:number;finish:number;seal:number;edge:number}
 // 00051.ai: front width, gusset depth, overall body height, lower panel height (mm).
 export const cuts=[[120,100,260,192],[210,110,260,195],[200,105,270,205],[240,150,240,174],[260,170,260,195],[300,200,300,235]]
 export const cut=(f:Fit)=>cuts.find(([w,d,h])=>w===f.w&&h===f.h&&d===f.d)
@@ -19,7 +19,7 @@ export function initial(m:Model):Fit{
 }
 export function validFit(f:Fit,m:Model){
  const flat=m==='foil',soft=!extra[m]
- return !!f&&(!("pack" in Object(f))||f.pack===undefined||validPack(f.pack))&&[f.w,f.d,f.h,f.loop,f.finish,f.seal,f.edge].every(Number.isInteger)&&[f.w,f.h].every(v=>v>=80&&v<=800)&&(flat?f.d===12&&f.loop===0&&f.finish===2&&f.edge===0:f.d>=40&&f.d<=600&&f.loop>=30&&f.loop<=350&&f.finish>=0&&f.finish<=1&&f.edge>=0&&f.edge<=2)&&(flat?f.seal===2:soft?[1,2].includes(f.seal):[0,1].includes(f.seal))
+ return !!f&&(f.strap===undefined||typeof f.strap==='string'&&/^#[a-f0-9]{6}$/i.test(f.strap))&&(!("pack" in Object(f))||f.pack===undefined||validPack(f.pack))&&[f.w,f.d,f.h,f.loop,f.finish,f.seal,f.edge].every(Number.isInteger)&&[f.w,f.h].every(v=>v>=80&&v<=800)&&(flat?f.d===12&&f.loop===0&&f.finish===2&&f.edge===0:f.d>=40&&f.d<=600&&f.loop>=30&&f.loop<=350&&f.finish>=0&&f.finish<=1&&f.edge>=0&&f.edge<=2)&&(flat?f.seal===2:soft?[1,2].includes(f.seal):[0,1].includes(f.seal))
 }
 export function validPack(p:number[]){
  return Array.isArray(p)&&p.length===5&&p.every(Number.isInteger)&&[0,1,2].includes(p[0])&&p.slice(1,4).every(x=>x>=10&&x<=790)&&p[4]>=1&&p[4]<=(p[0]===1?2:3)&&(p[0]!==1||p[1]===p[2])
@@ -28,7 +28,7 @@ export const matched=(m:Model,f:Fit)=>(m==='cup'||m==='tote')?cut(f):undefined
 export const panelH=(m:Model,f:Fit)=>extra[m]?f.h:matched(m,f)?.[3]||f.h-Math.min(f.h*.33,65)
 export const foldY=(m:Model,f:Fit)=>matched(m,f)?[210,205,210,160,205,245][cuts.indexOf(cut(f)!)]:f.h*.8
 export const dims=(f:Fit)=>[f.w,...(f.loop?[f.d]:[]),f.h].join(' × ')+(f.loop?' mm':' + 40 mm')
-export const describe=(f:Fit)=>'3D '+(f.loop?'W×D×H ':'W×H + flap ')+dims(f)+(f.loop?' · handle rise '+f.loop+' mm · trim '+['standard','black','ivory'][f.edge]:'')+' · '+['nonwoven','laminated','foil'][f.finish]+' · '+['zip','hook & loop','adhesive'][f.seal]+' · concept'+(f.pack?'\nLoad · '+['Box','Cup','Cake box'][f.pack[0]]+' × '+f.pack[4]+' · '+f.pack.slice(1,4).join(' × ')+' mm each':'')
+export const describe=(f:Fit)=>'3D '+(f.loop?'W×D×H ':'W×H + flap ')+dims(f)+(f.loop?' · handle rise '+f.loop+' mm'+(f.strap?' · strap '+f.strap:'')+' · trim '+['standard','black','ivory'][f.edge]:'')+' · '+['nonwoven','laminated','foil'][f.finish]+' · '+['zip','hook & loop','adhesive'][f.seal]+' · concept'+(f.pack?'\nLoad · '+['Box','Cup','Cake box'][f.pack[0]]+' × '+f.pack[4]+' · '+f.pack.slice(1,4).join(' × ')+' mm each':'')
 export default function FitControls({model:m,lang,f,set,open,toggle}:{model:Model;lang:Lang;f:Fit;set:(f:Fit,key?:string)=>void;open:boolean;toggle:()=>void}){
  const t=(...a:Parameters<typeof tx>)=>tx(...a)[lang],soft=!extra[m],flat=m==='foil',stock=m==='cup'||m==='tote'
  const [cm,C]=useState(false),unit=cm?'cm':'mm',factor=cm?10:1
@@ -51,6 +51,9 @@ export default function FitControls({model:m,lang,f,set,open,toggle}:{model:Mode
  })}</div>
  <small>{typing?t('Preview limits','预览范围','Límites')+' '+(typing.key==='d'?40/factor+'–'+600/factor:80/factor+'–'+800/factor)+' '+unit:panel?t('Lower panel','下部面板','Panel inferior')+' '+f.w+' × '+panel[3]+' mm'+(panel===cuts[2]?t(' * Alternate cut',' * 另版',' * Variante'):''):t('Illustrative dimensions','模拟尺寸','Medidas orientativas')} · {t('Confirm fit and print area with a sample','尺寸与印刷范围以打样为准','Confirmar medidas e impresión con muestra')}</small>
  {!flat&&<>
+ <div className="strap"><b>{t('Handles','提手颜色','Asas')}</b>
+ {['','#f4f1e7','#242633','#916644'].map((c,i)=><button key={c} aria-pressed={(f.strap||'')===c} aria-label={[t('Standard','默认','Normal'),t('Ivory','米白','Marfil'),t('Black','黑色','Negro'),t('Tan','棕色','Marrón')][i]} onClick={()=>set({...f,strap:c||undefined})} style={{background:c||'linear-gradient(45deg,#dae4ec 45%,#b65b43 46% 54%,white 55%)'}}/>)}
+ <input aria-label={t('Handle colour','自选提手色','Color de asas')} type="color" value={f.strap||'#153b50'} onChange={e=>set({...f,strap:e.target.value},'strap')}/></div>
  <div><label htmlFor="loop">{t('Handle rise','提手净高','Altura del asa')}</label><b>{f.loop/factor} {unit}</b></div>
  <input id="loop" type="range" min="30" max="350" value={f.loop} onChange={e=>set({...f,loop:+e.target.value},'loop')}/>
  <div className="fit-grid">

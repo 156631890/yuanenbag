@@ -1,3 +1,4 @@
+import {structure,strapTone} from './shape'
 import {fabricMesh} from './Fabric'
 import {grain} from './grain'
 import {fits} from './Packing'
@@ -96,11 +97,11 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
  const ctx=canvas.getContext('2d')!,a=degrees*Math.PI/180,b=pitch*Math.PI/180
  const {w,h,d,loop}=f,x=w/2,z=d/2
  const soft=!extra[model],foil=model==='foil',rise=open?0:riseOf(model,f)
- const span=matched(model,f)?Math.min(w*.26,57.8):model==='cart'?w*.235:w*.255
+ const {ribbon,span,band}=structure(model,f,open)
  const length=Math.hypot(w,d)
  const scale=zoom*Math.min(744/length,775/((h+(foil?40:loop))*Math.cos(b)+length*Math.sin(b)))
  const cs=Math.cos(a),sn=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b)
- const base=color||tone(model),strap=trim[f.edge]||(model==='gold'?'#b59858':model==='cart'?'#323132':model==='pink'?'#fff6f5':base)
+ const base=color||tone(model),strap=strapTone(model,f,base)
  const project=([u,v,k]:V):[number,number]=>[450+(u*cs-k*sn)*scale,450+((v-(h-(foil?40:loop))/2)*cb+(u*sn+k*cs)*sb)*scale]
  ctx.clearRect(0,0,900,900)
  ctx.save();ctx.translate(451,project([0,h,0])[1]);ctx.scale(1,.22)
@@ -121,19 +122,19 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
  }
  function handle(sign:number){
   if(foil)return
-  const cut=soft&&!open?2:z,left=span
-  const pts:V[]=[]
-  for(let i=0;i<=40;i++){
-   const t=i*Math.PI/40
-   const bend=Math.sin(t),side=Math.cos(t)
-   const v=soft?Math.pow(bend,.4):bend
-   pts.push([-left*Math.sign(side)*Math.pow(Math.abs(side),soft?.42:.84)+v*sign*3,-loop*v+3*bend*side,sign*(cut+(open?z*.34:soft?1:-z*.25)*bend)])
-  }
+  const side=(q:number)=>Array.from({length:73},(_,i)=>ribbon(i/72,sign,q))
   ctx.lineJoin='round'
-  const band=Math.min(22,w*.12)
-  path(pts,shade(strap,.48),band+2);path(pts,strap,band)
-  path(pts,shade(strap,1.09),band*.62)
-  ctx.setLineDash([3*scale,2*scale]);path(pts,'#fff7',.85);ctx.setLineDash([])
+  for(let j=0;j<72;j++){
+   const a=j/72,b=(j+1)/72
+   const light=.86+.13*Math.cos(a*Math.PI*4)+.11*Math.sin(a*Math.PI)+sign*.04
+   path([ribbon(a,sign,-1),ribbon(b,sign,-1),ribbon(b,sign,1),ribbon(a,sign,1)],shade(strap,light))
+  }
+  path(side(1),shade(strap,.57),1.5)
+  path(side(-1),shade(strap,.63),1.3)
+  for(const q of [-.73,.73]){
+   path(side(q),shade(strap,1.09),.85)
+   ctx.setLineDash([scale*2,scale*1.5]);path(side(q),'#ffffff70',.65);ctx.setLineDash([])
+  }
  }
  const front=cs>=0?1:-1
  if(open){
@@ -220,11 +221,16 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
   if(soft&&!open){
    if(i<2){
     fabric([left,right,[k*x,0,0],[-k*x,0,0]],1.09-light)
-    path([[-x,1,0],[x,1,0]],shade(strap,.69),3)
+    const lip=Math.min(22,rise*.42)
+    path([[-x,0,0],[x,0,0],[x,lip,k*z*lip/rise],[-x,lip,k*z*lip/rise]],shade(base,.93-light))
+    path([[-x,lip,k*z*lip/rise],[x,lip,k*z*lip/rise]],shade(base,.55),1.7)
+    path([[-x,1,0],[x,1,0]],shade(base,1.18),1.5)
     if(f.seal===1)path([[-x*.35,4,k*z*4/rise],[x*.35,4,k*z*4/rise]],strap,8)
     for(const s of [-1,1]){
      const u=s*span
-     path([[u,0,0],[u,rise,k*z],[u,rise+10,k*z]],strap,Math.min(22,w*.12))
+     const tape=(v:number):V[]=>[[u+v,0,0],[u+v,rise,k*z],[u+v,rise+10,k*z]]
+     path([...tape(-band/2),...tape(band/2).reverse()],strap)
+     for(const side of [-1,1])path(tape(side*band*.42),shade(strap,.8),.75)
     }
    }else{
     path([left,right,[k*x,0,0]],shade(base,.75-light))
@@ -238,7 +244,7 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
     path([[u,4,k*z],[u-7,19,k*z]],'#dfe4e8',3)
    }
    for(const side of [-1,1]){
-    const u=side*span,r=Math.min(10,w*.055),v=rise+Math.min(23,h*.18)
+    const u=side*span,r=band*.46,v=rise+Math.min(23,h*.18)
     path([[u,rise,k*z],[u,v,k*z]],strap,r*2+2)
     ctx.setLineDash([2*scale,scale])
     path([[u-r,rise,k*z],[u+r,v,k*z],[u-r,v,k*z],[u+r,rise,k*z],[u-r,rise,k*z]],'#ffffffac',.7)

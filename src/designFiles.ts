@@ -28,7 +28,7 @@ export function fromLink(){
 }
 export async function restore(json:string,model:Model,slug:string){
  const d=JSON.parse(json),data:Layout=d.state
- const valid=(v:number,a:number,b:number)=>Number.isInteger(v)&&v>=a&&v<=b
+ const valid=(v:number,a:number,b:number)=>Number.isFinite(v)&&v>=a&&v<=b
  const hex=(s:string)=>typeof s==='string'&&/^#[a-f0-9]{6}$/i.test(s)
  if(data.fit!==undefined&&!validFit(data.fit,model))throw Error()
  if(d.version!==2||d.model!==model||d.slug!==slug||!(data.color===''||hex(data.color))||!Array.isArray(data.faces)||data.faces.length!==3)throw Error()
@@ -49,7 +49,7 @@ export async function restore(json:string,model:Model,slug:string){
  return {data,images}
 }
 // A4 proof with a rasterized multilingual page, embedded locally as JPEG.
-export async function pdf(sheet:string,title:string,meta:string,notice:string,model:Model,pattern?:HTMLCanvasElement){
+export async function pdf(sheet:string,title:string,meta:string,notice:string,model:Model,pattern?:HTMLCanvasElement,detail?:HTMLCanvasElement){
  const c=surface(1754,1240),g=c.getContext('2d')!
  g.fillStyle='white';g.fillRect(0,0,c.width,c.height)
  g.fillStyle='#0c334d';g.font='bold 38px Arial';g.fillText(title,60,75,1620)
@@ -63,8 +63,9 @@ export async function pdf(sheet:string,title:string,meta:string,notice:string,mo
  const offsets:number[]=[]
  function obj(text:string){offsets.push(raw.length);raw+=offsets.length+' 0 obj\n'+text+'\nendobj\n'}
  obj('<< /Type /Catalog /Pages 2 0 R >>')
- obj(pattern?'<< /Type /Pages /Count 2 /Kids [3 0 R 6 0 R] >>':'<< /Type /Pages /Count 1 /Kids [3 0 R] >>')
- for(const page of pattern?[c,pattern]:[c]){
+ const pages=[c,...(pattern?[pattern]:[]),...(detail?[detail]:[])]
+ obj('<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>')
+ for(const page of pages){
  const img=atob(page.toDataURL('image/jpeg',.94).split(',')[1])
  obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /I '+(offsets.length+2)+' 0 R >> >> /Contents '+(offsets.length+3)+' 0 R >>')
  obj('<< /Type /XObject /Subtype /Image /Width 1754 /Height 1240 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+img.length+' >>\nstream\n'+img+'\nendstream')

@@ -1,3 +1,4 @@
+import {bounds,place,scaled,type Box} from './placement'
 import {useEffect,useRef} from 'react'
 import {tx,type Lang} from './data'
 import {draw,surface,extra,type Model,type Mark} from './mockup'
@@ -8,6 +9,8 @@ import patterns from './patterns.json'
 export type Scene={model:Model;fit:Fit;faces:Mark[][];art:(HTMLCanvasElement|undefined)[][];lang:Lang;color:string;face:number}
 export function zone(m:Model,f:Fit,i:number){
  const w=i<2?f.w:f.d,h=panelH(m,f),pad=m==='cart'&&i<2?.34:.11
+ // Medium side panel from 53862.ai: two 65 × 133 mm sections, split at the gusset.
+ if(i===2&&f.w===240&&matched(m,f))return {x:5,y:25,w:140,h:133}
  const available=i>=2&&!extra[m]?Math.max(1,foldY(m,f)-f.h+h):h
  const k=Math.min(1-2*pad,.72*available/h)
  return {x:w*(1-k)/2,y:f.h-h+available*.54-h*k/2,w:w*k,h:h*k}
@@ -67,6 +70,12 @@ export function sheet(s:Scene,selected=-1){
    rule(1,l+d/2,0,l+d/2,y);rule(1,l,h,l+d/2,y);rule(1,l+d,h,l+d/2,y)
   }
  }
+ if(stock&&w===240){
+  for(const x of [245,320,635,710]){
+   g.setLineDash([6/k,4/k]);g.lineWidth=2/k;g.strokeStyle='#08798b'
+   g.strokeRect(x,25,65,133)
+  }
+ }
  g.restore()
  if(selected>=0&&regions[selected]){
   const r=regions[selected];g.lineWidth=6;g.strokeStyle='#007798';g.strokeRect(r.x,r.y,r.w,r.h)
@@ -77,9 +86,14 @@ export function sheet(s:Scene,selected=-1){
  text('YUANEN    /    '+m.toUpperCase()+'    ·    '+t('Preview only • do not cut','排版示意 · 不可直接用于裁切','Solo referencia • no cortar'),877,1204,30)
  return c
 }
-export default function Pattern({scene:s,select,move,mini=false,focus=false}:{focus?:boolean;scene:Scene;select:(i:number)=>void;move:(x:number,y:number)=>void;mini?:boolean}){
+export default function Pattern({scene:s,select,move,index=0,mini=false,focus=false}:{index?:number;focus?:boolean;scene:Scene;select:(i:number,j?:number)=>void;move:(v:Partial<Mark>)=>void;mini?:boolean}){
  const ref=useRef<HTMLCanvasElement>(null)
- const drag=useRef<number|undefined>(undefined)
+ const drag=useRef<{x:number;y:number;r:Box;scale:number;corner:number}|undefined>(undefined)
+ const mark=s.faces[s.face][index],b=zone(s.model,s.fit,s.face),k=plan(s).scale
+ const rect=bounds(mark,s.art[s.face][index],b)
+ const visible=areaGuard()
+ function areaGuard(){return !mini&&!mark.tile&&(mark.art||mark.word)}
+ const corners=(r:Box)=>[[r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h]]
  const area=plan(s).regions[s.face]
  const ratio=1754/1240
  const width=focus&&area?Math.max(area.w,area.h*ratio)*1.1:1754
@@ -93,8 +107,22 @@ export default function Pattern({scene:s,select,move,mini=false,focus=false}:{fo
     g.save();g.beginPath();g.rect((area.x-left)*1754/width-3,(area.y-top)*1754/width-3,area.w*1754/width+6,area.h*1754/width+6);g.clip()
     g.drawImage(page,left,top,width,width/ratio,0,0,1754,1240);g.restore()
    }else g.drawImage(page,0,0)
+   if(visible&&area){
+    const z=1754/width,px=(a:number)=>(area.x-left+a*k)*z,py=(a:number)=>(area.y-top+a*k)*z
+    g.strokeStyle='#00b2bc';g.lineWidth=4;g.fillStyle='white'
+    g.strokeRect(px(rect.x),py(rect.y),rect.w*k*z,rect.h*k*z)
+    const radius=focus?17:10
+    for(const [x,y] of corners(rect)){
+     g.beginPath();g.arc(px(x),py(y),radius,0,Math.PI*2);g.fill();g.stroke()
+    }
+    if(focus){
+     g.setLineDash([9,7]);g.lineWidth=2
+     if(mark.x===50)g.strokeRect(px(b.x+b.w/2),py(b.y),1,b.h*k*z)
+     if(mark.y===50)g.strokeRect(px(b.x),py(b.y+b.h/2),b.w*k*z,1)
+    }
+   }
   }
- },[s.fit,s.faces,s.face,s.color,s.art,s.lang,s.model,focus])
+ },[index,s.fit,s.faces,s.face,s.color,s.art,s.lang,s.model,focus])
  function at(e:React.PointerEvent<HTMLCanvasElement>){
   const r=e.currentTarget.getBoundingClientRect()
   return [left+(e.clientX-r.left)*width/r.width,top+(e.clientY-r.top)*width/ratio/r.height]
@@ -103,11 +131,29 @@ export default function Pattern({scene:s,select,move,mini=false,focus=false}:{fo
   const [x,y]=at(e),i=plan(s).regions.findIndex(r=>x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h)
   if(i<0||i>2)return
   if(i!==s.face||mini){select(i);return}
-  drag.current=i;e.currentTarget.setPointerCapture(e.pointerId)
+  const u=(x-area.x)/k,v=(y-area.y)/k
+  const hit=width*(focus?13:6)/e.currentTarget.getBoundingClientRect().width/k
+  const corner=visible?corners(rect).findIndex(([a,b])=>Math.hypot(a-u,b-v)<=hit):-1
+  if(corner<0)for(let j=s.faces[i].length-1;j>=0;j--){
+   const m=s.faces[i][j],r=bounds(m,s.art[i][j],b)
+   if(!m.tile&&(m.art||m.word)&&u>=r.x&&u<=r.x+r.w&&v>=r.y&&v<=r.y+r.h){
+    if(j!==index){select(i,j);return}
+    break
+   }
+  }
+  if(!visible)return
+  drag.current={x:u,y:v,r:rect,scale:mark.scale,corner};e.currentTarget.setPointerCapture(e.pointerId)
  }} onPointerMove={e=>{
-  if(!e.currentTarget.hasPointerCapture(e.pointerId)||drag.current!==s.face)return
-  const [x,y]=at(e),{regions,scale:k}=plan(s),a=zone(s.model,s.fit,s.face)
-  const pct=(n:number)=>Math.max(0,Math.min(100,Math.round(n*100)))
-  move(pct(((x-regions[s.face].x)/k-a.x)/a.w),pct(((y-regions[s.face].y)/k-a.y)/a.h))
+  const d=drag.current
+  if(!d||!e.currentTarget.hasPointerCapture(e.pointerId))return
+  const [x,y]=at(e),dx=(x-area.x)/k-d.x,dy=(y-area.y)/k-d.y
+  const {r,corner}=d
+  if(corner===-1)move(place(b,r,r.x+dx,r.y+dy,true))
+  else{
+   const sx=corner%2?1:-1,sy=corner>=2?1:-1
+   const scale=scaled(d.scale*(1+(dx*r.w*sx+dy*r.h*sy)/(r.w*r.w+r.h*r.h)))
+   const next=bounds({...mark,scale},s.art[s.face][index],b)
+   move({scale,...place(b,next,r.x+(sx<0?r.w-next.w:0),r.y+(sy<0?r.h-next.h:0))})
+  }
  }} onLostPointerCapture={()=>drag.current=undefined}/>
 }

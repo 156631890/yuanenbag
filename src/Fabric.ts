@@ -6,8 +6,8 @@ uniform int side; uniform float scaleFactor;
 out vec2 uv;
 out vec3 p;
 void main(){
- int row=gl_VertexID/132, id=clamp(gl_VertexID%132-1,0,129), col=id/2;
- uv=vec2(float(col),float(row+id%2))/64.;
+ int row=gl_VertexID/196, id=clamp(gl_VertexID%196-1,0,193), col=id/2;
+ uv=vec2(float(col),float(row+id%2))/96.;
  float w=bag.x,d=bag.y,h=bag.z,r=bag.w;
  float s=uv.x*2.-1.,t=uv.y;
  float width=side<2?w:d,depth=side<2?d:w;
@@ -43,6 +43,10 @@ void main(){
  if(n.z<0.)n=-n;
  vec3 l=normalize(vec3(-.5,.8,.92)),v=vec3(0,0,1);
  vec3 tex=texture(fabric,uv).rgb;
+ vec2 delta=1./vec2(textureSize(fabric,0));
+ float gx=texture(fabric,uv+vec2(delta.x,0)).g-texture(fabric,uv-vec2(delta.x,0)).g;
+ float gy=texture(fabric,uv+vec2(0,delta.y)).g-texture(fabric,uv-vec2(0,delta.y)).g;
+ n=normalize(n+vec3(clamp(vec2(gx,gy),-.12,.12),0.)*(finish==0?.51:.21));
  float rough=finish==0?.88:finish==1?.46:.34;
  float nh=max(dot(n,normalize(l+v)),0.);
  float a=rough*rough;
@@ -51,8 +55,9 @@ void main(){
  float spec=a2/(3.14159*den*den);
  float fresnel=.04+.96*pow(1.-clamp(n.z,0.,1.),5.);
  float softbox=pow(max(dot(n,normalize(vec3(.54,.1,.85))),0.),18.);
- float diffuse=.69+.33*max(dot(n,l),0.)+.055*n.y;
- vec3 paint=tex*diffuse+min(.32,spec*fresnel*.4)+softbox*(1.-rough)*.21;
+ float diffuse=.68+.33*max(dot(n,l),0.)+.055*n.y;
+ float ao=1.-.12*exp(-uv.y*19.)-.11*pow(uv.y,7.);
+ vec3 paint=tex*diffuse*ao+min(.32,spec*fresnel*.4)+softbox*(1.-rough)*.21;
  result=vec4(paint,1.);
 }`
 function create(){
@@ -87,7 +92,7 @@ function create(){
     g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,skins[i]);last[i]=skins[i]
    }
    g.uniform1i(loc('side'),i)
-   g.drawArrays(g.TRIANGLE_STRIP,0,64*132)
+   g.drawArrays(g.TRIANGLE_STRIP,0,96*196)
   }
   ctx.drawImage(c,0,0)
   return true

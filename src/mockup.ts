@@ -1,3 +1,4 @@
+import {bounds} from './placement'
 import {viewTone} from './views'
 import {dyePhoto} from './dye'
 export const extra:Record<string,{file:string;tone:string;slug:string}>={"foil": {"file": "images/products/standardized/packy/self-adhesive-foil-bags-new/01.webp", "tone": "#c7c8cd", "slug": "self-adhesive-foil-bags"}, "cart": {"file": "images/products/standardized/insulated-shopping-trolley-bags/01.webp", "tone": "#4c4646", "slug": "insulated-shopping-trolley-bags"}, "lunch": {"file": "images/products/standardized/photos-2026-09/compact-lunch-bag-main.webp", "tone": "#f6d57d", "slug": "compact-insulated-lunch-bags"}, "gold": {"file": "images/products/standardized/photos-2026-09/gold-trim-cake-bag-main.webp", "tone": "#fffaf2", "slug": "gold-trim-insulated-cake-bags"}, "coffee": {"file": "images/products/standardized/custom-insulated-bags/coffee-insulated-cooler-bag.webp", "tone": "#492f29", "slug": "coffee-insulated-cooler-bags"}, "red": {"file": "images/products/standardized/custom-insulated-bags/red-insulated-cooler-bag.webp", "tone": "#c61518", "slug": "red-insulated-cooler-bags"}, "pink": {"file": "images/products/standardized/custom-insulated-bags/pink-insulated-cooler-bag.webp", "tone": "#ffadcb", "slug": "pink-insulated-cooler-bags"}, "yellow": {"file": "images/products/standardized/custom-insulated-bags/yellow-insulated-cooler-bag.webp", "tone": "#f2d003", "slug": "yellow-insulated-cooler-bags"}, "aqua": {"file": "images/products/standardized/custom-insulated-bags/lake-blue-insulated-cooler-bag.webp", "tone": "#07c3ca", "slug": "lake-blue-insulated-cooler-bags"}, "mint": {"file": "images/products/standardized/photos-2026-09/mint-cake-bag-front.webp", "tone": "#7bdbd0", "slug": "square-zipper-cake-cooler"}, "wide": {"file": "images/products/standardized/packy/wide-base-meal-cooler-main.webp", "tone": "#bd2c2c", "slug": "wide-base-meal-cooler"}}
@@ -115,10 +116,7 @@ export function draw(out:HTMLCanvasElement,panel:ReturnType<typeof basePanel>,la
  layers.forEach((mark,index)=>{
   const art=arts[index]
   if(!art&&!mark.word)return
-  const ratio=art?art.width/art.height:Math.max(1,Array.from(mark.word).length*.7)
-  const angle=mark.angle*Math.PI/180,s=Math.abs(Math.sin(angle)),c=Math.abs(Math.cos(angle))
-  const width=Math.min(w/(c+s/ratio),h/(s+c/ratio))*mark.scale/100,height=width/ratio
-  const bw=width*c+height*s,bh=width*s+height*c
+  const {width,height,w:bw,h:bh,angle}=bounds(mark,art,{x,y,w,h})
   function stamp(cx:number,cy:number){
    g.save();g.translate(cx,cy);g.rotate(angle)
    if(art)g.drawImage(art,-width/2,-height/2,width,height)
