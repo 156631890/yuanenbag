@@ -14,7 +14,7 @@
         const qty = new URLSearchParams(location.search).get('qty')
         if (!/^[1-9]\d{0,8}$/.test(qty || '') || Number(qty) > 100000000) return
         document.addEventListener('click', event => {
-          const link = event.target.closest?.('.product-page .shade-select a, .product-page .product-quick-contact a')
+          const link = event.target.closest?.('.product-page .shade-select a, .product-page .product-quick-contact a, .product-page .study-text a[href*="/contact/?bag="]')
           if (!link || link.origin !== location.origin) return
           const url = new URL(link.href)
           if (!url.searchParams.has('qty')) {
