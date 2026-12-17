@@ -1,0 +1,65 @@
+/* Shared page rhythm. Keep reading columns, full-bleed covers and product media independent. */
+#main{
+ --page-inset:28px;--crumb-gap:28px;--crumb-type:14px;
+ --title-type:clamp(36px,3.6vw,56px);--intro-type:clamp(17px,1.3vw,20px);
+ --section-type:clamp(30px,2.7vw,42px);--card-type:clamp(21px,1.6vw,25px);
+ --module-space:clamp(48px,5vw,80px);--intro-space:clamp(32px,3vw,48px);
+ --grid-gap:clamp(20px,2vw,32px);--copy-gap:16px;--rule-gap:18px;--rule-width:38px
+}
+@media(max-width:700px){
+ #main{
+  --page-inset:20px;--crumb-gap:20px;--crumb-type:13px;--title-type:clamp(28px,7.7vw,36px);
+  --intro-type:16px;--section-type:clamp(25px,6.7vw,32px);--card-type:20px;
+  --module-space:40px;--intro-space:26px;--grid-gap:16px;--copy-gap:12px;--rule-gap:14px;--rule-width:30px
+ }
+}
+body main#main>:is(.page-section,.ap,.casebook,.quality-hero):first-child{padding-top:var(--page-inset)}
+body main#main .breadcrumbs{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;
+ font-size:var(--crumb-type);font-weight:400;line-height:1.55;margin:0 0 var(--crumb-gap);padding:0
+}
+body main#main .breadcrumbs>span{gap:9px;min-width:0;overflow-wrap:anywhere}
+body main#main .breadcrumbs :is(a,span){font-size:inherit;line-height:inherit}
+body main#main .breadcrumbs+:is(.ap-intro,.ap-head,.quality-intro,.case-lead,.factory-heading,.catalog-heading,.enquiry-layout,.page-intro,.article-header){
+ margin-top:0;padding-top:0
+}
+body main#main :is(.factory-heading,.catalog-heading,.enquiry-intro,.page-intro,.ap-intro,.article-header,.quality-intro,.ap-head,.case-lead) h1:not(.ye-cover h1){
+ font-size:var(--title-type);margin-block:0;font-weight:600;line-height:1.15;letter-spacing:-.035em;overflow-wrap:break-word
+}
+body main#main :is(.factory-heading,.catalog-heading,.enquiry-intro,.page-intro,.ap-intro,.article-header,.quality-intro) h1::before,
+body main#main .case-copy .design-label::before{
+ content:'';display:block;width:var(--rule-width);height:4px;border-radius:4px;background:#f7b320;margin:0 0 var(--rule-gap)
+}
+body main#main .case-copy .design-label{margin:0 0 var(--copy-gap)}
+body main#main :is(.factory-heading,.catalog-heading,.page-intro,.ap-intro,.ap-head,.enquiry-intro,.case-copy,.quality-intro) :is(h1+p,.lead){
+ font-size:var(--intro-type);line-height:1.6;margin-top:var(--copy-gap);text-wrap:pretty
+}
+body main#main :is(.factory-heading,.catalog-heading,.page-intro,.ap-intro,.ap-head,.enquiry-intro) :is(h1+p,.lead){color:#435c71;margin-bottom:0;max-width:66ch}
+body main#main :is(.factory-heading,.page-intro,.catalog-heading){margin-bottom:var(--intro-space);padding-bottom:0}
+body main#main .ap-intro{padding-bottom:var(--intro-space)}
+body main#main .ap-intro .configure-entry{margin:var(--copy-gap) 0 0}
+body main#main .ap-intro+.mt-group{padding-top:var(--intro-space)}
+body main#main :is(.ap,.casebook){--space:var(--module-space)}
+body main#main :is(.section-heading,.case-heading,.plant-section,.buyer-section-heading,.quality-library-heading,.catalog-group-title,.plant-heading,.detail-section,.projects,.sample-plan,.ap-links,.mt-group)>h2,
+body main#main .page-section>h2{font-size:var(--section-type);font-weight:600;line-height:1.2;letter-spacing:-.03em;text-wrap:pretty}
+body main#main :is(.ap-index,.case-grid,.buyer-guides,.editorial-grid,.product-grid,.plant-cards){gap:var(--intro-space) var(--grid-gap)}
+body main#main :is(.ap-index,.case-grid,.buyer-guides,.editorial-grid,.plant-cards,.bag-info) :is(h2,h3){
+ font-size:var(--card-type);line-height:1.3;font-weight:600;letter-spacing:-.02em;overflow-wrap:break-word
+}
+body main#main :is(.ap-index,.plant-cards) :is(h2,h3){margin-block:var(--copy-gap) 0}
+body main#main :is(.ap-index,.case-grid,.buyer-guides,.editorial-grid,.plant-cards,.bag-info) p{font-size:15px;line-height:1.6}
+body main#main :is(.ap-index,.case-grid,.editorial-grid,.buyer-guides) img{border-radius:var(--curve)}
+body main#main :is(.button:not(.icon-button),.configure-entry){
+ min-height:46px;font-size:15px;line-height:1.35;padding:12px 22px;border-radius:999px;max-width:100%;white-space:normal;text-align:center
+}
+html:lang(zh) body main#main :is(.page-intro,.article-header,.factory-heading,.catalog-heading,.enquiry-intro,.quality-intro,.ap-intro,.case-lead,.ap-head) h1:not(.ye-cover h1){line-height:1.32;letter-spacing:0}
+html:lang(zh) body main#main :is(.ap-index,.case-grid,.buyer-guides,.editorial-grid,.plant-cards,.bag-info) :is(h2,h3){letter-spacing:0;line-height:1.45}
+body main#main .quality-intro .eyebrow{display:none}
+body main#main .plant-section{padding-block:var(--module-space)}
+body main#main :is(.case-grid,.plant-cards){margin-top:var(--grid-gap)}
+body main#main .case-grid small{margin:var(--copy-gap) 0 5px}
+body main#main :is(.plant-cards,.ap-index) :is(h2,h3)+p{margin-top:8px}
+@media(max-width:650px){
+ body main#main .product-grid .bag-info :is(h2,h3){font-size:17px;line-height:1.35}
+ body main#main .product-grid .bag-info p{font-size:14px}
+}
