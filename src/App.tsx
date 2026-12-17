@@ -1,7 +1,7 @@
 import {usePurchaseProfile} from './usePurchaseProfile'
 import {buyerCopy} from './buyer-copy'
 import './buyer-note.css'
-import { Configurator, Library, Portfolio, LineFilm, SamplePlan } from '#page-components'
+import { Configurator, Library, HomeGuides, Portfolio, LineFilm, SamplePlan } from '#page-components'
 import { equipment } from './plant-summary'
 import { Workshop, Factory } from '#page-components'
 import { productFamily, classificationFor } from './product-classification'
@@ -22,7 +22,7 @@ import AnalyticsConsent from './AnalyticsConsent'
 import ProductGallery from './ProductGallery'
 import DocumentationLink from './DocumentationLink'
 import { commercialProfile, commercialFAQ, productEnquiryFAQ } from './commercial-data'
-import { Process, ProcessSection, GuidesSection, GuideMeta, GuideSources, FAQ, FAQSection } from './BuyerResources'
+import { Process, ProcessSection, GuideMeta, GuideSources, FAQ, FAQSection } from './BuyerResources'
 
 type Props={lang:Lang}
 const l=(lang:Lang,en:string,zh:string)=>tx(en,zh)[lang]
@@ -136,7 +136,7 @@ function Home({lang}:Props) {
     <section className="new-products"><div className="section container"><div className="section-heading"><h2>{tx('A closer look at six samples','袋型与冰袋实拍','Bolsas y acumuladores de frío')[lang]}</h2><a className="text-link" href={href('/products/',lang)}>{tx('All products','全部产品','Ver productos')[lang]}<ArrowRight size={17}/></a></div><ProductGrid lang={lang}/></div></section>
     <CustomerBrands lang={lang}/>
     <ProcessSection lang={lang}/>
-    <GuidesSection lang={lang}/>
+    <Suspense fallback={null}><HomeGuides lang={lang}/></Suspense>
     <FAQSection lang={lang}/><CTA lang={lang}/>
   </>
 }

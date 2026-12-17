@@ -71,16 +71,6 @@ export function GuideCards({ lang }: Props) {
   </a>)}</div>
 }
 
-export function GuidesSection({ lang }: Props) {
-  return <section className="buyer-resources-section" id="buying-guides"><div className="section container">
-    <div className="buyer-section-heading">
-      <div><span className="eyebrow">{tx('TECHNICAL & PURCHASING RESOURCES', '选材与采购资源')[lang]}</span><h2>{tx('Choosing materials and sizing your bag', '包装材质与采购指南','Cómo elegir materiales y medidas')[lang]}</h2></div>
-      <div className="buyer-heading-aside"><p>{tx('Practical guidance to make your next sourcing conversation more productive.', '实用的选材与采购参考，让下一次沟通更有效。')[lang]}</p><a className="buyer-heading-link" href={href('/guides/', lang)}>{tx('All buying guides', '查看全部指南', 'Todas las guías')[lang]}<ArrowUpRight size={19} /></a></div>
-    </div>
-    <GuideCards lang={lang} />
-  </div></section>
-}
-
 export function FAQ({ lang, items = faq }: Props & { items?: typeof faq }) {
   const group = useId()
   return <div className="buyer-faq">{items.map((item, i) => <details key={item.q.en} name={group} open={i === 0}>

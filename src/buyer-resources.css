@@ -79,3 +79,32 @@
  .buyer-faq summary{grid-template-columns:18px 1fr 28px;gap:11px;padding:20px 10px;font-size:15px;line-height:1.6}.faq-toggle{width:28px}.faq-answer{padding:0 20px 23px 39px}.faq-answer p{font-size:13px}.buyer-faq-intro>p{font-size:13px;margin-top:18px}
 }
 @media(prefers-reduced-motion:reduce){.buyer-heading-link svg,.buyer-guide-link svg,.buyer-guide-photo img,.faq-toggle svg{display:block;transition:none}}
+
+/* Homepage buying guides */
+.guide-shelf{background:#f2f6f8}
+.guide-shelf .shelf-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:clamp(20px,2.4vw,36px)}
+#guide-shelf-title{margin:0;color:#102e44;line-height:1.1;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.035em}
+.shelf-heading a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:16px;color:#085c92;font-weight:600;text-decoration:none}
+.shelf-heading a:hover{text-decoration:underline;text-underline-offset:4px}
+.shelf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.6vw,26px)}
+.shelf-grid a{display:block;background:white;border-radius:18px;color:#102e44;text-decoration:none;overflow:hidden}
+.shelf-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.shelf-grid a>div{padding:clamp(16px,1.44vw,24px)}
+#main .shelf-grid h3{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:inherit;font-size:clamp(19px,1.5vw,24px);font-weight:600;line-height:1.25;letter-spacing:-.022em;margin:0;text-wrap:balance}
+.shelf-grid svg{flex:none;align-self:flex-start;margin-top:3px;color:#086299}
+#main .shelf-grid p{color:#486072;font-size:15px;line-height:1.54;margin:10px 0 0;text-wrap:pretty}
+.shelf-grid a:is(:hover,:focus-visible){color:#0067a1;box-shadow:0 5px 22px #15395214}
+@media(max-width:1099px){
+ .shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .shelf-heading a{font-size:14px;gap:4px}
+ #guide-shelf-title{font-size:27px}
+ .shelf-grid{grid-template-columns:100%;gap:12px}
+ .shelf-grid a{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center;border-radius:14px;padding:10px;gap:14px}
+ .shelf-grid a>div{padding:5px 3px 5px 0}
+ .shelf-grid img{aspect-ratio:1;border-radius:9px}
+ #main .shelf-grid h3{font-size:18px;gap:4px}
+ #main .shelf-grid p{margin-top:6px;font-size:14px;line-height:1.45}
+ .shelf-grid svg{width:16px;height:16px}
+}
