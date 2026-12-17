@@ -1,0 +1,112 @@
+/* Multilingual legibility and consistent action sizes */
+body main :is(.bag-info,.application-check,.faq-answer,.buyer-guide-copy,.collection-tile,.product-colour-comparison) p,
+body main .detail-block :is(.technical-note,li),body main p.reference-note,
+body main .article-header p.article-meta,body main .editorial-image figcaption,
+body main .product-editorial-figure figcaption,body .footer-bottom,body .footer-bottom a{
+ font-size:14px;line-height:1.6
+}
+body main .faq-answer p,body main .detail-block li{font-size:15px;line-height:1.7}
+body main .article-header p.article-meta{margin-block:14px 0;overflow-wrap:anywhere}
+body main .article-header .lead{margin-bottom:0}
+body main .editorial-image figcaption{color:#485f70;max-width:76ch;margin:12px auto 0;text-wrap:pretty}
+body main .editorial-image img{border-radius:var(--curve)}
+body main .product-editorial-figure figcaption{gap:3px 12px;color:#496174}
+body main :is(.detail-block,.article,.page-intro,.case-copy,.quality-intro) h3{overflow-wrap:break-word}
+body main .button:not(.icon-button),body .cta-section .button{font-size:14px;min-height:44px}
+body main :is(.button,.text-link,.detail-jump-nav a) svg{flex:none}
+body main :is(.bag-info,.ap-index,.case-grid,.editorial-grid) :is(h2,h3){text-wrap:pretty;line-height:1.32}
+body main .bag-card .bag-info{display:flex;flex-direction:column;flex:1;gap:4px}
+body main .bag-card .bag-info p{color:#465f71}
+body main .article-header h1{max-width:38ch}
+html:lang(zh) body main#main :is(.page-intro,.article-header,.factory-heading,.catalog-heading,.enquiry-intro,.quality-intro,.ap-intro) h1{line-height:1.34}
+body .footer a:not(.logo,.footer-social-link){overflow-wrap:anywhere}
+body .footer .footer-top>div>a:not(.logo){font-size:14px;line-height:1.55}
+body .footer .footer-top>div>p{font-size:14px;color:#c9dbe5}
+body .footer .footer-bottom{font-size:13px;gap:16px;flex-wrap:wrap}
+
+/* Keep images on the original neutral sweep and retain the full product. */
+body main .study-frame:has(img:not([hidden])),
+body main .product-editorial-figure>img,body main .product-page .gallery-thumbnails button,
+body main :is(.mt-sample,.ap-sample,.bag-visual,.gallery-main):has(img[src*="/standardized/"]){background:#f6f6f6}
+body main :is(.ap-sample,.mt-sample,.bag-visual,.gallery-main,.study-frame):has(img[src*="/studio13/"]){background:white}
+body main .study-frame:has(img[src*="/custom-insulated-bags/"]){background:#f6f6f4}
+body main .case-tile{aspect-ratio:1.45}
+body main :is(.case-cover,.case-tile):has(img+img){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:white}
+body main :is(.case-cover,.case-tile):has(img+img) img{position:static;min-width:0;min-height:0;object-fit:cover}
+body main .case-cover:has(img+img){grid-template-rows:minmax(0,1fr);overflow:hidden}
+body main :is(.case-cover,.case-tile) img[src$="/02258.webp"]{object-position:50% 57%}
+body main .case-cover:has(img[src$="/02258.webp"]){background:#112d41}
+body main .case-cover img[src$="/02258.webp"]{object-fit:contain}
+body main .case-tile img{display:block}
+body main .case-grid{row-gap:clamp(28px,3vw,46px)}
+body main .project-list img[src$="/counter.webp"]{object-position:center 56%}
+body main .buyer-guide:not(.buyer-guide-featured) .buyer-guide-photo{aspect-ratio:1.35;min-height:0;align-self:center}
+body main .buyer-guide-photo>span{font-size:12px}
+body main .buyer-guide-copy{min-width:0}
+body main .buyer-guide-copy h3{overflow-wrap:anywhere}
+body main .factory-evidence-strip img[src$="/measure.webp"],body main .pl-panel img[src$="/measure.webp"],body main .mt-photo img[src$="/measure.webp"]{object-position:50% 63%}
+body main .custom-split .factory-photo{aspect-ratio:1.4;height:auto;align-self:center}
+
+/* When a separate detail shot is unavailable, use the space for the specifications. */
+body main #applications .application-visual:empty{display:none}
+body main :is(#applications,#materials) .detail-columns:not(:has(figure)),
+body main #features .product-function-layout:not(:has(figure)){display:block}
+body main #features .product-function-layout:not(:has(figure)) .function-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));min-height:0;gap:16px;margin-bottom:24px
+}
+body main #features .product-function-layout:not(:has(figure)) .function-grid>div{
+ background:#f1f6fa;border:0;border-radius:16px;justify-content:flex-start;padding:24px
+}
+@media(min-width:861px){
+ body main :is(#applications,#materials) .detail-columns:not(:has(figure))>div:first-child{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px 5%;align-content:start
+ }
+ body main :is(#applications,#materials) .detail-columns:not(:has(figure)) :is(.detail-list,.application-check){
+  grid-column:2;grid-row:1/5;margin:0;align-self:start
+ }
+ body main :is(#applications,#materials) .detail-columns:not(:has(figure)) :is(h3,p){grid-column:1;margin-block:0}
+}
+@media(max-width:760px){
+ body main#main .article-header h1:not(.ye-cover h1){font-size:clamp(25px,6.9vw,34px);line-height:1.2;letter-spacing:-.025em;overflow-wrap:break-word}
+ body main .article-header .lead{font-size:16px;line-height:1.62}
+ body main .product-page .detail-jump-nav a{min-height:44px;font-size:14px}
+ body main .product-page .product-quick-contact .button{padding-inline:10px;gap:6px}
+ body main .case-lead .case-cover:has(img+img){aspect-ratio:1.34}
+ body main .product-page .product-editorial-figure{margin-inline:auto}
+ body main .buyer-guide:not(.buyer-guide-featured) .buyer-guide-photo{aspect-ratio:1.5}
+ body main .detail-block .detail-block-heading{align-items:center}
+ body main .detail-block-heading svg{flex:none}
+ body main .article .table-scroll{scrollbar-width:thin}
+ body main .product-gallery .gallery-thumbnails{scroll-snap-type:x proximity}
+ body main .product-gallery .gallery-thumbnails button{scroll-snap-align:start}
+ body main :is(.range-tabs,.tour-index) button{min-height:44px}
+ body main :is(.enquiry-form,.product-catalog) :is(input:not([type=checkbox]),textarea,select){font-size:16px}
+ body .footer .footer-top>div>a:not(.logo){padding-block:6px}
+ body .footer-bottom>span{flex-wrap:wrap;row-gap:6px}
+ body:has(main) a.floating-whatsapp{border-radius:24px}
+ html{scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+}
+@media(hover:hover){
+ body main .detail-jump-nav a:hover,body main .case-grid a:hover h3{color:var(--ocean);text-decoration:underline;text-underline-offset:4px}
+}
+@media(prefers-reduced-motion:reduce){
+ body main :is(.case-grid,.bag-card,.project-list,.buyer-guide,.collection-tile) img{transform:none!important;transition:none!important}
+}
+
+body main#main .product-grid .bag-info p,body main#main .application-copy .application-check p,
+body main#main :is(.article,.purchasing-guide) li,body main#main .export-documents p,
+body main#main :is(.contact-facts,.quality-scope,.quality-document-preview) p,
+body main#main :is(.form-note,.enquiry-contact p,.results-bar p,.filter-toggle,.quality-record-status,.quality-count,.buyer-heading-aside p,.buyer-faq-intro p,.liner-applications .technical-note),
+body main#main :is(.check-list li,.quality-filters button,.order-exception,.liner-enquiry p,.capacity-note),
+body main#main .collection-tile p{font-size:14px;line-height:1.62}
+body main#main .product-page .product-quick-contact .button{font-size:14px;line-height:1.35}
+body main#main .study-arrows button{min-height:44px;width:44px}
+body main#main .quality-filters button{min-height:44px}
+body main#main .product-page .gallery-thumbnails{padding-block:3px}
+body main#main .product-page .gallery-thumbnails button:focus-visible{outline-offset:-3px}
+@media(max-width:650px){
+ body main#main .product-page .product-quick-contact .button{padding-inline:6px}
+ body main#main .range-tabs button{font-size:14px;line-height:1.4}
+ body main#main .tour-index button{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+ body main#main .tour-index{grid-auto-rows:1fr}
+}

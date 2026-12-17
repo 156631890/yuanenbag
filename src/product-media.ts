@@ -226,3 +226,15 @@ export function imageLabel(kind: ProductImage['kind'], lang: Lang) {
     structure: tx('Product construction', '袋型与结构', 'Forma y construcción'),
   })[kind][lang]
 }
+
+export function fitPhoto(bag:Bag, gallery:ProductImage[]){
+ // Prefer an unused view of this SKU for the fit check. Keep the matching view
+ // when only a measurement photograph or another product would be available.
+ // Dedicated specification pages already show the second gallery view.
+ if(bag.slug===containerLiner.slug) return gallery[4]
+ if([bubbleRoll.slug,insulationRoll.slug,drumCover.slug].includes(bag.slug)) return gallery[2]
+ const reserved=new Set((['application','detail','structure'] as const).map(k=>imageUrl(productDetailImage(bag.slug,k))))
+ const spare=gallery.slice(1).filter(g=>!reserved.has(imageUrl(g.file))&&!isMeasurementPhoto(g.file))
+ return spare.find(g=>/carrying|loading|cooler-application/.test(g.file))||
+  spare.find(g=>g.kind==='scene'||g.kind==='application')||spare[0]||gallery[1]||gallery[0]
+}

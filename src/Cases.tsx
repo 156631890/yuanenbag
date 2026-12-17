@@ -20,8 +20,9 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
  const product=bags.find(b=>b.slug===lead.product)!
  const url=href(casePath(lead),lang)
  const related=projects.filter(p=>p!==lead).sort((a,b)=>Number(b.group===lead.group)-Number(a.group===lead.group)).slice(0,3)
+ const paired=(p:Project)=>p.slug==='coffee-counter'||p.slug==='cafe-checks'
  const cards=(items:Project[])=><div className="case-grid">{items.map(p=><a key={p.slug} href={href(casePath(p),lang)}>
-  <div className={'case-tile '+(p.images[0].match(/^p2\d\d$/)?'studio-shot':'')}><Shot id={p.images[0]} alt={p.title[lang]}/>{p.film&&<span><Play size={13} fill="currentColor"/> {t('Film','视频','Vídeo')}</span>}</div>
+  <div className={'case-tile '+(p.images[0].match(/^p2\d\d$/)?'studio-shot':'')}><Shot id={p.images[0]} alt={p.title[lang]}/>{paired(p)&&<Shot id={p.images[1]} alt=""/>}{p.film&&<span><Play size={13} fill="currentColor"/> {t('Film','视频','Vídeo')}</span>}</div>
   <small>{sectors[p.group][lang]}</small><h3>{p.title[lang]}<ArrowUpRight size={20}/></h3>
  </a>)}</div>
  return <div className="container casebook">
@@ -33,7 +34,7 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
     <a className="button primary" href={current?href('/contact/',lang)+'?bag='+lead.product:'#gallery'}>{current?t('Request a similar design','咨询相近款式','Solicitar diseño similar'):t('Browse all projects','浏览全部案例','Ver proyectos')}<ArrowRight size={18}/></a>
     {current&&<a className="case-related" href={href('/products/'+lead.product+'/',lang)}>{t('Similar product','相近产品','Producto similar')} · {product.short[lang]} ↗</a>}
    </div>
-   <a href={current?'#gallery':url} className="case-cover"><Shot id={current?lead.images[0]:'table-view'} alt={lead.title[lang]} priority/>
+   <a href={current?'#gallery':url} className="case-cover"><Shot id={current?lead.images[0]:'table-view'} alt={lead.title[lang]} priority/>{current&&paired(lead)&&<Shot id={lead.images[1]} alt="" priority/>}
    <span>{current?t('View details','查看细节','Ver detalles'):lead.title[lang]} <ArrowUpRight size={16}/></span></a>
   </section>
   <section id="gallery">

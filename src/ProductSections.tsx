@@ -2,7 +2,7 @@ import ProductOrderSection from './ProductOrderSection'
 import { ArrowUpRight, Package, Layers3, Snowflake, Ruler, FileText, Clock3 } from 'lucide-react'
 import { tx, type Bag, type Lang } from './data'
 import { href } from './routes'
-import { imageUrl, productDetailImage, imageSize, isMeasurementPhoto } from './product-media'
+import { fitPhoto, productImages, productImageFile, imageUrl, productDetailImage, imageSize, isMeasurementPhoto } from './product-media'
 import { responsiveImage } from './responsive-images'
 import { commercialProfile } from './commercial-data'
 import { OrderOptions, CommercialLeadTimes, StockSizes } from './CommercialDetails'
@@ -29,8 +29,22 @@ export default function ProductSections({bag,lang}:{bag:Bag;lang:Lang}){
  ['seafood-packaging',t('Seafood packing','海鲜装箱','Embalaje de pescado y marisco')]]:[])]
  const heading=(i:number,icon:React.ReactNode)=><div className="detail-block-heading"><span>{String(i+1).padStart(2,'0')}</span><h2>{sections[i][1]}</h2>{icon}</div>
  const contact=`${href('/contact/',lang)}?bag=${bag.slug}`
+ // Some catalogue references resolve to the same standardized hero under several file names.
+ const gallery=productImages(bag)
+ const cooler=bag.image?.startsWith('custom-insulated-bags/')
+ const selected=new Set([gallery[0],fitPhoto(bag,gallery)].filter(Boolean).map(g=>productImageFile(g.file)))
+ const panels=(['application','detail','structure'] as const).map(kind=>{
+  const file=cooler
+   ? kind==='application'?bag.gallery?.[1]:kind==='structure'?bag.gallery?.find(f=>/-(structure|open)\.webp$/.test(f)):undefined
+   : productDetailImage(bag.slug,kind)
+  if(!file||selected.has(productImageFile(file))) return null
+  selected.add(productImageFile(file))
+  return file
+ })
  const visual=(kind:'application'|'detail'|'structure',label:string)=>{
-  const file=productDetailImage(bag.slug,kind)
+  const file=panels[kind==='application'?0:kind==='detail'?1:2]
+  if(!file) return null
+  if(cooler) label=kind==='application'?t('Packing example','搭配示意','Ejemplo de uso'):t('Bag construction','包体结构','Estructura de la bolsa')
   if(isMeasurementPhoto(file)) label=t('Material sample measurement','材料样品测厚','Medición de muestra de material')
  return <figure className={`product-editorial-figure editorial-${kind}`}><img src={imageUrl(file)} alt={`${bag.short[lang]} — ${label}`} {...imageSize(file)} {...responsiveImage(`images/products/${file}`,'(max-width:650px) calc(100vw - 36px), 440px')} loading="lazy"/><figcaption><span>{label}</span><span>{isMeasurementPhoto(file)?t('Material measurement reference · confirm ordered thickness','材料测厚参考 · 订单厚度另行确认','Medición de material · confirmar espesor del pedido'):file.startsWith('photos-2026-09/')?t('Sample photograph · confirm order specifications','样品实拍 · 订单规格另行确认','Fotografía de muestra · confirmar especificaciones'):t('Confirm specifications with the approved sample','以确认样品为准','Confirmar con la muestra aprobada')}</span></figcaption></figure>
  }

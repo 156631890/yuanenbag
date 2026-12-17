@@ -4,7 +4,7 @@ import {type Bag,type Lang,tx} from './data'
 import {href} from './routes'
 import {productFamily} from './product-classification'
 import {responsiveImage} from './responsive-images'
-import {productImages,imageUrl} from './product-media'
+import {productImages,imageUrl,fitPhoto} from './product-media'
 
 const Diagram=lazy(()=>import('./Diagram'))
 export default function ProductStudy({bag,lang}:{bag:Bag;lang:Lang}){
@@ -30,7 +30,8 @@ export default function ProductStudy({bag,lang}:{bag:Bag;lang:Lang}){
   [carry?t('Finish & load','工艺与承重','Acabado y carga'):t('Sample check','验样要点','Revisión'),bag.considerations[0]?.[lang]||bag.short[lang],carry?t('Inspect the seams, handle attachments and printed areas after loading. Request the load test conditions for your own size.','装载后查看接缝、提手连接和印刷区域。请按订购尺寸确认承重测试条件。','Revise costuras, asas e impresión con carga. Pida las condiciones de ensayo para la medida elegida.'):bag.considerations[1]?.[lang]||bag.answer[lang]]
  ]
  const sample=family==='takeaway'?(bag.slug.includes('milk-tea')?'tea-service':bag.slug.includes('cake')?'cake-box-trim':bag.slug.includes('bakery')?'bakery-counter':'takeaway-sizes'):''
- const frames=[gallery.find(g=>g.kind==='scene'||g.kind==='application')||gallery[1]||gallery[0],gallery.find(g=>g.kind==='material'||g.kind==='structure')||gallery[2]||gallery[0],gallery.find(g=>g.kind==='detail')||gallery[gallery.length-1]]
+ const fit=fitPhoto(bag,gallery)
+ const frames=[fit,gallery.find(g=>g.kind==='material'||g.kind==='structure')||gallery[2]||gallery[0],gallery.find(g=>g.kind==='detail')||gallery[gallery.length-1]]
  return <section className="study" id="sample-check">
    <div className="study-text">
     <div className="design-label">{bag.short[lang]}</div>
