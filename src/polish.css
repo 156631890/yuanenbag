@@ -34,12 +34,17 @@ body main .case-tile{aspect-ratio:1.45}
 body main :is(.case-cover,.case-tile):has(img+img){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:white}
 body main :is(.case-cover,.case-tile):has(img+img) img{position:static;min-width:0;min-height:0;object-fit:cover}
 body main .case-cover:has(img+img){grid-template-rows:minmax(0,1fr);overflow:hidden}
-body main :is(.case-cover,.case-tile) img[src$="/02258.webp"]{object-position:50% 57%}
-body main .case-cover:has(img[src$="/02258.webp"]){background:#112d41}
-body main .case-cover img[src$="/02258.webp"]{object-fit:contain}
+/* The two portrait film posters have handles starting just above the upper third. */
+body main .case-grid:has(img:is([src$="/02249.webp"],[src$="/02258.webp"]))>a:nth-child(-n+3) .case-tile{aspect-ratio:1.12}
+body main :is(.case-cover,.case-tile) img:is([src$="/02258.webp"],[src$="/02249.webp"]){object-position:50% 45%}
+body main .case-cover:has(img:is([src$="/02258.webp"],[src$="/02249.webp"])){aspect-ratio:1.12;width:100%;min-height:0}
+@media(min-width:541px) and (max-width:1000px){
+ body main .case-grid:has(img:is([src$="/02249.webp"],[src$="/02258.webp"]))>a:nth-child(4) .case-tile{aspect-ratio:1.12}
+}
 body main .case-tile img{display:block}
 body main .case-grid{row-gap:clamp(28px,3vw,46px)}
-body main .project-list img[src$="/counter.webp"]{object-position:center 56%}
+body main .project-list:has(img[src$="/counter.webp"]) a>div{aspect-ratio:1.14}
+body main .project-list img[src$="/counter.webp"]{object-position:center 45%}
 body main .buyer-guide:not(.buyer-guide-featured) .buyer-guide-photo{aspect-ratio:1.35;min-height:0;align-self:center}
 body main .buyer-guide-photo>span{font-size:12px}
 body main .buyer-guide-copy{min-width:0}
