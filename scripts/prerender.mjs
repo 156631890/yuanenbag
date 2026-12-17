@@ -22,7 +22,7 @@ const criticalStyles = new Beasties({
   pruneSource: false,
   fonts: false,
   // Consent UI is client-rendered; preserve relational selectors the extractor cannot match.
-  allowRules: [/ye-ranges/, /^\.analytics-/, /:has\(/],
+  allowRules: [/\.page-intro.*\.eyebrow/, /ye-ranges/, /^\.analytics-/, /:has\(/],
   logLevel: 'error',
 })
 const urls = []
