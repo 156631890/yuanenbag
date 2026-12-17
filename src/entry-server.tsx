@@ -159,7 +159,7 @@ export function render(path = '/', indexable = false) {
     ? ['src/EditorialArticlePage.tsx', `src/articles/${page.slug}.ts`]
     : ['guides', 'guideArchive', 'industryArchive'].includes(page.type) ? ['src/EditorialPages.tsx'] : []
   const initialModules = editorialModules.length ? editorialModules : clientModule ? [clientModule] : []
-  if (page.type==='bag') initialModules.push('src/ProductStudy.tsx')
+  // The below-fold sample study is rendered on the server and hydrated in its own boundary.
   if (['home','custom','applications'].includes(page.type)) initialModules.push('src/Showroom.tsx')
   return {html:renderToString(<App path={path}/>),head,lang:locales[lang].tag,url,clientModule,clientModules:initialModules}
 }

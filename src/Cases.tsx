@@ -1,6 +1,7 @@
 import {Lookbook} from './Lookbook'
 import DetailZoom from './DetailZoom'
-import {useState,useRef} from 'react'
+import {BrandEdit,MotionSamples} from '#page-components'
+import {Suspense,useState,useRef} from 'react'
 import {ArrowUpRight,ArrowRight,Play} from 'lucide-react'
 import {tx,bags,type Lang} from './data'
 import {href} from './routes'
@@ -8,8 +9,14 @@ import {projects,projectFile,sectors,casePath,type Project} from './projects'
 import {responsiveImage} from './responsive-images'
 import './cases.css'
 
+const inks:Record<string,string[]>={
+ 'coffee-counter':['e6a5bd','42bacb'],'bakery-counter':['ede6d4','362b29'],'takeaway-sizes':['ffd45a','eb813c'],
+ 'tea-service':['b1bf93','385947'],'cake-box-trim':['faf1df','be3734'],'fold-over':['ffd344','292627'],
+ 'one-or-two':['bfdce9','245b87'],'cafe-checks':['eae0ca','aa3237','2b3f5a'],'ink-landscapes':['e6e6e2','242e41'],
+ 'monochrome':['ffffff','151515'],'tea-lettering':['802029','f6d8aa'],'mixed-colours':['8c2825','abb879']
+}
 function Shot({id,alt,priority=false}:{id:string;alt:string;priority?:boolean}){
- const file=id==='table-view'?'images/tour/table.webp':projectFile(id)
+ const file=id.startsWith('folio/')?'images/'+id+'.webp':id==='table-view'?'images/tour/table.webp':projectFile(id)
  return <img src={import.meta.env.BASE_URL+file} {...responsiveImage(file,priority?'(max-width:760px) 95vw, 54vw':'(max-width:680px) 92vw, (max-width:1000px) 46vw, 620px')} loading={priority?'eager':'lazy'} alt={alt}/>
 }
 
@@ -27,7 +34,7 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
  const paired=(p:Project)=>p.slug==='coffee-counter'||p.slug==='cafe-checks'
  const cards=(items:Project[])=><div className="case-grid">{items.map(p=><a key={p.slug} href={href(casePath(p),lang)}>
   <div className={'case-tile '+(p.images[0].match(/^p2\d\d$/)?'studio-shot':'')}><Shot id={p.images[0]} alt={p.title[lang]}/>{paired(p)&&<Shot id={p.images[1]} alt=""/>}{p.film&&<span><Play size={13} fill="currentColor"/> {t('Film','视频','Vídeo')}</span>}</div>
-  <small>{sectors[p.group][lang]}</small><h3>{p.title[lang]}<ArrowUpRight size={20}/></h3>
+  <small>{sectors[p.group][lang]}<span aria-hidden="true" className="inks">{inks[p.slug]?.map(c=><i key={c} style={{background:'#'+c}}/>)}</span></small><h3>{p.title[lang]}<ArrowUpRight size={20}/></h3>
  </a>)}</div>
  return <div className="container casebook">
   <nav className="breadcrumbs"><a href={href('/',lang)}>{t('Home','首页','Inicio')}</a> / {current?<><a href={href('/cases/',lang)}>{title}</a> / {lead.title[lang]}</>:title}</nav>
@@ -41,7 +48,7 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
    <a href={current?'#gallery':url} className="case-cover"><Shot id={current?lead.images[0]:'table-view'} alt={lead.title[lang]} priority/>{current&&paired(lead)&&<Shot id={lead.images[1]} alt="" priority/>}
    <span>{current?t('View details','查看细节','Ver detalles'):lead.title[lang]} <ArrowUpRight size={16}/></span></a>
   </section>
-  {!current&&<><h2 className="studio-title">{t('Studio details','样袋细节实拍','Detalles de estudio')}</h2><div className="case-studio">
+  {!current&&<><Suspense fallback={null}><BrandEdit lang={lang}/></Suspense><h2 className="studio-title">{t('Studio details','样袋细节实拍','Detalles de estudio')}</h2><div className="case-studio">
    {(['01023','01033','01036'] as const).map((id,i)=>{
     const file='images/showroom/'+id+'.webp'
     const label=[t('Contrasting handles','拼色提手','Asas en contraste'),t('Side panels','侧面配色','Paneles laterales'),t('Bag proportions','袋型比例','Proporciones')][i]
@@ -57,6 +64,7 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
   <section id="gallery">
    {current?<><div className="case-heading"><h2>{t('A closer look','细节实拍','En detalle')}</h2><a href={href('/cases/',lang)}>{t('All projects','全部案例','Todos los proyectos')} ↗</a></div>
     <div className="case-angles" data-project={lead.slug}>{lead.film&&<figure><video controls playsInline preload="none" aria-label={lead.title[lang]} poster={import.meta.env.BASE_URL+projectFile(lead.film)} src={import.meta.env.BASE_URL+'images/projects/'+lead.film+'.mp4'}/><figcaption>{t('Format reference · silent film','袋型参考 · 无声视频','Formato de referencia · sin sonido')}</figcaption></figure>}
+     {({'cafe-checks':'01311',monochrome:'01182'} as Record<string,string>)[lead.slug]&&<figure><Shot id={'folio/'+(lead.slug==='monochrome'?'01182':'01311')} alt={lead.title[lang]}/><figcaption>{t('On location','门店实拍','En la cafetería')}</figcaption></figure>}
      {lead.images.filter(id=>id!==lead.film).map((id,i)=><figure key={id}><Shot id={id} alt={lead.title[lang]+' · '+(i+1)}/><figcaption>{lead.title[lang]} / 0{i+1}</figcaption></figure>)}
     </div>
     <Lookbook lang={lang} project={lead.slug}/>
@@ -67,5 +75,6 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
     {cards(projects.filter(p=>filter==='all'||p.group===filter))}
    </>}
   </section>
+  {!current&&<Suspense fallback={null}><MotionSamples lang={lang}/></Suspense>}
  </div>
 }

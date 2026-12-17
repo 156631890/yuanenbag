@@ -71,3 +71,5 @@ export {default as ProjectLinks} from './ProjectLinks'
 
 export {default as ProcessFilms} from './ProcessFilms'
 export {default as SampleFilms} from './SampleFilms'
+export {default as BrandEdit} from './BrandEdit'
+export {default as MotionSamples} from './MotionSamples'

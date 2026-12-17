@@ -78,3 +78,5 @@ export const ProjectLinks=lazy(()=>import('./ProjectLinks'))
 
 export const ProcessFilms=lazy(()=>import('./ProcessFilms'))
 export const SampleFilms=lazy(()=>import('./SampleFilms'))
+export const BrandEdit=lazy(()=>import('./BrandEdit'))
+export const MotionSamples=lazy(()=>import('./MotionSamples'))

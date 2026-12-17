@@ -12,6 +12,7 @@ for (const { source, file, left, top, width, height } of Object.values(crops)) {
 }
 const standardized = JSON.parse(await readFile('src/standardized-product-images.json', 'utf8'))
 const sources = [
+  ...'01182 01185 01248 01256 01268 01307 01311 01779 01892 01922'.split(' ').map(id=>'images/folio/'+id+'.webp'),
   ...'01280 01245 01316 02508 02866 01785 01841 01930'.split(' ').map(id=>'images/collection17/'+id+'.webp'),
   ...'01019 01023 01028 01032 01033 01035 01036 00258 00260 00668 00669 00670 02427 02869 02490'.split(' ').map(id=>'images/showroom/'+id+'.webp'),
   ...['00226','00237','00248','00259','00672','00678','00684','00690','00888','00894','00907','00915','00923','00927','00921','00922','00882','00916'].map(id=>'images/colour-room/'+id+'.webp'),
