@@ -29,7 +29,7 @@ export function template(slug:string,single:boolean):Model|undefined{
  if(slug.includes('food-service'))return 'meal'
  return single?'cup':'tote'
 }
-export type Mark={angle:number;font:string;tile:boolean;x:number;y:number;scale:number;art:string;ink:string;mode:string;word:string}
+export type Mark={spot?:string;mirror?:boolean;angle:number;font:string;tile:boolean;x:number;y:number;scale:number;art:string;ink:string;mode:string;word:string}
 export const fresh=():Mark=>({angle:0,font:'Arial',tile:false,x:50,y:50,scale:75,art:'',mode:'original',ink:'#102c45',word:''})
 export function surface(w=900,h=900){
  const c=document.createElement('canvas');c.width=w;c.height=h;return c
@@ -118,7 +118,7 @@ export function draw(out:HTMLCanvasElement,panel:ReturnType<typeof basePanel>,la
   if(!art&&!mark.word)return
   const {width,height,w:bw,h:bh,angle}=bounds(mark,art,{x,y,w,h})
   function stamp(cx:number,cy:number){
-   g.save();g.translate(cx,cy);g.rotate(angle)
+   g.save();g.translate(cx,cy);g.rotate(angle);if(mark.mirror)g.scale(-1,1)
    if(art)g.drawImage(art,-width/2,-height/2,width,height)
    else{
     g.font='bold '+height*.86+'px '+mark.font;g.textAlign='center';g.textBaseline='middle';g.fillStyle=mark.ink;g.fillText(mark.word,0,0,width)

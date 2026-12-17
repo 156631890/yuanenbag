@@ -6,7 +6,7 @@ import {dims,matched,panelH,foldY,type Fit} from './Fit'
 import patterns from './patterns.json'
 
 // Front, back, right gusset. The opposite gusset is deliberately unprinted.
-export type Scene={model:Model;fit:Fit;faces:Mark[][];art:(HTMLCanvasElement|undefined)[][];lang:Lang;color:string;face:number}
+export type Scene={method?:number;sync?:boolean;model:Model;fit:Fit;faces:Mark[][];art:(HTMLCanvasElement|undefined)[][];lang:Lang;color:string;face:number}
 export function zone(m:Model,f:Fit,i:number){
  const w=i<2?f.w:f.d,h=panelH(m,f),pad=m==='cart'&&i<2?.34:.11
  // Medium side panel from 53862.ai: two 65 × 133 mm sections, split at the gusset.
@@ -116,6 +116,19 @@ export default function Pattern({scene:s,select,move,index=0,mini=false,focus=fa
      g.beginPath();g.arc(px(x),py(y),radius,0,Math.PI*2);g.fill();g.stroke()
     }
     if(focus){
+     const cx=px(rect.x+rect.w/2),cy=py(rect.y+rect.h/2)
+     const distance=(x:number,y:number,r:number,t:number,n:number)=>{
+      if(Math.hypot(r-x,t-y)<54)return
+      g.strokeStyle='#00677a';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.lineTo(r,t);g.stroke()
+      const value=Number(n.toFixed(1))+' mm'
+      g.font='bold 34px Arial';g.textAlign='center'
+      const mid=(x+r)/2,base=(y+t)/2
+      g.fillStyle='#ffffffed';g.fillRect(mid-83,base-25,166,50)
+      g.fillStyle='#044958';g.fillText(value,mid,base+12,158)
+     }
+     distance(px(0),cy,px(rect.x),cy,rect.x)
+     distance(cx,py(0),cx,py(rect.y),rect.y)
+     g.strokeStyle='#00b2bc'
      g.setLineDash([9,7]);g.lineWidth=2
      if(mark.x===50)g.strokeRect(px(b.x+b.w/2),py(b.y),1,b.h*k*z)
      if(mark.y===50)g.strokeRect(px(b.x),py(b.y+b.h/2),b.w*k*z,1)

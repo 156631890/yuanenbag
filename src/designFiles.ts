@@ -1,6 +1,6 @@
 import {validFit,type Fit} from './Fit'
 import {fresh,surface,picture,type Mark,type Model} from './mockup'
-export type Layout={fit?:Fit;color:string;faces:Mark[][]}
+export type Layout={sync?:boolean;method?:number;fit?:Fit;color:string;faces:Mark[][]}
 export const blank=():Layout=>({color:'',faces:[[fresh()],[fresh()],[fresh()]]})
 export function save(blob:Blob,name:string){
  const a=document.createElement('a'),url=URL.createObjectURL(blob)
@@ -30,12 +30,14 @@ export async function restore(json:string,model:Model,slug:string){
  const d=JSON.parse(json),data:Layout=d.state
  const valid=(v:number,a:number,b:number)=>Number.isFinite(v)&&v>=a&&v<=b
  const hex=(s:string)=>typeof s==='string'&&/^#[a-f0-9]{6}$/i.test(s)
+ if(data.sync!==undefined&&typeof data.sync!=='boolean'||data.method!==undefined&&![0,1,2,3].includes(data.method))throw Error()
  if(data.fit!==undefined&&!validFit(data.fit,model))throw Error()
  if(d.version!==2||d.model!==model||d.slug!==slug||!(data.color===''||hex(data.color))||!Array.isArray(data.faces)||data.faces.length!==3)throw Error()
  const images:Record<string,HTMLImageElement>={}
  for(const group of data.faces){
   if(!Array.isArray(group)||!valid(group.length,1,3))throw Error()
   for(const m of group){
+   if(m.mirror!==undefined&&typeof m.mirror!=='boolean'||m.spot!==undefined&&(typeof m.spot!=='string'||!/^[A-Za-z0-9 .-]{0,28}$/.test(m.spot)))throw Error()
    if(!valid(m.x,0,100)||!valid(m.y,0,100)||!valid(m.scale,10,100)||!valid(m.angle,-180,180)||typeof m.tile!=='boolean'||!hex(m.ink)||!['Arial','Georgia','monospace'].includes(m.font)||!['original','mono'].includes(m.mode)||typeof m.word!=='string'||m.word.length>32||/[\r\n]/.test(m.word)||typeof m.art!=='string'||!/^(tea|smile|dots|logo-[\d-]{1,24})?$/.test(m.art))throw Error()
    if(!m.art||images[m.art])continue
    const uploaded=m.art.startsWith('logo-')
@@ -46,6 +48,7 @@ export async function restore(json:string,model:Model,slug:string){
    images[m.art]=image
   }
  }
+ if(data.sync)data.faces[1]=data.faces[0].map(m=>({...m}))
  return {data,images}
 }
 // A4 proof with a rasterized multilingual page, embedded locally as JPEG.

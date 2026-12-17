@@ -1,3 +1,5 @@
+import {Ink,methods} from './Ink'
+import {Surround,Film,SectionView} from './Scenes'
 import {proof} from './proof'
 import Press,{legend} from './Press'
 import {mm} from './placement'
@@ -47,7 +49,7 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
   const [a,b]=redo?[future,past]:[past,future],target=a.current.pop()
   if(target){timer.current++;b.current.push(state);update(target);last.current.id='';setLink('');note('')}
  }
- function replace(group:Mark[],key=''){edit({...state,faces:faces.map((v,i)=>i===face?group:v)},key)}
+ function replace(group:Mark[],key=''){edit({...state,faces:faces.map((v,i)=>i===face?group:state.sync&&i<2&&face<2?group.map(m=>({...m})):v)},key)}
  function patch(v:Partial<Mark>){replace(layers.map((m,i)=>i===active?{...m,...v}:m),face+'-'+active+'-'+Object.keys(v).join())}
  const fail=t('Check the file and product template.','请核对文件和袋型是否匹配。','Compruebe el archivo y el modelo.')
  async function openDraft(json:string){
@@ -55,7 +57,7 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
   try{
    const result=await restore(json,model,slug)
    if(seq!==timer.current)return
-   if(result.data.fit){mode(1);tab(0)}
+   if(result.data.fit){mode(1);tab(0);setLoad(result.data.fit.pack?3:0);show(!!result.data.fit.pack)}
    I(old=>({...old,...result.images}));edit(result.data);F(0);setIndex(0)
    note(t('Design loaded','已恢复设计','Diseño cargado'))
   }catch{note(fail)}
@@ -75,7 +77,12 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  const panels=useMemo(()=>photo?[0,1,2].map(i=>basePanel(model,photo,color,i,angles[i])):[],[model,photo,color,angles])
  const art=useMemo(()=>faces.map(group=>group.map(m=>images[m.art]?artwork(images[m.art],m.art,m.mode,m.ink):undefined)),[images,JSON.stringify(faces.map(group=>group.map(m=>[m.art,m.ink,m.mode])))])
  const [focus,zoomPanel]=useState(false)
- const [open,show]=useState(false)
+ const [setting,locationSet]=useState(0),[loadLevel,setLoad]=useState(0)
+ const [command,send]=useState({to:0,animate:false})
+ const open=command.to>=.5
+ function show(value:boolean){send({to:value?1:0,animate:true})}
+ function chooseLocation(i:number){locationSet(i);mode(1)}
+ function demo(i:number){setLoad(i);mode(1);show(true)}
  const fit=useMemo(()=>state.fit||initial(model),[state.fit,model])
  useEffect(()=>{
   const match=catalogue.match(/(\d+)×(\d+)×(\d+)/)
@@ -88,7 +95,7 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
   const next={...fit,w:+match[1]*10,d:+match[2]*10,h:+match[3]*10}
   if(validFit(next,model))edit({...state,fit:next})
  },[catalogue])
- const scene={model,lang,face,color:color||tone(model),faces,art,photo,fit,open}
+ const scene={model,lang,face,method:state.method,sync:state.sync,color:color||tone(model),faces,art,photo,fit,open}
  const linked=viewMode===1||viewMode===3
  const active3D=linked||!!state.fit
  const select=(i:number,j=0)=>{timer.current++;setIndex(j);F(i)}
@@ -100,8 +107,8 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  const bases=useMemo(()=>active3D?materials(scene):[],[model,color,skinKey,photo,active3D])
  const skins=useMemo(()=>textures(scene,bases),[bases,faces,art])
  const changed=tool===2||!!state.fit||viewMode===3||!!color||faces.flat().some(m=>m.art||m.word)
- const meta=['DESIGN / '+model+' / '+(color||'Original'),active3D?describe(fit)+(crowded?' · verify load clearance':''):'',...faces.map((group,i)=>{
-  const parts=group.map((m,j)=>!m.art&&!m.word?'':[m.art.startsWith('logo-')?'Logo':m.art||m.word,m.art&&m.mode==='original'&&!['smile','tea'].includes(m.art)?'original':m.ink,active3D?legend(scene,i,j):'XY '+mm(m.x)+'%, '+mm(m.y)+'%',mm(m.scale)+'%',m.angle+'°',m.tile?'repeat':'',m.word?m.font:''].filter(Boolean).join(' · ')).filter(Boolean)
+ const meta=['DESIGN / '+model+' / '+(color||'Original')+(state.method?' · '+methods[state.method]:'')+(state.sync?' · linked front/back':''),active3D?describe(fit)+(crowded?' · verify load clearance':''):'',...faces.map((group,i)=>{
+  const parts=group.map((m,j)=>!m.art&&!m.word?'':[m.art.startsWith('logo-')?'Logo':m.art||m.word,m.art&&m.mode==='original'&&!['smile','tea'].includes(m.art)?'original':m.ink,active3D?legend(scene,i,j):'XY '+mm(m.x)+'%, '+mm(m.y)+'%',mm(m.scale)+'%',m.angle+'°',m.tile?'repeat':'',m.word?m.font:'',m.spot?.trim(),m.mirror?'mirrored':''].filter(Boolean).join(' · ')).filter(Boolean)
   return parts.length?['Front','Back','Side'][i]+' · '+parts.join(' / '):''
  })].filter(Boolean).join('\n')
  useEffect(()=>{
@@ -121,7 +128,7 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
   }else draw(c,p,faces[i],art[i]);g.drawImage(c,12+596*i,86,584,584);g.fillText(sides[i]+(i&&!active3D&&!angles[i]?'  /  '+t('Layout','示意','Esquema'):''),30+i*596,737)})
  const data=sheet.toDataURL('image/jpeg',.91)
  V(data);change(meta,data,color)
- },[faces,panels,art,lang,state.fit,skins,viewMode,tool])
+ },[faces,panels,art,lang,state.fit,skins,viewMode,tool,state.method,state.sync])
  async function load(id:string,src:string){
  const seq=++timer.current
  try{
@@ -142,15 +149,15 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  </nav>
  return <section ref={studio} className="designer" data-tool={tool} aria-label={t('Design studio','可视化定制','Diseñador')}>
  <div className="ds-stage">
- <div className="ds-top"><b>YUANEN　/　{model.toUpperCase()}</b><button onClick={()=>{timer.current++;edit(starting());F(0);setIndex(0);E(false)}}>{t('Reset','重置','Restablecer')} ↺</button></div>
+ <div className="ds-top"><b>YUANEN　/　{model.toUpperCase()}</b><button onClick={()=>{timer.current++;edit(starting());locationSet(0);show(false);setLoad(0);F(0);setIndex(0);E(false)}}>{t('Reset','重置','Restablecer')} ↺</button></div>
  <div className="ds-faces orbit-tabs">
  <button aria-pressed={viewMode===0} onClick={()=>{if(model==='foil'&&face===2)select(0);tab(1);mode(0)}}>{t('Design','设计','Diseño')}</button>
  <button aria-pressed={viewMode===1} onClick={()=>{if(model==='foil'&&face===2)select(0);mode(1)}}>3D · 360°</button>
  <button aria-pressed={viewMode===3} onClick={layout}>{t('2D layout','二维排版','Plano 2D')}</button>
  {refs&&<button aria-pressed={viewMode===2} onClick={()=>{mode(2);tab(0)}}>{t('Samples','实拍参考','Muestras')}</button>}
  </div>
- {viewMode===3?<><Pattern index={active} focus={focus} scene={scene} select={select} move={move}/>
- <div className="net-info">{sides[face]} · {t('Guide','参考区','Guía')} {Math.round(box.w)} × {Math.round(box.h)} mm <button aria-pressed={focus} onClick={()=>zoomPanel(!focus)}>{focus?t('All panels','全图','Todo'):t('Enlarge','放大','Ampliar')}</button></div></>:viewMode===1?<Orbit {...scene} skins={skins}/>:viewMode===2&&refs?<div className="orbit-sample">
+ {viewMode===4?<Film model={model} lang={lang}/>:viewMode===3?<><Pattern index={active} focus={focus} scene={scene} select={select} move={move}/>
+ <div className="net-info">{sides[face]} · {t('Guide','参考区','Guía')} {Math.round(box.w)} × {Math.round(box.h)} mm <button aria-pressed={focus} onClick={()=>zoomPanel(!focus)}>{focus?t('All panels','全图','Todo'):t('Enlarge','放大','Ampliar')}</button></div></>:viewMode===1?<Orbit {...scene} skins={skins} command={command} seek={(to,animate)=>send({to,animate})} load={loadLevel===3&&!fit.pack?0:loadLevel} setting={setting}/>:viewMode===2&&refs?<div className="orbit-sample">
  <img src={import.meta.env.BASE_URL+refs[face]} alt={t('Reference sample','样品参考','Muestra de referencia')}/>
  {model==='tote'&&<button onClick={()=>example(!other)}>{other?t('Coffee bag','咖啡袋','Café'):t('Tea bag','茶饮袋','Té')} ↔</button>}
  <small>{t('Original sample · design changes are shown in Design and 3D','原始样品，设计改动请切换至设计或三维查看','Muestra original · vea los cambios en Diseño y 3D')}</small>
@@ -164,7 +171,7 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  el.onpointermove=ev=>{if(el.hasPointerCapture(ev.pointerId)){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>patch({x:bound(mark.x+(ev.clientX-startX)*30000/rect.width/w),y:bound(mark.y+(ev.clientY-startY)*30000/rect.height/h)}))}}
  el.onlostpointercapture=()=>{el.onpointermove=null}
  }}/>}
- <div className="ds-faces">{sides.map((s,i)=>viewMode!==2&&model==='foil'&&i===2?null:<button key={s} aria-pressed={face===i} onClick={()=>{timer.current++;setIndex(0);F(i)}}>{viewMode===2&&!['cup','tote','meal'].includes(model)?t('View','视图','Vista')+' '+(i+1):s}</button>)}</div>
+ <div hidden={viewMode===4} className="ds-faces">{sides.map((s,i)=>viewMode!==2&&model==='foil'&&i===2?null:<button key={s} aria-pressed={face===i} onClick={()=>{timer.current++;setIndex(0);F(i)}}>{viewMode===2&&!['cup','tote','meal'].includes(model)?t('View','视图','Vista')+' '+(i+1):s}</button>)}</div>
  {viewMode===0&&<> <button className="ds-boundary" aria-pressed={guides} onClick={()=>guide(!guides)}>{guides?'☑':'☐'} {t('Layout guide · not a dieline','排版参考线 · 非生产刀版','Guía orientativa · no es un troquel')}</button>
  <small className={face?'ds-flat':''}>{angles[face]?t('Sample-based simulation · print position is approximate','样袋底图模拟，印刷位置以打样为准','Simulación sobre muestra · posición aproximada'):face?t('Flat artwork layout · illustrative only','平面排版示意，非实拍','Esquema plano orientativo'):t('Drag your artwork on the bag. Sample colours may vary.','可直接拖动图案，实际色彩以样品为准。','Arrastre el diseño. El color de la muestra puede variar.')}</small></>}
  {tools}
@@ -173,8 +180,9 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  <div className="studio-title"><span>YUANEN　/　{model.toUpperCase()}</span><h2>{t('Design your bag','可视化定制','Diseñe su bolsa')}</h2></div>
  {tools}
  <>
+ {tool===0&&(viewMode===1||viewMode===4)&&<Surround lang={lang} scene={setting} choose={chooseLocation} media={viewMode===4} watch={()=>mode(viewMode===4?1:4)} model={model} load={loadLevel===3&&!fit.pack?0:loadLevel} pack={!!fit.pack} fill={demo}/>}
  {linked&&<>
- <div className="net-card" hidden={tool===2}>
+ <div className="net-card"  hidden={tool===2||tool===0&&viewMode===1}>
  <div className="ds-top"><b>{matched(model,fit)?t('Dieline reference','刀版参考','Troquel de referencia'):t('Panel layout','分面示意','Esquema de caras')}</b>
  <button onClick={()=>viewMode===1?layout():mode(1)}>{viewMode===1?t('Edit in 2D','编辑展开图','Editar en 2D'):'3D · 360°'} ↗</button></div>
  {viewMode===1?<Pattern mini scene={scene} select={i=>{select(i);layout()}} move={move}/>:<canvas className="net-proof" width="900" height="900" ref={el=>{if(el)render(el,model,color,skins,[28,208,77][face],15,1,fit)}}/>}
@@ -182,12 +190,13 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  {face===2&&!extra[model]&&mark.tile&&<strong>{t('Side fold crosses this panel. Check logo placement.','侧褶穿过此面，请核对标志位置。','El pliegue cruza esta cara. Revise el logotipo.')}</strong>}
  {(mark.art||mark.word)&&(mark.tile||mark.scale>92||[mark.x,mark.y].some(n=>n<5||n>95))&&<strong role="status">{t('Near guide edge · check bleed and folds','图案接近参考区边缘，请核对出血和折线','Revise sangrado y pliegues en los bordes')}</strong>}
  </div>
- {tool===0&&model!=='foil'&&<Packing key={JSON.stringify(fit.pack)||model} m={model} f={fit} lang={lang} apply={v=>{edit({...state,fit:v});show(!!v.pack);mode(1)}}/>}
+ {tool===0&&model!=='foil'&&<Packing key={JSON.stringify(fit.pack)||model} m={model} f={fit} lang={lang} apply={v=>{edit({...state,fit:v});setLoad(v.pack?3:0);show(!!v.pack);mode(1)}}/>}
  {fit.pack&&<strong className="load-note" role="status">{fit.pack[4]} × {fit.pack.slice(1,4).join(' × ')} mm · {crowded?t('Insufficient clearance','预留不足，需调整尺寸','Espacio insuficiente'):t('Trial fit · verify sample','模拟试装，需实物确认','Verificar con muestra')}</strong>}
  </>}
  <div hidden={tool!==0} className="studio-section">
  {linked?<><FitControls model={model} lang={lang} f={fit} open={open} toggle={()=>{if(viewMode===3)mode(1);show(viewMode===3||!open)}} set={(v,key)=>edit({...state,fit:v},key)}/>
- {!state.fit&&<button className="fit-link" onClick={()=>edit({...state,fit})}>{t('Use these dimensions','采用当前尺寸和工艺','Usar estas medidas')}</button>}</>:<button className="fit-link"  onClick={()=>{if(model==='foil'&&face===2)select(0);mode(1)}}>{t('3D · Size & finish','3D · 调整尺寸和工艺','3D · Medidas y acabado')} ↗</button>}
+ <SectionView lang={lang} finish={fit.finish} color={scene.color}/>
+ {!state.fit&&<button className="fit-link"  onClick={()=>edit({...state,fit})}>{t('Use these dimensions','采用当前尺寸和工艺','Usar estas medidas')}</button>}</>:<button className="fit-link"  onClick={()=>{if(model==='foil'&&face===2)select(0);mode(1)}}>{t('3D · Size & finish','3D · 调整尺寸和工艺','3D · Medidas y acabado')} ↗</button>}
  <div className="ds-top"><b>{t('Bag colour','袋身颜色','Color')}</b><output>{color||t('Original','原色','Original')}</output></div>
  <div className="ds-chips">{palette.map(c=><button aria-label={c||'Original'} key={c} aria-pressed={color===c} onClick={()=>dye(c)}><span style={{background:c||'linear-gradient(135deg,#eee 46%,#c83131 47% 53%,#fff 54%)'}}/></button>)}
  <label className="ds-color">＋<input aria-label={t('Custom colour','自选颜色','Color personalizado')} type="color" value={color||'#103757'} onChange={e=>dye(e.target.value)}/></label></div>
@@ -224,6 +233,7 @@ export default function DesignStudio({catalogue,lang,model,change,slug,title}:Pr
  <div className="ds-faces"><button aria-pressed={mark.tile} onClick={()=>patch({tile:!mark.tile})}>{t('Repeat','平铺','Repetir')}</button>
  <button onClick={()=>patch({x:50,y:50})}>{t('Centre','居中','Centrar')}</button>
  {!mark.art&&<select aria-label={t('Font','字体','Fuente')} value={mark.font} onChange={e=>patch({font:e.target.value})}>{['Arial','Georgia','monospace'].map(v=><option key={v}>{v}</option>)}</select>}</div>
+ {linked&&<Ink lang={lang} state={state} active={active} face={face} edit={edit} patch={patch} select={select}/>}
  {linked&&!mark.tile&&<Press key={face+'-'+active} s={scene} index={active} patch={patch} replace={replace} image={images[mark.art]}/>}
  <label className="ds-range">{t('Rotate','旋转','Girar')}<input type="range" min="-180" max="180" value={mark.angle} onChange={e=>patch({angle:+e.target.value})}/>{mark.angle}°</label>
  {(['scale','x','y'] as const).map((k,i)=><label className="ds-range" key={k}>{[t('Size','大小','Tamaño'),t('Across','水平','Horizontal'),t('Down','垂直','Vertical')][i]}<input type="range" min={i?0:10} max={100} value={mark[k]} onChange={e=>patch({[k]:+e.target.value})}/>{mm(mark[k])}%</label>)}</>}

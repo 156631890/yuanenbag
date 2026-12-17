@@ -1,3 +1,4 @@
+import {drawScene,photoURL} from './Scenes'
 import {structure,strapTone} from './shape'
 import {fabricMesh} from './Fabric'
 import {grain} from './grain'
@@ -92,20 +93,28 @@ export function textures(scene:Props,bases:HTMLCanvasElement[]){
  })
 }
 // Orthographic projection of the four panels, gussets, rim, lid and strap loops.
-export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:HTMLCanvasElement[],degrees:number,pitch:number,zoom:number,f:Fit,open=false){
- if(open)pitch=Math.max(f.pack?60:35,pitch)
+export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:HTMLCanvasElement[],degrees:number,pitch:number,zoom:number,f:Fit,phase=0,load=0,backdrop?:HTMLImageElement,scene=0){
+ const zip=!!extra[model]&&model!=='foil'&&f.seal===0
+ const opening=zip?Math.max(0,(phase-.32)/.68):phase
+ const open=opening>0
+ const loaded=load===3&&!!f.pack&&fits(model,f,f.pack)
+ pitch+=(Math.max(loaded||load?58:37,pitch)-pitch)*opening
  const ctx=canvas.getContext('2d')!,a=degrees*Math.PI/180,b=pitch*Math.PI/180
  const {w,h,d,loop}=f,x=w/2,z=d/2
- const soft=!extra[model],foil=model==='foil',rise=open?0:riseOf(model,f)
- const {ribbon,span,band}=structure(model,f,open)
+ const soft=!extra[model],foil=model==='foil',rise=riseOf(model,f)
+ const {ribbon,span,band,apex}=structure(model,f,opening)
  const length=Math.hypot(w,d)
- const scale=zoom*Math.min(744/length,775/((h+(foil?40:loop))*Math.cos(b)+length*Math.sin(b)))
+ const lidAngle=opening*1.89
+ const head=foil?40:Math.max(loop,soft?0:d*Math.sin(lidAngle))
+ const scale=zoom*Math.min(744/(length+opening*z*.58),775/((h+head)*Math.cos(b)+(length+opening*z*.62)*Math.sin(b)))
  const cs=Math.cos(a),sn=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b)
  const base=color||tone(model),strap=strapTone(model,f,base)
- const project=([u,v,k]:V):[number,number]=>[450+(u*cs-k*sn)*scale,450+((v-(h-(foil?40:loop))/2)*cb+(u*sn+k*cs)*sb)*scale]
+ const baseLine=backdrop?Math.min(830-length*sb*scale*.28,515+(h+head)*cb*scale*.5):450+(h+head)*cb*scale*.5
+ const project=([u,v,k]:V):[number,number]=>[450+(u*cs-k*sn)*scale,baseLine+((v-h)*cb+(u*sn+k*cs)*sb)*scale]
  ctx.clearRect(0,0,900,900)
+ if(backdrop)drawScene(ctx,backdrop,scene)
  ctx.save();ctx.translate(451,project([0,h,0])[1]);ctx.scale(1,.22)
- const shadow=ctx.createRadialGradient(0,0,1,0,0,length*scale*.6);shadow.addColorStop(0,'#12344b55');shadow.addColorStop(1,'#12344b00')
+ const shadow=ctx.createRadialGradient(0,0,1,0,0,length*scale*.6);shadow.addColorStop(0,backdrop?'#100902ba':'#12344b55');shadow.addColorStop(1,'#12344b00')
  ctx.fillStyle=shadow;ctx.fillRect(-600,-600,1200,1200);ctx.restore()
  function path(points:V[],paint:string,line=0){
   ctx.beginPath();points.forEach((v,i)=>i?ctx.lineTo(...project(v)):ctx.moveTo(...project(v)))
@@ -137,19 +146,23 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
   }
  }
  const front=cs>=0?1:-1
- if(open){
-  if(!soft&&f.seal===0&&front>0){
-   const lid=Math.min(d*.78,loop*.85),back=-z-d*.15
-   const cover:V[]=[[-x,0,-z],[x,0,-z],[x,-lid,back],[-x,-lid,back]]
-   path(cover,'#ccd6de')
-   path([...cover,cover[0]],shade(strap,.86),4)
-   for(let n=0;n<28;n++){
-    const u=w*(n/28-.5)
-    path([[u,0,-z],[u,-lid,back]],n%2?'#fff4':'#465b6a20',w/28)
-   }
+ const mouth=soft?apex:z
+ function lid(){
+  const lift=d*Math.sin(lidAngle),far=-z+d*Math.cos(lidAngle)
+  const cover:V[]=[[-x,0,-z],[x,0,-z],[x,-lift,far],[-x,-lift,far]]
+  const inner=sb*Math.cos(lidAngle)-cs*cb*Math.sin(lidAngle)<0
+  if(inner)path(cover,'#c3ced8')
+  else fabric(cover,1.12)
+  path([...cover,cover[0]],shade(strap,.75),3)
+  if(inner)for(let n=0;n<48;n++){
+   const u=w*((n+.5)/48-.5)
+   path([[u,0,-z],[u,-lift,far]],n%2?'#fff4':'#465b6a20',w/48)
   }
+ }
+ if(open&&!foil){
   handle(-front)
-  const rim:V[]=[[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z]]
+  if(!soft&&front>0)lid()
+  const rim:V[]=[[-x,0,-mouth],[x,0,-mouth],[x,0,mouth],[-x,0,mouth]]
   ctx.save()
   path(rim,'#798892');ctx.clip()
   const top=project([0,0,0])[1]
@@ -162,19 +175,29 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1
   for(const [u,,k] of rim)path([[u,0,k],[u*.85,h*.22,k*.85]],'#25384a66',1)
   path(rim.map(([u,,k])=>[u*.85,h*.22,k*.85]),'#162c4099')
-  if(f.pack&&fits(model,f,f.pack)){
-   const [kind,bw,bd,bh,n]=f.pack
+  if(loaded||load===1||load===2){
+   const cup=model==='cup'||model==='tote',countHint=load===2&&model==='tote'?2:1
+   const height=panelH(model,f)
+   const sample=cup?[1,Math.min(w/countHint,d)*.88,d,height*(countHint===1&&load===1?.68:.96),countHint]:[0,w*.9,d*.88,height*.46,load]
+   const [kind,bw,bd,bh,n]=loaded?f.pack!:sample
    const dark=['#ae794e','#b97746','#e1cfbc'][kind]
    const count=kind===1?n:1
    for(let j=0;j<count;j++){
-    const u=(j-(count-1)/2)*bw, y=h-bh*(kind===1?1:n)
+    const u=(j-(count-1)/2)*bw, y=h-bh*(kind===1?1:n)+(1-opening)*h*.27
     if(kind===1){
+     const [cx,cy]=project([u,y,0]);ctx.fillStyle=dark;ctx.fillRect(cx-bw*scale*.46,cy,bw*scale*.92,h*scale)
      for(const [dy,r,color] of [[6,bw*.5,dark],[0,bw*.5,'#fff8eb'],[-1,bw*.42,'#d4c6b2'],[-2,bw*.38,'#fff8eb']] as const){
       const [a,b]=project([u,y+dy,0])
       ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(a,b,r*scale,r*scale*sb,0,0,2*Math.PI);ctx.fill()
      }
     }else{
      const corners:V[]=[[-bw/2,y,-bd/2],[bw/2,y,-bd/2],[bw/2,y,bd/2],[-bw/2,y,bd/2]]
+     for(let layer=0;layer<n;layer++){
+      for(let j=0;j<4;j++){
+       const e=corners[j],v=corners[(j+1)%4]
+       path([[e[0],y+layer*bh,e[2]],[v[0],y+layer*bh,v[2]],[v[0],y+layer*bh+bh-2,v[2]],[e[0],y+layer*bh+bh-2,e[2]]],shade(dark,.76+layer*.1))
+      }
+     }
      path(corners,dark);path([...corners,corners[0]],'#ffebd1',3)
      path([[-bw*.43,y,0],[bw*.43,y,0]],'#fff7',6)
     }
@@ -185,14 +208,7 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
   fabric([[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z]],1.12)
   path([[-x,0,-z],[x,0,-z],[x,0,z],[-x,0,z],[-x,0,-z]],shade(base,.66),2)
  }
- const body=open&&soft?skins.map(c=>{
-  // Opening unfolds the shoulder. Keep the artwork on the same lower panel.
-  const out=surface(600,Math.round(c.height*h/panelH(model,f))),g=out.getContext('2d')!
-  const offset=out.height-c.height
-  g.drawImage(c,0,18,600,5,0,0,600,offset)
-  g.drawImage(c,0,offset)
-  return out
- }):skins
+ const body=skins
  const mesh=!foil&&fabricMesh(ctx,body,[w,d,h,rise],[cs,sn,cb,sb],[soft?1:.67,soft?1:0,(foldY(model,f)-rise)/(h-rise),loop],scale,f.finish)
  for(const i of [0,1,2,3]){
   const normal=[cs,-cs,sn,-sn][i]
@@ -218,31 +234,26 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
    ctx.fillStyle=shine;ctx.fillRect(0,0,600,body[i].height);ctx.restore()
   }
   }
-  if(soft&&!open){
+  if(soft){
    if(i<2){
-    fabric([left,right,[k*x,0,0],[-k*x,0,0]],1.09-light)
-    const lip=Math.min(22,rise*.42)
-    path([[-x,0,0],[x,0,0],[x,lip,k*z*lip/rise],[-x,lip,k*z*lip/rise]],shade(base,.93-light))
-    path([[-x,lip,k*z*lip/rise],[x,lip,k*z*lip/rise]],shade(base,.55),1.7)
-    path([[-x,1,0],[x,1,0]],shade(base,1.18),1.5)
-    if(f.seal===1)path([[-x*.35,4,k*z*4/rise],[x*.35,4,k*z*4/rise]],strap,8)
+    fabric([left,right,[k*x,0,k*apex],[-k*x,0,k*apex]],1.09-light)
+    const lip=Math.min(22,rise*.42)*(1-opening),rimAt=(v:number)=>k*(apex+(z-apex)*v/rise)
+    path([[-x,0,k*apex],[x,0,k*apex],[x,lip,rimAt(lip)],[-x,lip,rimAt(lip)]],shade(base,.93-light))
+    path([[-x,lip,rimAt(lip)],[x,lip,rimAt(lip)]],shade(base,.55),1.7)
+    path([[-x,1,k*apex],[x,1,k*apex]],shade(base,1.18),1.5)
+    if(f.seal===1)path([[-x*.35,4,rimAt(4)],[x*.35,4,rimAt(4)]],strap,8)
     for(const s of [-1,1]){
      const u=s*span
-     const tape=(v:number):V[]=>[[u+v,0,0],[u+v,rise,k*z],[u+v,rise+10,k*z]]
+     const tape=(v:number):V[]=>[[u+v,0,k*apex],[u+v,rise,k*z],[u+v,rise+10,k*z]]
      path([...tape(-band/2),...tape(band/2).reverse()],strap)
      for(const side of [-1,1])path(tape(side*band*.42),shade(strap,.8),.75)
     }
    }else{
-    path([left,right,[k*x,0,0]],shade(base,.75-light))
+    path([left,right,[k*x,0,-k*apex],[k*x,0,k*apex]],shade(base,.75-light))
     path([[k*x,0,0],[k*x,rise,0]],shade(base,.53),1)
    }
   }
   if(i<2&&!foil){
-   if(!soft&&!open&&f.seal===0){
-    const u=x*.83
-    path([[u,4,k*z],[u-7,19,k*z]],'#434952',6)
-    path([[u,4,k*z],[u-7,19,k*z]],'#dfe4e8',3)
-   }
    for(const side of [-1,1]){
     const u=side*span,r=band*.46,v=rise+Math.min(23,h*.18)
     path([[u,rise,k*z],[u,v,k*z]],strap,r*2+2)
@@ -256,15 +267,25 @@ export function render(canvas:HTMLCanvasElement,model:Model,color:string,skins:H
    path([[-w*.235,h*.76,k*z],[w*.235,h*.76,k*z]],strap,13)
   }
  }
+ if(open&&!soft&&!foil&&front<0)lid()
+ if(zip){
+  const run=Math.min(1,phase/.32)*(w+2*d)
+  const pos:V=run<d?[x,4,-z+run]:run<d+w?[x-(run-d),4,z]:[-x,4,z-(run-w-d)]
+  const [u,v,k]=pos
+  if(k===z?cs>=0:u*sn>=0){
+   path([pos,[u-6,v+16,k]],'#374452',6);path([pos,[u-6,v+16,k]],'#dfe5ed',3)
+  }
+ }
  if(foil){
   const z0=front*z
-  path([[-x,0,z0],[x,0,z0],[x,-40,z0],[-x,-40,z0]],shade(base,.85))
-  path([[-x,-25,z0],[x,-25,z0]],'#fafafa',12)
+  const flap=(u:number,n:number):V=>[u,-n*Math.cos((1-phase)*Math.PI),z0+front*n*Math.sin(phase*Math.PI)]
+  path([[-x,0,z0],[x,0,z0],flap(x,40),flap(-x,40)],shade(base,.85))
+  path([flap(-x,25),flap(x,25)],'#fafafa',12)
  }
  if(!open)handle(-front)
  handle(front)
 }
-export default function Orbit(props:Props & {skins:HTMLCanvasElement[]}){
+export default function Orbit(props:Props & {skins:HTMLCanvasElement[];setting:number;load:number;command:{to:number;animate:boolean};seek:(to:number,animate:boolean)=>void}){
  const {lang,model,color,face}=props,t=(...v:Parameters<typeof tx>)=>tx(...v)[lang]
  const ref=useRef<HTMLCanvasElement>(null),drag=useRef<number[]>([])
  const [angle,A]=useState([32,204,76][face]),[pitch,B]=useState(15),[zoom,Z]=useState(1)
@@ -277,10 +298,37 @@ export default function Orbit(props:Props & {skins:HTMLCanvasElement[]}){
   g.fillText('YUANEN    /    3D    /    '+model.toUpperCase()+'    ·    '+dims(fit)+'    ·    '+(color||tone(model))+'    ·    '+t('Concept only','效果示意','Boceto'),44,1243)
   const link=document.createElement('a');link.download='YUANEN-3D-'+model+'.jpg';link.href=out.toDataURL('image/jpeg',.94);link.click()
  }
- const {skins,fit,open}=props
+ const {skins,fit,setting,load,command,seek}=props
+ const [background,bg]=useState<HTMLImageElement>()
+ const [phase,frame]=useState(0),current=useRef(0)
+ useEffect(()=>{
+  let live=true
+  bg(undefined)
+  if(setting){
+   const image=new Image()
+   image.onload=()=>{if(live)bg(image)}
+   image.src=photoURL(setting)
+  }
+  return ()=>{live=false}
+ },[setting])
+ useEffect(()=>{
+  const from=current.current,to=command.to,begin=performance.now()
+  let id=0
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const duration=command.animate&&!reduced?Math.abs(to-from)*1450:0
+  function tick(now:number){
+   const u=duration?Math.max(0,Math.min(1,(now-begin)/duration)):1
+   current.current=from+(to-from)*(u*u*(3-2*u))
+   frame(current.current)
+   if(u<1)id=requestAnimationFrame(tick)
+  }
+  tick(begin)
+  return ()=>cancelAnimationFrame(id)
+ },[command])
  useEffect(()=>A([32,204,76][face]),[face])
- useEffect(()=>{if(ref.current)render(ref.current,model,color,skins,angle,pitch,zoom,fit,open)},[model,color,skins,angle,pitch,zoom,fit,open])
- return <div className="orbit">
+ useEffect(()=>{if(ref.current)render(ref.current,model,color,skins,angle,pitch,zoom,fit,phase,load,background,setting)},[model,color,skins,angle,pitch,zoom,fit,phase,load,setting,background])
+ const action=model==='foil'?t('Flap','封舌','Solapa'):extra[model]&&fit.seal===0&&phase<.32?t('Zip','拉链','Cremallera'):t('Opening','袋口','Apertura')
+ return <div className={'orbit'+(setting?' in-scene':'')}>
  <canvas ref={ref} width={900} height={900} tabIndex={0} aria-label={t('Rotate bag with arrow keys','方向键旋转袋子','Gire con las flechas')} onKeyDown={e=>{
  if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))e.preventDefault()
  if(e.key==='ArrowLeft'||e.key==='ArrowRight')A(angle+(e.key==='ArrowLeft'?-10:10))
@@ -292,6 +340,10 @@ export default function Orbit(props:Props & {skins:HTMLCanvasElement[]}){
  <div className="orbit-strip"><button disabled={zoom<=.8} onClick={()=>Z(Math.max(.8,zoom-.1))}>−</button><input type="range" aria-label={t('Rotation','旋转角度','Rotación')} min={0} max={359} value={Math.round((angle%360+360)%360)} onChange={e=>A(Number(e.target.value))}/><button disabled={zoom>=1.3} onClick={()=>Z(Math.min(1.3,zoom+.1))}>＋</button>
  <button aria-label={t('Reset view','重置视角','Restablecer vista')} onClick={()=>{A(32);B(15);Z(1)}}>↺</button>
  <button className="orbit-save" onClick={download}>JPG ↓</button></div>
+ <div className="motion-strip">
+ <button onClick={()=>seek(command.to>=.5?0:1,true)}>{command.to>=.5?t('Close','合上','Cerrar'):t('Open','打开','Abrir')}</button>
+ <input aria-label={t('Opening progress','开合进度','Apertura')} type="range" min="0" max="100" value={Math.round(phase*100)} onChange={e=>seek(+e.target.value/100,false)}/>
+ <output>{action} {Math.round(phase*100)}%</output></div>
  <small><b>{dims(fit)}</b> · {t('Drag to rotate · Concept','拖动旋转 · 效果示意','Gire · Boceto')}</small>
  </div>
 }
