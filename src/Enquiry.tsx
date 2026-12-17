@@ -1,3 +1,5 @@
+import {projectCards as projects,projectFile,casePath} from './project-cards'
+import {imageUrl,productImages} from './product-media'
 import {sampleLabels} from './sample-options'
 import { officeAddress, officeHours, officeLabel, hoursLabel } from './office-info'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
@@ -14,6 +16,20 @@ import { usePurchaseProfile } from './usePurchaseProfile'
 
 export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onBagChange:(value:string)=>void}) {
   const t=(en:string,zh:string,es?:string)=>tx(en,zh,es)[lang]
+  const [sourceRef,setSourceRef]=useState('')
+  const [summary,setSummary]=useState('')
+  useEffect(()=>{
+    const q=new URLSearchParams(location.search)
+    if(!q.has('brief')&&q.get('bag')===bag)setSourceRef(q.get('project')||q.get('sample')||'')
+    else setSourceRef('')
+  },[bag])
+  function updateSummary(){
+    const el=form.current
+    if(!el)return
+    const get=(name:string)=>(el.elements.namedItem(name) as HTMLInputElement|null)?.value.trim()
+    setSummary([get('bagColour'),get('dimensions'),get('quantity')&&[get('quantity'),get('quantityUnit')].filter(Boolean).join(' ')].filter(Boolean).join(' · '))
+  }
+  useEffect(()=>{const id=requestAnimationFrame(updateSummary);return ()=>cancelAnimationFrame(id)},[bag,sourceRef])
   const [brief,setBrief]=useState('')
   const [sending,setSending]=useState(false)
   const [photo,setPhoto]=useState<File>()
@@ -110,7 +126,14 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const selectedBag=bags.find(item=>item.slug===bag)
   const purchase=selectedBag?usePurchaseProfile(selectedBag.slug):undefined
   const productUrl=selectedBag?`${brand.site}${href(`/products/${selectedBag.slug}/`,lang)}`:`${brand.site}${href('/contact/',lang)}`
-  const emailLink='mailto:'+brand.email+(selectedBag?'?subject='+encodeURIComponent('YUANEN | '+selectedBag.name[lang])+'&body='+encodeURIComponent(productUrl+'\n\n'):'')
+  const project=projects.find(p=>p.slug===sourceRef&&p.product===bag)
+  const sampleRef=Object.hasOwn(sampleLabels,sourceRef)&&sampleLabels[sourceRef].bag===bag?sampleLabels[sourceRef]:null
+  const catalogRef=project||sampleRef?sourceRef:''
+  const refLabel=project?project.title[lang]:sampleRef?sampleRef.name[lang]+' · '+catalogRef:''
+  const previewFile=selectedBag&&productImages(selectedBag)[0]?.file
+  const preview=project?import.meta.env.BASE_URL+projectFile(project.images[0]):sampleRef?import.meta.env.BASE_URL+'images/colour-room/'+catalogRef+'.webp':previewFile?imageUrl(previewFile):''
+  const refLink=project?brand.site+href(casePath(project),lang):productUrl
+  const emailLink='mailto:'+brand.email+(selectedBag?'?subject='+encodeURIComponent('YUANEN | '+selectedBag.name[lang])+'&body='+encodeURIComponent([productUrl,refLabel,project&&refLink,summary].filter(Boolean).join('\n')+'\n\n'):'')
   const whatsappUrl=whatsappLink(lang,productUrl,selectedBag?.name[lang])
   // Keep every existing value available; put common packaging choices first.
   const preferredStyles=['handle','zipper','ultrasonic','foldable']
@@ -144,6 +167,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       if(key==='bag')value=bags.find(b=>b.slug===value)?.name[lang]||t('To discuss','待讨论')
       return `${label}: ${value||'—'}`
     })
+    if(refLabel)lines.unshift(refLabel,refLink)
     setBrief(`YUANEN — ${isContainer?t('CONTAINER LINER ENQUIRY','集装箱保温内衬需求单','CONSULTA DE REVESTIMIENTO TÉRMICO'):isTrolley?t('SHOPPING TROLLEY BAG ENQUIRY','购物拉车外挂保温袋需求单','CONSULTA DE BOLSA PARA CARRO DE COMPRA'):isWine?t('WINE BAG ENQUIRY','分隔式酒瓶保温袋需求单','CONSULTA DE BOLSA TÉRMICA PARA VINO'):isDrum?t('DRUM COVER ENQUIRY','工业圆桶保温罩需求单','CONSULTA DE FUNDA PARA BIDÓN'):isIBC?t('IBC COVER ENQUIRY','吨桶保温罩需求单','CONSULTA DE FUNDA IBC'):isCage?t('ROLL CAGE COVER ENQUIRY','笼车保温罩需求单','CONSULTA DE FUNDA PARA CARRO'):isRoll?t('INSULATION ROLL ENQUIRY','保温卷材需求单','CONSULTA DE ROLLOS AISLANTES'):isPallet?t('PALLET COVER ENQUIRY','托盘保温罩需求单','CONSULTA DE FUNDA PARA PALÉ'):t('CUSTOM BAG ENQUIRY','包装袋定制需求单')}\n\n${lines.join('\n\n')}\n\n${sent ? `Reference: ${sent}` : t('Draft only. This file has not been sent. Final specifications, pricing and availability require confirmation.','仅为需求草稿，尚未发送。最终规格、报价与供应情况需要确认。')}`)
   }
   async function send(event:FormEvent<HTMLFormElement>) {
@@ -165,7 +189,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
     const file=photo
     data.delete('image')
     const source=(window as Window & {yeSource?:()=>string}).yeSource?.()||'unknown'
-    const payload={...Object.fromEntries(data.entries()),lang,source,consent:data.get('consent')==='on',image:proof.split(',')[1]||''}
+    const payload={...Object.fromEntries(data.entries()),lang,source,catalogRef,consent:data.get('consent')==='on',image:proof.split(',')[1]||''}
     inFlight.current=true;setSending(true);setError('')
     const controller=new AbortController()
     const timeout=setTimeout(()=>controller.abort(),65000)
@@ -214,14 +238,19 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   }
   return <div className="enquiry-layout">
     <div className="enquiry-intro"><span className="eyebrow">{t('YOUR PACKAGING REQUIREMENTS','从需求开始')}</span><h1>{t('Request an Insulated Packaging Quote','保温冷链包装定制询价','Solicitar cotización de embalaje térmico')}</h1>{selectedBag&&<a className="enquiry-product-link" href={href(`/products/${selectedBag.slug}/`,lang)}>{selectedBag.short[lang]}</a>}<p className="lead">{t('Tell us what you need and where it will ship. You can confirm quantities later.','请告诉我们用途和收货地区，数量和规格可以稍后确认。','Cuéntenos qué necesita y a dónde se enviará. Puede confirmar la cantidad más adelante.')}</p>{brand.whatsapp&&<p className="enquiry-whatsapp"><a className="button outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{t('Discuss on WhatsApp','通过 WhatsApp 沟通','Consultar por WhatsApp')}<ArrowUpRight size={18}/></a></p>}</div>
-    <form ref={form} className="enquiry-form" onSubmit={send} onChange={()=>{
+    <form ref={form} className="enquiry-form" onInput={updateSummary} onSubmit={send} onChange={()=>{
+      updateSummary()
       if(!started.current){trackEnquiry('enquiry_form_start');started.current=true}
       if(sent)setSent('')
       if(error)setError('')
     }} aria-busy={sending}>
       <fieldset disabled={sending} className="enquiry-fields">
       <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-      {selectedBag&&<div className="quote-selection"><strong>{selectedBag.name[lang]}</strong>{brand.email&&<a href={emailLink} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Email a reference photo','用邮件发送参考图','Enviar foto por correo')}</a>}</div>}
+      {selectedBag&&<div className="quote-selection order-snapshot">
+        {preview&&<img src={preview} alt={refLabel||selectedBag.name[lang]} loading="lazy"/>}
+        <div><strong>{selectedBag.name[lang]}</strong>
+        {refLabel&&<a href={refLink} target="_blank" rel="noopener noreferrer">{project?t('Project','案例','Proyecto'):t('Sample','参考样袋','Muestra')} · {refLabel}</a>}
+        {summary&&<p>{summary}</p>}</div>{brand.email&&<a href={emailLink} onClick={()=>trackEnquiry('enquiry_email_open')}>{t('Email a reference photo','用邮件发送参考图','Enviar foto por correo')}</a>}</div>}
       <div className="form-heading"><span>01 — {t('YOUR DETAILS','联系信息')}</span><span>{t('* Required','* 必填')}</span></div>
       <div className="field-row"><label>{t('Your name *','姓名 *')}<input name="name" autoComplete="name" required maxLength={80}/></label><label>{t('Work email *','工作邮箱 *')}<input name="email" type="email" autoComplete="email" required maxLength={160}/></label></div>
       <div className="form-heading spaced"><span>02 — {t('YOUR PROJECT','项目需求')}</span></div>

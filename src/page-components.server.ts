@@ -66,3 +66,7 @@ export { default as Applications } from './Applications'
 export { default as Materials } from './Materials'
 export { default as OrderNotes } from './OrderNotes'
 export { Portfolio, LineFilm, SamplePlan } from './Showroom'
+
+export {default as ProjectLinks} from './ProjectLinks'
+
+export {default as ProcessFilms} from './ProcessFilms'

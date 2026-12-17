@@ -127,3 +127,18 @@ for(const format of ['jpeg','png','webp']){
   assert.equal((await request(direct,{...valid,image:'YWJj'})).statusCode,422)
 }
 console.log('Mail-only delivery and JPG, PNG, WebP attachment checks passed.')
+
+// Exercise the real mail formatter with an isolated mock transport, including untrusted text.
+const photoHandler=createEnquiryHandler({env,createTransport:mockTransport})
+const exampleBag='self-seal-non-woven-delivery-bags'
+for (const [catalogRef,photoPath] of [['00915','colour-room/00915.webp'],['fold-over','projects/p256.webp'],['one-or-two','products/standardized/studio13/delivery.webp'],['https://invalid.test/a','products/standardized/studio13/delivery.webp']]){
+  const response=await request(photoHandler,{...valid,bag:exampleBag,catalogRef,details:'<b>Keep this text</b> '+catalogRef})
+  assert.equal(response.data.mail,'accepted')
+  const message=sent.at(-1)
+  assert(message.html.includes('https://yuanenbag.com/images/'+photoPath))
+  assert(!message.html.includes('<b>Keep this text'))
+  assert(message.html.includes('&lt;b&gt;Keep this text'))
+  assert(!message.html.includes('src="https://invalid.test'))
+  assert(message.text.includes('https://yuanenbag.com/products/'+exampleBag+'/'))
+}
+console.log('Catalogue references, project matching and email escaping passed.')

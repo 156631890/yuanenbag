@@ -33,7 +33,7 @@ export default function SampleSeries({slug,lang,contact}:{slug:string;lang:Lang;
   <span aria-live="polite">{name} · {index+1} / {ids.length}</span>
   <button type="button" aria-label={t('Next','下一张','Siguiente')} onClick={()=>move(1)}><ChevronRight/></button>
  </div>
- return <section className="sample-series" aria-label={title}>
+ return <section id="samples" className="sample-series" aria-label={title}>
   <div><button className="series-photo" type="button" {...gestures} onClick={()=>dialog.current?.showModal()} aria-label={t('Enlarge','放大','Ampliar')+' · '+name}>{photo(id)}<Expand/></button>{controls}</div>
   <div className="series-copy">
    <h2>{title}</h2>

@@ -73,3 +73,7 @@ export const OrderNotes = lazy(() => import('./OrderNotes'))
 export const Portfolio = lazy(()=>import('./Showroom').then(m=>({default:m.Portfolio})))
 export const LineFilm = lazy(()=>import('./Showroom').then(m=>({default:m.LineFilm})))
 export const SamplePlan = lazy(()=>import('./Showroom').then(m=>({default:m.SamplePlan})))
+
+export const ProjectLinks=lazy(()=>import('./ProjectLinks'))
+
+export const ProcessFilms=lazy(()=>import('./ProcessFilms'))

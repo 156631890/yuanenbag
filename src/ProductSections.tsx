@@ -1,3 +1,5 @@
+import {ProjectLinks} from '#page-components'
+import {Suspense} from 'react'
 import SampleSeries from './SampleSeries'
 import {sampleLabels,groupedSamples} from './sample-options'
 import ProductOrderSection from './ProductOrderSection'
@@ -80,5 +82,6 @@ export default function ProductSections({bag,lang}:{bag:Bag;lang:Lang}){
  <ProductOrderSection bag={bag} lang={lang} id="delivery" number={6} title={sections[5][1]}/>
  <section className="detail-block" id="dimensions">{heading(6,<Ruler size={24}/>)}{commercial?<StockSizes profile={commercial} lang={lang}/>:<><div className="detail-columns"><div>{icePhotoSpecifications[bag.slug]&&<p className="technical-note">{icePhotoSpecifications[bag.slug][lang]}</p>}<h3>{ice?t('Check empty and prepared pack dimensions.','分别核对空袋与准备后的尺寸。','Compruebe medidas en vacío y tras preparar el acumulador.'):t('How to measure for a good fit','确认可用空间，不只看外尺寸。','Defina el espacio útil, además del exterior.')}</h3><p>{purchase.measure[lang]}</p><p className="technical-note">{ice?t('Ask for the available specifications and measurement tolerances. Use mm or inches consistently (1 in = 25.4 mm).','索取可供规格及测量公差，使用统一单位：毫米或英寸（1 英寸 = 25.4 毫米）。','Solicite especificaciones disponibles y tolerancias. Use mm o pulgadas de forma consistente (1 pulgada = 25,4 mm).'):t('Custom dimensions and tolerances are confirmed during sampling. Supply mm or inches consistently (1 in = 25.4 mm).','定制尺寸与公差在打样时确认。可使用毫米或英寸，并保持单位一致（1 英寸 = 25.4 毫米）。','Medidas y tolerancias se confirman con muestras. Use mm o pulgadas de forma consistente (1 pulgada = 25,4 mm).')}</p></div><div className="dimension-guide"><span>{bag.slug==='insulated-ice-cream-delivery-bags'?'Ø × H':ice?'W × H × T':'W × D × H'}</span><p>{bag.slug==='insulated-ice-cream-delivery-bags'?t('Usable diameter × height','可用直径 × 高度','Diámetro útil × Alto'):ice?t('Width × Height × Thickness','宽 × 高 × 厚度','Ancho × Alto × Espesor'):t('Width × Depth × Height','宽 × 深 × 高','Ancho × Fondo × Alto')}</p><div>{ice?t('Empty / Prepared · mm / in','空袋 / 准备后 · mm / in','Vacío / Preparado · mm / in'):t('Internal / External · mm / in','内尺寸 / 外尺寸 · mm / in','Interior / Exterior · mm / in')}</div><small>{t('Dimension notation; not a stock-size specification.','尺寸标注方式，非现货规格。','Notación de medidas; no es una medida de inventario.')}</small></div></div></>}</section>
  <ProductOrderSection bag={bag} lang={lang} id="export" number={8} title={sections[7][1]}/>
+ {bag.slug.startsWith('self-seal-non-woven-')&&<Suspense fallback={null}><ProjectLinks lang={lang} bag={bag.slug}/></Suspense>}
  </div>
 }

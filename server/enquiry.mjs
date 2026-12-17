@@ -1,3 +1,4 @@
+import {matchReference,enquiryCard} from './mail-layout.mjs'
 import sharp from 'sharp'
 import { createHash, randomUUID } from 'node:crypto'
 import nodemailer from 'nodemailer'
@@ -20,6 +21,7 @@ function validate(body) {
   if (result.orderMethod) result.orderMethod = ['Stock bag + screen printing', 'Stock size + digital colour print', 'Fully custom production'][Number(result.orderMethod)]
   if (body.consent !== true || !['en', 'zh', 'es'].includes(body.lang) || body.website) return null
   // An explicitly blank estimate is valid. Missing or malformed fields are not.
+  if(matchReference(result.bag,body.catalogRef))result.catalogRef=body.catalogRef
   if (body.quantity === '') return { ...result, quantity: 'To confirm', lang: body.lang }
   const quantity = String(body.quantity ?? '')
   if (!/^\d{1,9}$/.test(quantity) || Number(quantity) < 1 || Number(quantity) > 100000000) return null
@@ -52,11 +54,13 @@ async function attachment(encoded){
 }
 
 export function notification(config,data,reference,photo) {
+  const card=enquiryCard(data,reference,Boolean(photo))
   return {
     from:{name:'YUANEN',address:config.auth.user},to:config.to,replyTo:{name:data.name,address:data.email},
     attachments:photo?[{filename:reference+'.'+photo.extension,content:photo.content,contentType:photo.contentType}]:[],
     subject:`[YUANEN enquiry] ${data.bag} · ${reference}`,
-    text:`New website enquiry\nReference: ${reference}\n\n${Object.entries(data).filter(([,value])=>value!=='').map(([key,value])=>key+': '+value).join('\n\n')}\n\nReference image: ${photo?'Attached to this email':'None'}\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`
+    html:card.html,
+    text:`New website enquiry\nReference: ${reference}\n\n${card.text}\n\n${Object.entries(data).filter(([,value])=>value!=='').map(([key,value])=>key+': '+value).join('\n\n')}\n\nReference image: ${photo?'Attached to this email':'None'}\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`
   }
 }
 
