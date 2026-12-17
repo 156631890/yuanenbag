@@ -5,7 +5,7 @@ export const buyerCopy:Record<string,BuyerCopy> = {
     "Insulated Bag Factory in China | YUANEN Production Lines",
     "How do I compare two factory samples?",
     "Give both factories the same loaded carton dimensions and print file. Compare the usable opening, the seal after filling and the logo position against one signed sample. Record the approved tolerances before ordering.",
-    import.meta.env.SSR ? "See YUANEN’s foil and nonwoven workshops in Longgang. Review lamination, printing and bag making equipment, sample checks and factory audit records." : undefined
+    import.meta.env.SSR ? "Explore YUANEN production in Wenzhou and Taizhou. Review lamination, printing and bag making equipment, sample checks and factory audit records." : undefined
   ],
   "/es/": [
     "Bolsas térmicas personalizadas de fábrica en China | YUANEN",
@@ -107,13 +107,13 @@ export const buyerCopy:Record<string,BuyerCopy> = {
     "温州保温袋定制厂家｜铝箔袋、无纺布外卖袋与冰袋｜远恩",
     "奶茶店想定制一万只保温袋，单杯和双杯怎么分？",
     "按门店最近一段时间的单杯、双杯订单占比分配数量。单杯量杯盖外径和整杯高度，双杯量装好饮品的杯托长宽。两种规格分别核对印刷数量、样品和交期。",
-    import.meta.env.SSR ? "温州远恩工艺品有限公司在浙江龙港生产保温包装。查看铝箔袋、无纺布手提袋和冰袋实拍，了解印标、打样与批量采购流程。" : undefined
+    import.meta.env.SSR ? "温州远恩工艺品有限公司在浙江温州和台州生产保温包装，两地综合日产能超过 500 万件。查看铝箔袋、无纺布手提袋和冰袋实拍，了解印标、打样与批量采购流程。" : undefined
   ],
   "/zh/about/": [
-    "远恩保温袋工厂实拍｜龙港印刷、覆膜与制袋设备",
+    "远恩保温袋工厂实拍｜温州与台州的生产设备及工艺",
     "采购验厂时，怎么核对样品和大货？",
     "带上签样和印稿，在车间核对袋底展开宽度、封口位置和印刷颜色。多个门店分批收货时，再按规格核对外箱标识与每箱数量。",
-    import.meta.env.SSR ? "了解温州远恩工艺品有限公司的温州和台州两地的生产布局、铝箔与无纺布生产设备，查看从确认印样到批量制袋的检查要点。" : undefined
+    import.meta.env.SSR ? "远恩在温州和台州的生产面积合计 23,500 平方米，仓储面积为 12,000 平方米。查看铝箔与无纺布生产设备，了解从确认印样到批量制袋的检查要点。" : undefined
   ],
   "/zh/collections/custom-cooler-bags/": [
     "午餐袋、蛋糕袋与商超保温包定制｜远恩",
