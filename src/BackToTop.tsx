@@ -48,7 +48,7 @@ export default function BackToTop({ lang, pageUrl, product }: { lang: Lang; page
         const box=el.getBoundingClientRect()
         const covered=small && box.width>0 && [10,32].some(x=>[7,23,39].some(y=>
           document.elementsFromPoint(box.left+x,box.top+y).some(node=>
-            !el.contains(node) && node.closest('a,button,input,select,textarea,video,summary,label,.enquiry-form,.footer,.cta-section')
+            !el.contains(node) && node.closest('a,button,input,select,textarea,video,summary,label,.gallery-caption,.gallery-thumbnails,.campaign-media,.enquiry-form,.footer,.cta-section')
           )
         ))
         el.dataset.covered=String(covered)

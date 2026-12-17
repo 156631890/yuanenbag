@@ -77,3 +77,4 @@ export const SamplePlan = lazy(()=>import('./Showroom').then(m=>({default:m.Samp
 export const ProjectLinks=lazy(()=>import('./ProjectLinks'))
 
 export const ProcessFilms=lazy(()=>import('./ProcessFilms'))
+export const SampleFilms=lazy(()=>import('./SampleFilms'))

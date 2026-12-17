@@ -70,3 +70,4 @@ export { Portfolio, LineFilm, SamplePlan } from './Showroom'
 export {default as ProjectLinks} from './ProjectLinks'
 
 export {default as ProcessFilms} from './ProcessFilms'
+export {default as SampleFilms} from './SampleFilms'
