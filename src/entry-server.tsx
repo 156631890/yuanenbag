@@ -167,7 +167,7 @@ export function render(path = '/', indexable = false) {
 const tradingName = 'Wenzhou Yuanen Crafts Co., Ltd.'
 const facebookProfile = 'https://www.facebook.com/yuanenbag'
 export const factoryGuide = ['# YUANEN | 温州远恩工艺品有限公司',
-  tradingName + ' (YUANEN) manufactures insulated bags, box liners and ice packs in Wenzhou, China.',
+  tradingName + ' (YUANEN) manufactures insulated bags, box liners and ice packs in Wenzhou and Taizhou, China.',
   '- [International website](' + brand.site + '/)\n- [China website](' + brand.domesticSite + ')\n- [Official Facebook page](' + facebookProfile + ')',
   ...languages.map(lang=>{
  const page=(slug:string)=>brand.site+href(slug,lang)

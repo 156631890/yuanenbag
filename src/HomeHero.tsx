@@ -17,7 +17,7 @@ export default function HomeHero({lang}:{lang:Lang}){
  return <section className="ye-cover" data-look={active} data-photo={active<2}>
    <div className="container campaign">
     <div className="campaign-copy">
-      <div className="ye-origin">{t('Wenzhou, China','中国 · 温州龙港','Wenzhou, China')}</div>
+      <div className="ye-origin">{t('Wenzhou · Taizhou','浙江 · 温州与台州','Wenzhou · Taizhou')}</div>
       <h1>{t('Insulated bags','保温袋定制','Bolsas térmicas')}<br/><span>{t('made to order','从样袋到量产','a medida')}</span></h1>
       <p>{t('Custom sizes, materials and printing for everything from a two-cup order to a chilled shipment.','远恩在温州龙港生产保温袋、铝箔袋和冰袋。告诉我们餐盒或杯托的尺寸，就能开始选袋、打样。','Fabricamos bolsas térmicas, sobres de aluminio y acumuladores de frío en China. Con las medidas de su envase, le ayudamos a elegir el formato.')}</p>
       <div className="ye-actions">
