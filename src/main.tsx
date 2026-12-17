@@ -24,3 +24,4 @@ import './product-study.css'
 
 import './campaign.css'
 import './polish.css'
+import './colour.css'

@@ -8,10 +8,19 @@ type Props = {lang:Lang}
 const media = (name:string) => import.meta.env.BASE_URL+'images/showroom/'+name
 
 export function LineFilm({lang,full=false}:Props & {full?:boolean}){
+  const [clip,choose]=useState(0)
+  const file=import.meta.env.BASE_URL+'images/colour-room/'
+  const clips=[
+    [media('line.mp4'),import.meta.env.BASE_URL+'images/factory/2026/outfeed-line.webp',tx('Overview','全流程','Recorrido')[lang]],
+    [file+'02370.mp4',file+'02637.webp',tx('Workstation','出料工位','Estación')[lang]],
+    [file+'02324.mp4',file+'02663.webp',tx('Outfeed','辊道出料','Salida')[lang]],
+  ]
   const title=tx('From rolls to finished bags','从卷材到成袋','De la bobina a la bolsa')[lang]
   const text=tx('A silent tour of the workshop, the rollers and the collection of foil bags at the end of the line.','无声实拍，依次展示车间、卷材过辊、铝箔袋出料与收袋。','Vídeo sin sonido del taller, los rodillos y la recogida de bolsas de aluminio al final de la línea.')[lang]
   return <figure className={'line-film'+(full?' line-film-wide':'')} id="production-film">
-    <video controls playsInline preload="none" width="1280" height="720" aria-label={text} poster={import.meta.env.BASE_URL+'images/factory/2026/outfeed-line.webp'} src={media('line.mp4')}/>
+    <div className="line-view"><video key={clip} controls playsInline muted preload="none" width="1280" height="720" aria-label={clips[clip][2]} poster={clips[clip][1]} src={clips[clip][0]}/>
+     <div className="line-choices">{clips.map((c,i)=><button key={c[0]} type="button" aria-pressed={clip===i} onClick={()=>choose(i)}>{c[2]}</button>)}</div>
+    </div>
     <figcaption><strong>{title}</strong><span>{text}</span></figcaption>
   </figure>
 }

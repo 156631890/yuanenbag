@@ -1,6 +1,7 @@
+import {sampleLabels} from './sample-options'
 import { officeAddress, officeHours, officeLabel, hoursLabel } from './office-info'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { ArrowUpRight, Check, Download, Mail, X } from 'lucide-react'
+import { ArrowUpRight, Check, Download, Mail, X, ImagePlus } from 'lucide-react'
 import { bags, brand, tx, type Lang } from './data'
 import { href } from './routes'
 import { styleOptions, usageOptions } from './catalog-data'
@@ -15,6 +16,13 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   const t=(en:string,zh:string,es?:string)=>tx(en,zh,es)[lang]
   const [brief,setBrief]=useState('')
   const [sending,setSending]=useState(false)
+  const [photo,setPhoto]=useState<File>()
+  const [thumb,setThumb]=useState('')
+  const [attachmentError,attachmentMessage]=useState('')
+  const [checking,check]=useState(false)
+  const [dragging,drag]=useState(false)
+  const picker=useRef<HTMLInputElement>(null)
+  const sequence=useRef(0)
   const [proof,setProof]=useState('')
   const [sent,setSent]=useState('')
   const [error,setError]=useState('')
@@ -42,6 +50,47 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       sessionStorage.removeItem('ye-config')
     }catch{/* Manual entry remains available. */}
   },[bag,lang])
+  useEffect(()=>{
+    if(!bag||!form.current)return
+    const params=new URLSearchParams(window.location.search)
+    if(params.get('bag')!==bag||params.has('brief'))return
+    const qty=params.get('qty')||''
+    const field=form.current.querySelector<HTMLInputElement>('input[name=quantity]')
+    if(field&&!field.value&&/^[1-9]\d{0,8}$/.test(qty)&&Number(qty)<=100000000)field.value=qty
+    const note=form.current.querySelector<HTMLTextAreaElement>('textarea[name=details]')
+    const sample=params.get('sample')
+    if(note&&!note.value&&sample&&['00921','00922','00916','00882'].includes(sample)){
+      const option=sampleLabels[sample]
+      if(option.bag===bag){
+       const colour=form.current.querySelector<HTMLInputElement>('input[name=bagColour]')
+       if(colour&&!colour.value)colour.value=option.name[lang]
+       note.value=t('Colour reference','配色参考','Referencia de color')+' · '+option.name[lang]+' ('+sample+')'
+      }
+    }
+  },[bag,lang])
+  useEffect(()=>{
+    if(!photo){setThumb('');return}
+    const url=URL.createObjectURL(photo)
+    setThumb(url)
+    return ()=>URL.revokeObjectURL(url)
+  },[photo])
+  async function attach(files:FileList|null){
+    drag(false)
+    if(!files?.length||sending)return
+    const id=++sequence.current
+    const file=files[0]
+    const invalid=t('Choose one JPG, PNG or WebP up to 2 MB, 12 MP and 5000 px per side.','限一张 JPG、PNG 或 WebP，2 MB 以内，最多 1200 万像素，单边最长 5000 像素。','Elija un JPG, PNG o WebP de hasta 2 MB, 12 MP y 5000 px por lado.')
+    check(true);attachmentMessage('')
+    try{
+      if(files.length!==1||!file.size||file.size>2097152||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
+      const image=await createImageBitmap(file)
+      const ok=image.width*image.height<=12000000&&Math.max(image.width,image.height)<=5000
+      image.close()
+      if(!ok)throw Error()
+      if(id===sequence.current){setProof('');setPhoto(file);setError('')}
+    }catch{if(id===sequence.current)attachmentMessage(invalid)}
+    finally{if(id===sequence.current)check(false)}
+  }
   const isTrolley=bag==='insulated-shopping-trolley-bags'
   const isWine=bag==='insulated-wine-bags'
   const isDrum=bag==='insulated-drum-covers'
@@ -92,7 +141,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
   }
   async function send(event:FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if(inFlight.current||sent)return
+    if(inFlight.current||sent||checking)return
     const data=new FormData(event.currentTarget)
     if(isRoll && data.get('quantity') && !data.get('quantityUnit')){
       setError(t('Choose rolls or sheets for this quantity.','请确认数量单位是卷还是片。','Seleccione rollos o láminas para esta cantidad.'))
@@ -106,7 +155,7 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       details.reportValidity()
       return
     }
-    const file=data.get('image')
+    const file=photo
     data.delete('image')
     const source=(window as Window & {yeSource?:()=>string}).yeSource?.()||'unknown'
     const payload={...Object.fromEntries(data.entries()),lang,source,consent:data.get('consent')==='on',image:proof.split(',')[1]||''}
@@ -187,12 +236,23 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
       {!isMaterialProduct&&!foilHint&&<div className="field-row"><label>{dimensionLabel}<input name="dimensions" maxLength={100} placeholder={dimensionExample}/></label></div>}
       </details>
       <label>{t('Project details (min. 10 characters) *','详细需求（至少 10 个字）*','Detalles (mín. 10 caracteres) *')}<textarea onInput={e=>e.currentTarget.setCustomValidity('')} name="details" rows={5} required minLength={10} maxLength={3000} placeholder={isContainer?t('Container type, internal L × W × H and units, permitted fixing points, door opening, loading layout and floor requirements. Leave unknown values blank.','箱型、箱内净长 × 净宽 × 净高及单位、允许使用的固定点、门口净空、装载图与底部要求。未知项可留空。','Tipo, L × W × H interiores y unidades, fijaciones permitidas, entrada, carga y suelo. Deje datos desconocidos en blanco.'):isNonwoven?t('Example: Two stacked meal boxes, 22 × 16 × 12 cm in total. One-colour logo. Please suggest a size.','说明内装物、印刷需求与期望收货日期。尺寸或颜色尚未确定时，可以请我们推荐。','Indique contenido, impresión y fecha de llegada deseada. Si no sabe la medida o el color, solicite una recomendación.'):isTrolley?t('Trolley model, lower anchor position, wheel/ground clearance, bag internal W × D × H with units, packed weight and artwork. Unknown measurements can remain blank.','车型、下部固定位置、轮子及地面间隙、袋体内部宽 × 深 × 高与单位、装载重量和印刷。未知尺寸可留空。','Modelo, fijación inferior, espacio de ruedas/suelo, ancho × fondo × alto interiores con unidades, peso y diseño. Puede dejar medidas desconocidas en blanco.'):isWine?t('Bottle types, bottle count, measured size, total filled weight, artwork and route. Leave unmeasured sizes blank.','瓶型、装瓶数量、实测尺寸、装满后的总重量、印刷与路线。尚未测量的尺寸可留空。','Tipos de botella, cantidad, medidas, peso total, diseño y ruta. Deje en blanco las medidas desconocidas.'):isDrum?t('Drum model, bung positions, cap removal clearance, laminate, quantity and destination.','桶型、桶塞位置、取盖空间、复合材料、数量及目的地。','Modelo de bidón, tapones, espacio para retirar la tapa, laminado, cantidad y destino.'):isIBC?t('IBC model, external envelope, cap and valve positions, connection clearance, laminate, quantity and destination.','吨桶型号、外廓、桶盖与阀门位置、接头余量、复合材料、数量及目的地。','Modelo IBC, contorno, tapa y válvula, espacio de conexiones, laminado, cantidad y destino.'):isCage?t('Cage model, external envelope, front access, wheel and brake clearance, laminate, quantity and destination.','笼车型号、外廓、前帘开口、脚轮与刹车余量、复合材料、数量及目的地。','Modelo, contorno exterior, acceso frontal, espacio de ruedas y frenos, laminado, cantidad y destino.'):isBubbleRoll?t('Rolls or sheets, quantity unit, facing and bubble construction, dimensions, core, destination and target date.','整卷或裁片、数量单位、面层与气泡结构、尺寸、纸芯、目的地与目标日期。','Rollos o láminas, unidad, cara y burbujas, medidas, núcleo, destino y fecha.'):isRoll?t('Rolls or cut sheets, quantity unit, facing and foam requirements, dimensions, core, destination and target date.','整卷或裁片、数量单位、面层及泡棉要求、尺寸、纸芯、目的地与目标日期。','Rollos o láminas, unidad, cara reflectante, espuma, medidas, núcleo, destino y fecha.'):isPallet?t('Goods, route and exposure time, ambient conditions, open-bottom fit, material preferences, sample or production quantity and target date. Unknown details can be discussed.','货物类别、路线与暴露时间、环境条件、开放底部适配、材料要求、样品或批量需求及目标日期。未知信息可沟通确认。','Mercancía, ruta, tiempo de exposición, ambiente, base abierta, material, muestras o producción y fecha. Los datos pendientes pueden acordarse.'):t('Materials, printing, intended use, target delivery date and any testing requirements…','材质、印刷、用途、目标交期及测试要求……')}/></label>
-      <label style={{minWidth:0}}>{t('Reference photo, dimensions or design preview (optional)','参考照片、尺寸图或设计预览（选填）','Foto, medidas o vista previa del diseño (opcional)')}
-        {proof&&<img style={{maxWidth:'100%'}} src={proof} alt={t('Attached design','已附效果图','Diseño adjunto')}/>}
-        <input style={{maxWidth:'100%',width:'100%',minWidth:0}} type="file" name="image" onChange={e=>{if(e.target.files?.length)setProof('')}} accept="image/jpeg,image/png,image/webp"/>
-        <small>{t('One JPG, PNG or WebP, up to 2 MB. No confidential files or IDs. Your image will be attached to the email to info@yuanenbag.com.','限 1 张 JPG、PNG 或 WebP，2 MB 以内。请勿上传证件或机密文件。图片将随询价邮件直接发往 info@yuanenbag.com。','Un JPG, PNG o WebP de hasta 2 MB. No adjunte documentos de identidad ni archivos confidenciales. La imagen se adjunta al correo enviado a info@yuanenbag.com.')}</small>
-        <button type="button" style={{alignSelf:'start',textDecoration:'underline',padding:'6px 0'}} onClick={()=>{const field=form.current?.querySelector<HTMLInputElement>('input[type=file]');if(field)field.value='';setProof('');setError('')}}>{t('Remove image','移除图片','Quitar imagen')}</button>
-      </label>
+      <div className="attach-block" role="group" aria-labelledby="attachment-label">
+        <div id="attachment-label">{t('Reference image','参考图片','Imagen de referencia')} <span>{t('Optional','选填','Opcional')}</span></div>
+        <input ref={picker} type="file" hidden name="image" aria-labelledby="attachment-label" accept="image/jpeg,image/png,image/webp"
+          onChange={e=>{void attach(e.currentTarget.files);e.currentTarget.value=''}}/>
+        <div className="attach-area" data-drag={dragging} onDragOver={e=>{e.preventDefault();drag(true)}} onDragLeave={()=>drag(false)}
+          onDrop={e=>{e.preventDefault();void attach(e.dataTransfer.files)}}>
+         <button className="pick-photo" type="button" disabled={sending||checking} onClick={()=>picker.current?.click()} aria-describedby="attach-tip">
+          {thumb||proof?<img src={thumb||proof} alt={t('Image preview','图片预览','Vista previa')}/>:<ImagePlus size={25}/>}
+          <span><strong>{checking?t('Checking image…','正在检查图片…','Comprobando…'):photo||proof?t('Replace image','更换图片','Cambiar imagen'):t('Choose an image','选择图片','Elegir imagen')}</strong>
+           <small>{photo?photo.name+' · '+Math.ceil(photo.size/1024)+' KB':proof?t('Design preview','设计预览','Diseño adjunto'):t('Photo, drawing or design preview','产品照片、尺寸图或设计预览','Foto, medidas o diseño')}</small>
+          </span>
+         </button>
+         {(photo||proof)&&<button className="drop-photo" type="button" disabled={sending} onClick={()=>{sequence.current++;check(false);setPhoto(undefined);setThumb('');setProof('');setError('');attachmentMessage('')}}><X size={16}/>{t('Remove','移除','Quitar')}</button>}
+        </div>
+        {attachmentError&&<div className="attach-error" role="alert">{attachmentError}</div>}
+        <small id="attach-tip">JPG / PNG / WebP · 2 MB · 12 MP · 5000 px<br/>{t('Sent with your enquiry to info@yuanenbag.com. Do not include IDs or confidential files.','仅在提交询价时随邮件发送至 info@yuanenbag.com。请勿上传证件或机密文件。','Se enviará con la consulta a info@yuanenbag.com. No adjunte documentos de identidad ni archivos confidenciales.')}</small>
+      </div>
       <label className="check-field"><input name="consent" type="checkbox" required/><span>{t('I have read the ','我已阅读')}<a href={href('/privacy/',lang)} target="_blank" rel="noreferrer">{t('privacy information','隐私说明')}</a>{t(' and agree to be contacted about this enquiry.','，并同意就本次询价接收联系。',' y acepto que me contacten sobre esta consulta.')}</span></label>
       <div className="button-row"><button className="button primary" type="submit" disabled={sending||Boolean(sent)}>{sending?t('Sending…','正在发送…','Enviando…'):sent?t('Enquiry sent','已提交询盘','Consulta enviada'):t('Send enquiry','发送询盘','Enviar consulta')}<ArrowUpRight size={18}/></button><button className="button outline" type="button" onClick={prepare} disabled={sending}>{t('Preview / download brief','预览 / 下载需求单','Ver / descargar consulta')}</button></div>
       </fieldset>

@@ -15,19 +15,20 @@ export function ProductMedia({bag,lang,detail=false,sizes,photoIndex=0}:{bag:Bag
 export function ProductCard({bag,lang}:{bag:Bag;lang:Lang;index:number}) {
   return <a className="bag-card" href={href(`/products/${bag.slug}/`,lang)}><div className={`bag-visual visual-${bag.type}`}><ProductMedia bag={bag} lang={lang}/><span className="card-arrow"><ArrowUpRight size={20}/></span></div><div className="bag-info"><div className="card-meta"><span className="material-label">{productMaterialLabel(bag)[lang]}</span></div><h3>{bag.short[lang]}</h3><p>{bag.use[lang]}</p><span className="card-details">{tx('Explore product','查看产品详情','Ver detalles')[lang]}<ArrowUpRight size={15}/></span></div></a>
 }
-export function ProductColourComparison({bag,lang}:{bag:Bag;lang:Lang}) {
-  const slugs=['coffee-insulated-cooler-bags','red-insulated-cooler-bags','pink-insulated-cooler-bags','yellow-insulated-cooler-bags','lake-blue-insulated-cooler-bags','iridescent-orange-insulated-cooler-bags','iridescent-blue-insulated-cooler-bags','iridescent-pink-insulated-cooler-bags']
-  if(!slugs.includes(bag.slug))return null
-  const designs=bags.filter(b=>slugs.includes(b.slug))
-  const title=tx('Compare photographed colour designs','比较实拍配色款','Compare diseños de color fotografiados')[lang]
-  return <section className="product-colour-comparison" aria-labelledby="colour-comparison-title">
-    <h2 id="colour-comparison-title">{title}</h2>
-    <nav aria-label={title}>{designs.map(design=><a key={design.slug} href={href(`/products/${design.slug}/`,lang)} aria-current={design.slug===bag.slug?'page':undefined}>
-      <span>{(design.colourName||design.short)[lang]}<ArrowUpRight size={16} aria-hidden="true"/></span>
-      <small>{design.slug===bag.slug?tx('Current design','当前款式','Diseño actual')[lang]:tx('View design','查看款式','Ver diseño')[lang]}</small>
-    </a>)}</nav>
-    <p>{tx('Compare the catalogue images, then confirm dimensions, materials and order terms for your chosen design.','比较目录图片后，请按所选款式确认尺寸、材料和订购条件。','Compare las imágenes del catálogo y confirme las medidas, los materiales y las condiciones del diseño elegido.')[lang]}</p>
-  </section>
+export const shades=bags.filter(b=>b.image?.startsWith('custom-insulated-bags/')&&b.colourName)
+export function ShadeLinks({bag,lang,choices=shades,preview,qty}:{bag:Bag;lang:Lang;qty?:string;choices?:Bag[];preview?:(b:Bag)=>void}){
+ const title=tx('Colour','配色','Color')[lang]
+ return <div className="shade-select">
+  <div aria-live="polite">{title} <strong>{bag.colourName?.[lang]}</strong></div>
+  <nav aria-label={title}>{choices.map(b=><a key={b.slug} title={b.colourName?.[lang]} aria-label={b.colourName?.[lang]}
+    aria-current={bag.slug===b.slug?'true':undefined} href={href('/products/'+b.slug+'/',lang)+(qty?'?qty='+qty:'')}
+    onClick={preview?e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();preview(b)}}:undefined}>
+    <i data-tone={b.slug.replace('-insulated-cooler-bags','')}/>
+  </a>)}</nav>
+ </div>
+}
+export function ProductColourComparison({bag,lang,qty}:{bag:Bag;lang:Lang;qty:string}){
+ return shades.some(b=>b.slug===bag.slug)?<ShadeLinks bag={bag} lang={lang} qty={qty}/>:null
 }
 
 export function SelectionDetails({bag,lang}:{bag:Bag;lang:Lang}) {
