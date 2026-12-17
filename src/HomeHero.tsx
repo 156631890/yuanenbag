@@ -19,7 +19,7 @@ export default function HomeHero({lang}:{lang:Lang}){
     <div className="campaign-copy">
       <div className="ye-origin">{t('Wenzhou · Taizhou','浙江 · 温州与台州','Wenzhou · Taizhou')}</div>
       <h1>{t('Insulated bags','保温袋定制','Bolsas térmicas')}<br/><span>{t('made to order','从样袋到量产','a medida')}</span></h1>
-      <p>{t('Custom sizes, materials and printing for everything from a two-cup order to a chilled shipment.','远恩在温州龙港生产保温袋、铝箔袋和冰袋。告诉我们餐盒或杯托的尺寸，就能开始选袋、打样。','Fabricamos bolsas térmicas, sobres de aluminio y acumuladores de frío en China. Con las medidas de su envase, le ayudamos a elegir el formato.')}</p>
+      <p>{t('Custom sizes, materials and printing for everything from a two-cup order to a chilled shipment.','远恩在温州和台州生产保温袋、铝箔袋和冰袋。告诉我们餐盒或杯托的尺寸，就能开始选袋、打样。','Fabricamos bolsas térmicas, sobres de aluminio y acumuladores de frío en China. Con las medidas de su envase, le ayudamos a elegir el formato.')}</p>
       <div className="ye-actions">
         <a className="ye-shop" href={href('/configure/',lang)}>{t('Find your product','在线选型','Elegir producto')}<ArrowRight size={18}/></a>
         <a className="ye-sample" href={lang==='zh'?brand.domesticSite+'contact/':href('/contact/',lang)}>{t('Request a quote','联系国内业务','Pedir cotización')}</a>
