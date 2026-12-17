@@ -1,4 +1,5 @@
-import {sampleLabels} from './sample-options'
+import SampleSeries from './SampleSeries'
+import {sampleLabels,groupedSamples} from './sample-options'
 import ProductOrderSection from './ProductOrderSection'
 import { ArrowUpRight, Package, Layers3, Snowflake, Ruler, FileText, Clock3 } from 'lucide-react'
 import { tx, type Bag, type Lang } from './data'
@@ -50,10 +51,11 @@ export default function ProductSections({bag,lang}:{bag:Bag;lang:Lang}){
  return <figure className={`product-editorial-figure editorial-${kind}`}><img src={imageUrl(file)} alt={`${bag.short[lang]} — ${label}`} {...imageSize(file)} {...responsiveImage(`images/products/${file}`,'(max-width:650px) calc(100vw - 36px), 440px')} loading="lazy"/><figcaption><span>{label}</span><span>{isMeasurementPhoto(file)?t('Material measurement reference · confirm ordered thickness','材料测厚参考 · 订单厚度另行确认','Medición de material · confirmar espesor del pedido'):file.startsWith('photos-2026-09/')?t('Sample photograph · confirm order specifications','样品实拍 · 订单规格另行确认','Fotografía de muestra · confirmar especificaciones'):t('Confirm specifications with the approved sample','以确认样品为准','Confirmar con la muestra aprobada')}</span></figcaption></figure>
  }
 
- const samples=Object.entries(sampleLabels).filter(([,s])=>s.bag===bag.slug)
+ const samples=Object.entries(sampleLabels).filter(([id,s])=>s.bag===bag.slug&&!groupedSamples[bag.slug]?.includes(id))
  return <div className="product-specification">
  <nav className="detail-jump-nav" aria-label={t('Product details','产品详情导航','Detalles del producto')}>{sections.map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
  <section className="detail-block" id="applications">{heading(0,<Package size={24}/>)}<div className="detail-columns"><div className="application-copy"><h3>{bag.use[lang]}</h3><p>{bag.intro[lang]}</p>{(lang!=='en'||commercial)&&<p>{purchase.measure[lang]}</p>}<div className="application-check"><span className="eyebrow">{t('DEFINE YOUR PACK-OUT','明确实际包装方案','DEFINA SU EMBALAJE')}</span>{[t('Contents & filled weight','内装物与装载重量','Contenido y peso'),t('Route & ambient conditions','配送路线与环境条件','Ruta y condiciones ambientales'),t('Container & coolant fit','容器与冰源匹配','Ajuste de recipiente y refrigerante')].map(x=><p key={x}>{x}</p>)}</div></div><div className="application-visual">{visual('application',ice?t('Pack formats for selection','冰袋款式选型','Formatos de acumuladores'):t('Packing application','装载应用','Aplicación de embalaje'))}</div></div></section>
+ <SampleSeries slug={bag.slug} lang={lang} contact={contact}/>
  {samples.length>0&&<section className="sample-pair">
   <div><h2>{t('Colour references','实物配色参考','Referencias de color')}</h2>
    <p>{t('Choose a sample for your enquiry. We will confirm the handle, closure and dimensions separately.','选择配色可直接带入询价。提手、封口和尺寸需另行确认。','Elija una muestra para su consulta. Confirmaremos asas, cierre y medidas por separado.')}</p></div>

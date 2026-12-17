@@ -51,21 +51,28 @@ export default function Enquiry({lang,bag,onBagChange}:{lang:Lang;bag:string;onB
     }catch{/* Manual entry remains available. */}
   },[bag,lang])
   useEffect(()=>{
-    if(!bag||!form.current)return
     const params=new URLSearchParams(window.location.search)
-    if(params.get('bag')!==bag||params.has('brief'))return
-    const qty=params.get('qty')||''
-    const field=form.current.querySelector<HTMLInputElement>('input[name=quantity]')
-    if(field&&!field.value&&/^[1-9]\d{0,8}$/.test(qty)&&Number(qty)<=100000000)field.value=qty
-    const note=form.current.querySelector<HTMLTextAreaElement>('textarea[name=details]')
+    if(!form.current||params.has('brief'))return
+    if(bag && params.get('bag')===bag){
+      const qty=params.get('qty')||''
+      const field=form.current.querySelector<HTMLInputElement>('input[name=quantity]')
+      if(field&&!field.value&&/^[1-9]\d{0,8}$/.test(qty)&&Number(qty)<=100000000)field.value=qty
+    }
     const sample=params.get('sample')
-    if(note&&!note.value&&sample&&['00921','00922','00916','00882'].includes(sample)){
-      const option=sampleLabels[sample]
-      if(option.bag===bag){
-       const colour=form.current.querySelector<HTMLInputElement>('input[name=bagColour]')
-       if(colour&&!colour.value)colour.value=option.name[lang]
-       note.value=t('Colour reference','配色参考','Referencia de color')+' · '+option.name[lang]+' ('+sample+')'
-      }
+    if(!sample||!Object.prototype.hasOwnProperty.call(sampleLabels,sample))return
+    const option=sampleLabels[sample]
+    if(option.bag!==params.get('bag'))return
+    const note=form.current.querySelector<HTMLTextAreaElement>('textarea[name=details]')
+    const colour=form.current.querySelector<HTMLInputElement>('input[name=bagColour]')
+    const name=option.name[lang]
+    const reference=t('Colour reference','配色参考','Referencia de color')+' · '+name+' ('+sample+')'
+    if(option.bag!==bag){
+      // Preserve edits, but never carry an untouched reference to a different product.
+      if(note?.value===reference)note.value=''
+      if(colour?.value===name)colour.value=''
+    }else if(note&&!note.value){
+      if(colour&&!colour.value)colour.value=name
+      note.value=reference
     }
   },[bag,lang])
   useEffect(()=>{

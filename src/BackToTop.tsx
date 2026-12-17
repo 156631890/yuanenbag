@@ -17,24 +17,50 @@ export default function BackToTop({ lang, pageUrl, product }: { lang: Lang; page
   }, [])
 
   useEffect(() => {
-    // Prefer the inline contact actions and keep floating buttons off the form.
-    const visibleTargets = new Map<Element, boolean>()
+    const observers = new Map<Element, boolean>()
     const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) visibleTargets.set(entry.target, entry.isIntersecting)
-      setInlineContactVisible([...visibleTargets.values()].some(Boolean))
+      for (const entry of entries) observers.set(entry.target, entry.isIntersecting)
+      setInlineContactVisible([...observers.values()].some(Boolean))
     })
     const observe = () => {
-      const targets = document.querySelectorAll('.product-quick-contact, .enquiry-form')
-      for (const target of targets) if (!visibleTargets.has(target)) {
-        visibleTargets.set(target, false)
-        observer.observe(target)
+      for (const el of observers.keys()) if (!el.isConnected) {
+        observers.delete(el)
+        observer.unobserve(el)
       }
-      return targets.length > 0
+      document.querySelectorAll('.product-quick-contact,.enquiry-form,.cta-section,.footer').forEach(el=>{
+        if(!observers.has(el)){observers.set(el,false);observer.observe(el)}
+      })
+      setInlineContactVisible([...observers.values()].some(Boolean))
     }
-    const mutations = new MutationObserver(() => { if (observe()) mutations.disconnect() })
-    if (!observe()) mutations.observe(document.body, { childList: true, subtree: true })
+    const mutations = new MutationObserver(observe)
+    observe()
+    mutations.observe(document.querySelector('main')!, { childList: true, subtree: true })
     return () => { observer.disconnect(); mutations.disconnect() }
   }, [pageUrl, product?.slug])
+
+  // On compact screens make way for controls underneath each floating action.
+  useEffect(()=>{
+    let frame=0
+    const update=()=>{
+      frame=0
+      const small=window.matchMedia('(max-width:650px)').matches
+      document.querySelectorAll<HTMLElement>('.floating-whatsapp,.back-to-top').forEach(el=>{
+        const box=el.getBoundingClientRect()
+        const covered=small && box.width>0 && [10,32].some(x=>[7,23,39].some(y=>
+          document.elementsFromPoint(box.left+x,box.top+y).some(node=>
+            !el.contains(node) && node.closest('a,button,input,select,textarea,video,summary,label,.enquiry-form,.footer,.cta-section')
+          )
+        ))
+        el.dataset.covered=String(covered)
+      })
+    }
+    const schedule=()=>{if(!frame) frame=requestAnimationFrame(update)}
+    schedule()
+    window.addEventListener('scroll',schedule,{passive:true})
+    window.addEventListener('resize',schedule)
+    document.addEventListener('click',schedule)
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);document.removeEventListener('click',schedule)}
+  },[visible,inlineContactVisible,pageUrl])
 
   function backToTop() {
     // Keep keyboard navigation at the destination when this button hides.
