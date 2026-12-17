@@ -63,3 +63,8 @@ body main#main :is(.plant-cards,.ap-index) :is(h2,h3)+p{margin-top:8px}
  body main#main .product-grid .bag-info :is(h2,h3){font-size:17px;line-height:1.35}
  body main#main .product-grid .bag-info p{font-size:14px}
 }
+/* Keep text and imagery clear of their headings even when route CSS loads first. */
+body main#main .mt-group>h2{margin-bottom:var(--grid-gap)}
+body main#main .section-heading h2{font-size:var(--section-type);line-height:1.2}
+body main#main .section-heading h2+p,
+body main#main .article-header h1+.lead{margin-top:var(--copy-gap)}
