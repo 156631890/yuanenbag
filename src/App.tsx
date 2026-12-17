@@ -122,8 +122,8 @@ export function Breadcrumbs({lang,items}:{lang:Lang;items:{text:string;url?:stri
 export function SectionTitle({eyebrow,title,text,children}:{eyebrow:string;title:string;text?:string;children?:React.ReactNode}){return <div className="section-heading"><div><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text&&<p>{text}</p>}</div>{children}</div>}
 export function Stats({lang}:Props){
   const facts = [
-    [tx('3','300','3'),tx('M','万','M'),tx('Pieces per day','日产能','Unidades al día')],
-    [tx('50','5000','50'),tx('M','万','M'),tx('Units in stock','常备库存','Unidades en stock')],
+    [tx('3','300','3'),tx('M','万件','M'),tx('Pieces per day','日产能','Unidades al día')],
+    [tx('50','5000','50'),tx('M','万件','M'),tx('Units in stock','常备库存','Unidades en stock')],
     [tx('28,800','28800','28.800'),tx('m²','㎡','m²'),tx('Total factory site area','全国工厂占地面积','Superficie de los terrenos')],
     [tx('200','200','200'),tx('+','+','+'),tx('Team members','团队人数','Personas en el equipo')]
   ]
