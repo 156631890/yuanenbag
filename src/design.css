@@ -6,7 +6,7 @@ body :is(h1,h2,h3){text-wrap:balance}
 body main p{text-wrap:pretty}
 body main [id]{scroll-margin-top:108px}
 body .header{border-bottom:1px solid #102b4414;box-shadow:none}
-body .header .nav a[aria-current=page]{color:var(--ocean);text-decoration:underline;text-underline-offset:8px}
+body .header .nav a[aria-current=page]{color:var(--ocean);text-decoration:none}
 body main :is(.button.primary,.button.outline,.button.light){border-radius:28px;min-height:46px;line-height:1.32;white-space:normal;text-align:center}
 body .breadcrumbs{font-size:14px;line-height:1.55;flex-wrap:wrap;row-gap:5px;color:#516677}
 body .breadcrumbs a{color:#245783}
@@ -26,8 +26,8 @@ body .article .answer-box,body .product-intro .quote-prep{background:var(--mist)
 body .table-scroll{max-width:100%;border-radius:14px;overflow-x:auto}
 body main .table-scroll thead th{background:#123652;color:white}
 body main .table-scroll tbody tr:nth-child(even){background:#f4f8fb}
-body main :is(.faq-toggle,.ap-qa summary){padding-block:20px;line-height:1.42}
-body main :is(.faq-toggle,.ap-qa summary):hover{color:var(--ocean)}
+body main .ap-qa summary{padding-block:20px;line-height:1.42}
+body main .ap-qa summary:hover{color:var(--ocean)}
 body main :is(.faq-question-number,.article-meta){color:#45627b}
 body .footer .footer-top>div>a:not(.logo):hover{color:#fff}
 /* Application selector */
@@ -145,8 +145,11 @@ body main .sample-plan .text-link{margin-top:17px}
 body main .ap .ap-sample,body main .editorial-card{border-radius:var(--curve);overflow:hidden}
 body main .ap-index h2{font-weight:600;letter-spacing:-.025em}
 body main .ap-index h2 svg{color:var(--ocean)}
-body main .ap-index a:nth-child(4n+1) .ap-sample,body main .ap-index a:nth-child(4n) .ap-sample{background:#eff6fc}
-body main .ap-index .ap-sample img{mix-blend-mode:multiply}
+body main .ap .ap-sample:has(img[src*="/studio13/"]){background:white}
+body main .ap .ap-sample img{mix-blend-mode:normal}
+@media(max-width:960px){
+ body .header .nav.is-open a[aria-current=page]{background:var(--mist);border-radius:8px;box-shadow:none}
+}
 body main#main .enquiry-layout form.enquiry-form{border-radius:var(--curve);padding:clamp(20px,3vw,44px)}
 body main#main .enquiry-form :is(input:not([type=checkbox],[type=radio]),select,textarea){border-radius:10px}
 body main#main :is(.page-intro,.article-header,.factory-heading,.catalog-heading,.enquiry-intro,.ap-intro) h1:not(.ye-cover h1){font-weight:600;letter-spacing:-.035em;line-height:1.15}

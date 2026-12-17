@@ -8,7 +8,7 @@ import './cases.css'
 
 function Shot({id,alt,priority=false}:{id:string;alt:string;priority?:boolean}){
  const file=id==='table-view'?'images/tour/table.webp':projectFile(id)
- return <img src={import.meta.env.BASE_URL+file} {...responsiveImage(file,priority?'(max-width:760px) 95vw, 54vw':'(max-width:680px) 92vw, 32vw')} loading={priority?'eager':'lazy'} alt={alt}/>
+ return <img src={import.meta.env.BASE_URL+file} {...responsiveImage(file,priority?'(max-width:760px) 95vw, 54vw':'(max-width:680px) 92vw, (max-width:1000px) 46vw, 620px')} loading={priority?'eager':'lazy'} alt={alt}/>
 }
 
 export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
@@ -38,7 +38,7 @@ export default function Cases({lang,slug}:{lang:Lang;slug?:string}){
   </section>
   <section id="gallery">
    {current?<><div className="case-heading"><h2>{t('A closer look','细节实拍','En detalle')}</h2><a href={href('/cases/',lang)}>{t('All projects','全部案例','Todos los proyectos')} ↗</a></div>
-    <div className="case-angles">{lead.film&&<figure><video controls playsInline preload="none" aria-label={lead.title[lang]} poster={import.meta.env.BASE_URL+projectFile(lead.film)} src={import.meta.env.BASE_URL+'images/projects/'+lead.film+'.mp4'}/><figcaption>{t('Format reference · silent film','袋型参考 · 无声视频','Formato de referencia · sin sonido')}</figcaption></figure>}
+    <div className="case-angles" data-project={lead.slug}>{lead.film&&<figure><video controls playsInline preload="none" aria-label={lead.title[lang]} poster={import.meta.env.BASE_URL+projectFile(lead.film)} src={import.meta.env.BASE_URL+'images/projects/'+lead.film+'.mp4'}/><figcaption>{t('Format reference · silent film','袋型参考 · 无声视频','Formato de referencia · sin sonido')}</figcaption></figure>}
      {lead.images.filter(id=>id!==lead.film).map((id,i)=><figure key={id}><Shot id={id} alt={lead.title[lang]+' · '+(i+1)}/><figcaption>{lead.title[lang]} / 0{i+1}</figcaption></figure>)}
     </div>
     <h2>{t('More projects','更多案例','Más proyectos')}</h2>{cards(related)}</>:<>
