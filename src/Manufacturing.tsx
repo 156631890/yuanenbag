@@ -4,9 +4,9 @@ import {responsiveImage} from './responsive-images'
 
 
 export const scale=tx(
- 'YUANEN operates across 23,500 m² in Zhejiang, China (8,500 m² in Wenzhou and 15,000 m² in Taizhou), with a combined daily capacity of over 5 million pieces. Warehouse space totals 12,000 m². Output by product depends on specifications and scheduling.',
- '远恩在浙江温州的生产面积为 8,500 平方米，台州为 15,000 平方米。两地生产面积合计 23,500 平方米，仓储面积为 12,000 平方米，综合日产能超过 500 万件。单款产量取决于规格及排产。',
- 'YUANEN cuenta con 23.500 m² en Zhejiang, China (8.500 m² en Wenzhou y 15.000 m² en Taizhou). La capacidad conjunta supera los 5 millones de unidades al día. Disponemos de 12.000 m² de almacenes. La producción de cada modelo depende de sus especificaciones y de la programación.'
+ 'Our factories in Wenzhou and Taizhou occupy 28,800 m² in total. We have over 200 team members, a daily capacity of 3 million pieces and a typical inventory of 50 million units across all product lines. Availability and lead time depend on the specifications.',
+ '远恩在浙江温州和台州设有工厂，总占地面积 28,800 平方米，团队超过 200 人。两地综合日产能为 300 万件，各品类常备库存合计 5,000 万件。具体款式的库存与交期请按规格确认。',
+ 'Nuestras fábricas en Wenzhou y Taizhou ocupan en total 28.800 m². Contamos con más de 200 personas, una capacidad diaria de 3 millones de unidades y existencias habituales de 50 millones de unidades entre todas las líneas. La disponibilidad y los plazos dependen de las especificaciones.'
 )
 import {equipment} from './plant-summary'
 export {equipment}
