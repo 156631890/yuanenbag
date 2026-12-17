@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { tx, type Lang } from './data'
-import { GuideCards } from './BuyerResources'
+import { GuideCards } from './HomeGuides'
 import { archivePageCount, archivePath, articlePath, articlesOnPage, type EditorialSummary } from './editorial-index'
 import { industryArticles } from './editorial-route-data'
 import type { EditorialArticle } from './editorial'
@@ -47,7 +47,7 @@ export function GuidesArchive({ lang, page = 1 }: { lang: Lang; page?: number })
       <a href={href('/customization/',lang)}>{tx('Samples and order terms','打样与订购条件','Muestras y condiciones de pedido')[lang]}</a>
       {lang==='en'&&<a href={href('/materials/',lang)}>Materials and manufacturing</a>}
     </nav>}
-    {page === 1 && <><h2>{tx('Choose a buying guide', '选择采购指南', 'Elija una guía de compra')[lang]}</h2><GuideCards lang={lang} /></>}
+    {page === 1 && <section className="archive-guides" id="buying-guides"><h2>{tx('Choose a buying guide', '选择采购指南', 'Elija una guía de compra')[lang]}</h2><GuideCards lang={lang} /></section>}
     {articles.length > 0 && <section className="editorial-section" aria-label={tx('More buying articles', '更多采购文章', 'Más artículos de compra')[lang]}>
       <h2>{tx('More buying articles', '更多采购文章', 'Más artículos de compra')[lang]}</h2><ArticleCards lang={lang} articles={articles} />
     </section>}

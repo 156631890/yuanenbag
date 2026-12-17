@@ -80,7 +80,11 @@
 }
 @media(prefers-reduced-motion:reduce){.buyer-heading-link svg,.buyer-guide-link svg,.buyer-guide-photo img,.faq-toggle svg{display:block;transition:none}}
 
-/* Homepage buying guides */
+/* Shared buying guides */
+.archive-guides{scroll-margin-top:110px}
+#main .archive-guides>h2{margin:0 0 clamp(18px,2vw,30px);font-size:clamp(26px,2.5vw,38px);line-height:1.2;letter-spacing:-.025em}
+.archive-guides .shelf-grid a{background:#f2f6f8}
+.archive-guides .shelf-grid a:focus-visible{outline:3px solid #086299;outline-offset:3px}
 .guide-shelf{background:#f2f6f8}
 .guide-shelf .shelf-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:clamp(20px,2.4vw,36px)}
 #guide-shelf-title{margin:0;color:#102e44;line-height:1.1;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.035em}

@@ -30,15 +30,19 @@ export default function HomeGuides({lang}: {lang: Lang}) {
         <h2 id="guide-shelf-title">{tx('Buying guides','采购指南','Guías de compra')[lang]}</h2>
         <a href={href('/guides/',lang)}>{tx('View all guides','全部指南','Ver todas')[lang]} <ArrowUpRight size={18}/></a>
       </div>
-      <div className="shelf-grid">{guides.map(guide=>{
-        const [title,summary]=topics[guide.slug as keyof typeof topics] ?? [guide.title,guide.summary]
-        const file=guideImages[guide.slug]
-        return <a key={guide.slug} href={href('/guides/'+guide.slug+'/',lang)}>
-          <img loading="lazy" alt={guideImageAlts[guide.slug]?.[lang] ?? ''} src={import.meta.env.BASE_URL+file}
-            {...responsiveImage(file,'(max-width:620px) 32vw, (max-width:1099px) 46vw, (max-width:1550px) 23vw, 360px')}/>
-          <div><h3>{title[lang]}<ArrowUpRight size={19} aria-hidden="true"/></h3><p>{summary[lang]}</p></div>
-        </a>
-      })}</div>
+      <GuideCards lang={lang}/>
     </div>
   </section>
+}
+
+export function GuideCards({lang}: {lang: Lang}) {
+  return <div className="shelf-grid">{guides.map(guide=>{
+    const [title,summary]=topics[guide.slug as keyof typeof topics] ?? [guide.title,guide.summary]
+    const file=guideImages[guide.slug]
+    return <a key={guide.slug} href={href('/guides/'+guide.slug+'/',lang)}>
+      <img loading="lazy" alt={guideImageAlts[guide.slug]?.[lang] ?? ''} src={import.meta.env.BASE_URL+file}
+        {...responsiveImage(file,'(max-width:620px) 32vw, (max-width:1099px) 46vw, (max-width:1550px) 23vw, 360px')}/>
+      <div><h3>{title[lang]}<ArrowUpRight size={19} aria-hidden="true"/></h3><p>{summary[lang]}</p></div>
+    </a>
+  })}</div>
 }
