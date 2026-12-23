@@ -1,8 +1,12 @@
+import {studioMail} from './studio-mail.mjs'
+import {entryPages,products} from './mail-catalog.mjs'
 import {matchReference,enquiryCard} from './mail-layout.mjs'
 import sharp from 'sharp'
 import { createHash, randomUUID } from 'node:crypto'
 import nodemailer from 'nodemailer'
 
+const catalogSize=Object.keys(products).length
+const modelLimit=Object.keys(products).join(",").length
 const maxBytes = 2_830_000
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/
 const fields = { name: 80, email: 160, company: 140, bag: 120, style: 100, usage: 100, dimensions: 100, destination: 100, postalCode: 20, orderMethod: 20, stockSize: 80, bagColour: 80, details: 3000 }
@@ -16,12 +20,24 @@ function validate(body) {
     if (value.length > max || (key !== 'details' && /[\r\n\x00-\x1f]/.test(value))) return null
     result[key] = value
   }
-  if (!result.name || !emailPattern.test(result.email) || !/^[a-z0-9-]+$/.test(result.bag) || !result.destination || result.details.length < 10) return null
+  if (!result.name || !emailPattern.test(result.email) || (result.bag && !/^[a-z0-9-]+$/.test(result.bag)) || !result.destination || result.details.length < 10) return null
   if (result.orderMethod && !['0','1','2'].includes(result.orderMethod)) return null
   if (result.orderMethod) result.orderMethod = ['Stock bag + screen printing', 'Stock size + digital colour print', 'Fully custom production'][Number(result.orderMethod)]
   if (body.consent !== true || !['en', 'zh', 'es'].includes(body.lang) || body.website) return null
   // An explicitly blank estimate is valid. Missing or malformed fields are not.
-  if(matchReference(result.bag,body.catalogRef))result.catalogRef=body.catalogRef
+  if(typeof body.entryPath==='string' && Object.hasOwn(entryPages,body.entryPath))result.entryPath=body.entryPath
+  if(typeof body.models==='string' && body.models.length<=modelLimit){
+    const ids=body.models.split(',')
+    if(ids[0]===result.bag && ids.length<=catalogSize && new Set(ids).size===ids.length && ids.every(id=>Object.hasOwn(products,id))){
+      result.models=ids.join(',')
+      if(ids.includes(body.imageFor))result.imageFor=body.imageFor
+    }
+  }
+  const count=Number(body.itemCount)
+  if(result.bag && Number.isInteger(count) && count>1 && count<=catalogSize)result.itemCount=count
+  const entryProject=result.entryPath?.match(/^\/(?:(?:es|zh)\/)?cases\/([a-z0-9-]+)\/$/)?.[1]
+  const reference=body.catalogRef||entryProject
+  if(result.bag && matchReference(result.bag,reference))result.catalogRef=reference
   if (body.quantity === '') return { ...result, quantity: 'To confirm', lang: body.lang }
   const quantity = String(body.quantity ?? '')
   if (!/^\d{1,9}$/.test(quantity) || Number(quantity) < 1 || Number(quantity) > 100000000) return null
@@ -53,14 +69,18 @@ async function attachment(encoded){
   }catch{return null}
 }
 
-export function notification(config,data,reference,photo) {
-  const card=enquiryCard(data,reference,Boolean(photo))
+export function notification(config,data,reference,photo,files=[]) {
+  const kind=files.length?'3D Design Enquiry':!data.bag ? (photo?'Custom Packaging Enquiry':'General Enquiry')
+    : /\b3D\s+W×D×H/i.test(data.details)?'3D Design Enquiry'
+    : data.itemCount>1?'Quotation Request – '+data.itemCount+' Products'
+    : data.bag==='custom'?'Custom Packaging Enquiry':'Product Enquiry – '+data.bag
+  const card=enquiryCard(data,reference,Boolean(photo),kind)
   return {
     from:{name:'YUANEN',address:config.auth.user},to:config.to,replyTo:{name:data.name,address:data.email},
-    attachments:photo?[{filename:reference+'.'+photo.extension,content:photo.content,contentType:photo.contentType}]:[],
-    subject:`[YUANEN enquiry] ${data.bag} · ${reference}`,
+    attachments:[...files,...(photo?[{filename:reference+'.'+photo.extension,content:photo.content,contentType:photo.contentType}]:[])],
+    subject:`[YUANEN] ${kind} · ${reference}`,
     html:card.html,
-    text:`New website enquiry\nReference: ${reference}\n\n${card.text}\n\n${Object.entries(data).filter(([,value])=>value!=='').map(([key,value])=>key+': '+value).join('\n\n')}\n\nReference image: ${photo?'Attached to this email':'None'}\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`
+    text:`New website enquiry\nReference: ${reference}\n\n${card.text}\n\nReference image: ${photo?'Attached to this email':'None'}\nConsent: customer agreed to be contacted about this enquiry.\nPrices and delivery terms require confirmation.`
   }
 }
 
@@ -87,7 +107,7 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
       if (req.body !== undefined) {
         const raw = typeof req.body === 'string' || Buffer.isBuffer(req.body) ? req.body.toString() : JSON.stringify(req.body)
         if (Buffer.byteLength(raw) > maxBytes) return reply(413, { error: 'too_large' })
-        if(raw.length>24000&&!raw.includes('"image"'))return reply(413,{error:'too_large'})
+        if(raw.length>24000&&!raw.includes('"image"')&&!raw.includes('"designs"'))return reply(413,{error:'too_large'})
         body = JSON.parse(raw)
       } else {
         const chunks = []; let bytes = 0
@@ -101,7 +121,9 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
     } catch { return reply(400, { error: 'invalid_json' }) }
     const image=body?.image??''
     if(typeof image!=='string' || image.length>2796204)return reply(422,{error:'invalid_image'})
-    if(Buffer.byteLength(JSON.stringify(body??{}))-image.length>24000)return reply(413,{error:'too_large'})
+    const {designs=[],...rest}=body??{}
+    if(!Array.isArray(designs)||designs.length>2||designs.some(x=>!x||typeof x.file!=='string'||typeof x.name!=='string'||(x.preview!==undefined&&typeof x.preview!=='string')||Object.keys(x).some(k=>!['name','file','preview'].includes(k))))return reply(422,{error:'invalid_design'})
+    if(Buffer.byteLength(JSON.stringify(rest))-image.length>24000)return reply(413,{error:'too_large'})
     const data = validate(body)
     if (!data) return reply(400, { error: 'invalid_fields' })
     const config = smtpConfig(env)
@@ -109,7 +131,7 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
     const time = now()
     for (const [key, item] of attempts) if (item.until <= time) attempts.delete(key)
     for (const [key, item] of delivered) if (item.until <= time) delivered.delete(key)
-    const fingerprint = digest(JSON.stringify(data)+image)
+    const fingerprint = digest(JSON.stringify(data)+image+JSON.stringify(designs))
     const previous = delivered.get(fingerprint)
     if (previous) return reply(200, previous.result)
     if (pending.has(fingerprint)) { res.setHeader('Retry-After', '15'); return reply(409, { error: 'already_sending' }) }
@@ -128,11 +150,33 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
     try {
       const photo=image?await attachment(image):null
       if(image&&!photo)return reply(422,{error:'invalid_image'})
+      let files=[]
+      if(designs.length){
+        try{
+          const result=await studioMail(designs,data.bag,reference,attachment)
+          // Keep request-level values separate from A/B design quantities.
+          const brief = [
+            'ENQUIRY / '+reference, 'Product: '+data.bag,
+            'Request quantity: '+[data.quantity,data.quantityUnit].filter(Boolean).join(' '),
+            'Destination: '+data.destination,
+            designs.length>1?'Check quantities for A and B separately. Do not duplicate the request quantity.':'',
+            'Review customer notes in the original enquiry before quoting.'
+          ].filter(Boolean).join('\n')
+          files=result.files.map(file=>file.filename.endsWith('-review.txt')
+            ? {...file,content:Buffer.concat([Buffer.from(brief+'\n\n'),file.content])}
+            : file)
+          const restore={schema:'YE-enquiry-1',reference,
+            image:photo?'data:'+photo.contentType+';base64,'+photo.content.toString('base64'):'',
+            request:{...data,submittedAt:new Date(time).toISOString()},designs:designs.map(x=>JSON.parse(x.file))}
+          files.push({filename:reference+'-restore.json',content:Buffer.from(JSON.stringify(restore)),contentType:'application/json'})
+          data.studio=result.summary+'\nSales only: Export → Restore enquiry → '+reference+'-restore.json. Keep this file private. / 跟单专用，请勿转发工厂。'
+        }catch{return reply(422,{error:'invalid_design'})}
+      }
       data.source=['direct','internal','google','bing','baidu','ai','social','other','domestic','campaign'].includes(body.source)?body.source:'unknown'
       data.submittedAt=new Date(time).toISOString()
       const { to,...options }=config
       transport=createTransport(options)
-      const info=await transport.sendMail(notification(config,data,reference,photo))
+      const info=await transport.sendMail(notification(config,data,reference,photo,files))
       if (!info.accepted?.some(address => String(address).toLowerCase() === to.toLowerCase()) || info.rejected?.length) throw new Error('recipient_rejected')
       const result={ok:true,reference,mail:'accepted'}
       delivered.set(fingerprint,{result,until:time+600000})

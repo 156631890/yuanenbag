@@ -1,6 +1,0 @@
-.buyer-note{display:flex;align-items:center;justify-content:space-between;gap:1.4rem 3rem;background:#eef6fa;color:#123550;border-left:4px solid #0879ad;padding:clamp(20px,3vw,40px);margin-block:2rem 3rem;box-sizing:border-box;overflow-wrap:anywhere}
-.buyer-note h2{font-size:clamp(1.2rem,2vw,1.6rem);line-height:1.4;letter-spacing:normal;margin:0 0 .55rem;text-wrap:balance}
-.buyer-note p{font-size:1rem;line-height:1.75;max-width:72ch;margin:0}
-.buyer-links{display:grid;gap:.8rem;flex:0 0 26%;font-weight:600;font-size:1rem;line-height:1.6}
-.buyer-links a{color:#065a89;text-decoration:underline;text-underline-offset:4px}
-@media(max-width:800px){.buyer-note{display:grid;grid-template-columns:minmax(0,1fr)}}
