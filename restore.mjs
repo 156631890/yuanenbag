@@ -15,7 +15,8 @@ const release=!process.env.VERCEL_ENV || process.env.VERCEL_ENV==='production'
 // replacement, including lazy-loaded modules. Keep the archived JS intact.
 const originalUrl='/assets/CyD6x-KE.js'
 const digest='c824854930a3d7b144fd42b381f610d1713e37a6043e1ccab82c270d6037a96c'
-const updatedUrl='/assets/measurement-'+digest.slice(0,8)+'.js'
+const finalDigest='dd70677b6e88ca40ca025e5aeae49dacfa933c69fc9d3a6c357b368b8ce898c4'
+const updatedUrl='/assets/measurement-'+finalDigest.slice(0,8)+'.js'
 const generated='dist'+updatedUrl
 const imports=JSON.stringify({imports:{[originalUrl]:updatedUrl}})
 const map='<script type="importmap">'+imports+'</script>'
@@ -71,7 +72,9 @@ if(release){
                           'n.gtag(`config`,e,{...r,send_page_view:!0,allow_google_signals')
                  .replace('n.gtag(`event`,`page_view`,{...r,send_to:e})','')
  assert.equal(sha(updated),digest)
- fs.writeFileSync(generated,updated,{flag:'wx'})
+ const measured=withClarity(updated)
+ assert.equal(sha(measured),finalDigest)
+ fs.writeFileSync(generated,measured,{flag:'wx'})
  for(const n of pages){
   const original=fs.readFileSync(n)
   const output=tagged(original)
@@ -79,4 +82,65 @@ if(release){
   assert(fs.readFileSync(n).equals(output),n)
  }
  console.log('Verified production measurement on',pages.length,'pages')
+}
+
+// Extend the existing three-language preference dialog. An older GA choice
+// never implies consent for session replay. Only public production pages
+// with their own explicit opt-in can load the Microsoft script.
+function withClarity(source){
+ const runtime=`
+const yeReplayKey="yuanen-clarity-opt-in-v1";
+function yeReplayConsent(){
+ try{return localStorage.getItem(yeReplayKey)==="yes"}catch{return false}
+}
+function yeReplayLoad(){
+ if(!pr()||!yeReplayConsent()||!["granted","ads-granted"].includes(mr())||window.clarity)return;
+ if(location.search||location.hash||/\\/(?:contact|enquiry|privacy|configure)(?:\\/|$)/i.test(location.pathname))return;
+ if(document.referrer.includes("?")||document.referrer.includes("#"))return;
+ document.body.setAttribute("data-clarity-mask","true");
+ window.clarity=function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+ window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"granted"});
+ const script=document.createElement("script");
+ script.async=true;
+ script.src="https://www.clarity.ms/tag/1007wcrex28";
+ script.referrerPolicy="strict-origin";
+ document.head.appendChild(script);
+}
+function yeReplayChoice(allow){
+ try{localStorage.setItem(yeReplayKey,allow?"yes":"no")}catch{return}
+ if(allow)yeReplayLoad();
+ else yeReplayStop();
+}
+function yeReplayStop(){
+ if(window.clarity){
+  window.clarity("consentv2",{ad_Storage:"denied",analytics_Storage:"denied"});
+  window.clarity("stop");
+ }
+ for(const name of ["_clck","_clsk"])for(const domain of ["","; Domain=yuanenbag.com"])
+  document.cookie=name+"=; Max-Age=0; Path=/; Secure; SameSite=Lax"+domain;
+ if(window.clarity)location.reload();
+}
+if(typeof window!=="undefined"){
+ window.addEventListener("storage",ev=>{
+  if((ev.key===yeReplayKey||ev.key===or||ev.key===null)&&(!yeReplayConsent()||!["granted","ads-granted"].includes(mr())))yeReplayStop()
+ });
+}
+`
+ const notice=JSON.stringify([
+  "Optional Microsoft Clarity uses cookies to create heatmaps and replay masked clicks and scrolling for site improvements. No advertising use. Uncheck this option or decline statistics to withdraw.",
+  "可选的 Microsoft Clarity 使用 Cookie 生成热力图，回放经遮罩处理的点击和滚动，用于改善网站体验，不用于广告。取消勾选或拒绝统计即可撤回。",
+  "Microsoft Clarity usa cookies opcionales para mapas de calor y reproducciones con datos ocultos de clics y desplazamientos. Solo para mejorar el sitio, sin fines publicitarios. Desmarque la opción o rechace las estadísticas para retirar el permiso."
+ ])
+ const description='o(...'+notice+')'
+ const option='(0,b.jsxs)("label",{style:{display:"block",fontSize:"13px",lineHeight:1.5,marginBottom:"12px"},children:[(0,b.jsx)("input",{type:"checkbox",id:"ye-clarity",defaultChecked:yeReplayConsent(),style:{width:"auto",height:"auto",marginRight:"7px"}}),'+description+']}),'
+ const once=(a,z)=>{assert.equal(source.split(a).length,2,a);source=source.replace(a,()=>z)}
+ once('function Er({lang:e,showSettings:t})',runtime+'function Er({lang:e,showSettings:t})')
+ once('a(mr()===null),yr()', 'a(mr()===null),yr(),yeReplayLoad()')
+ once('function s(e){_r(e),a(!1)}','function s(e){_r(e),yeReplayChoice(e!=="denied"&&!!document.getElementById("ye-clarity")?.checked),a(!1)}')
+ once('t&&(0,b.jsx)(`div`,{className:`container analytics-settings`','t&&(0,b.jsxs)(`div`,{className:`container analytics-settings`')
+ once('analytics-settings`,children:(0,b.jsx)', 'analytics-settings`,children:[(0,b.jsx)("p",{children:'+description+'}),(0,b.jsx)')
+ once('Cambiar preferencia de estadísticas`)})})','Cambiar preferencia de estadísticas`)})]})')
+ once('className:`analytics-consent`,','className:`analytics-consent`,style:{maxHeight:"85vh",overflowY:"auto"},')
+ once('Puede cambiar su elección en Privacidad.`)}),','Puede cambiar su elección en Privacidad.`)}),'+option)
+ return source
 }
