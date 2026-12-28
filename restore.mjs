@@ -22,6 +22,7 @@ const map='<script type="importmap">'+imports+'</script>'
 const pages=[]
 let offset=0
 for(const n of Object.keys(manifest).sort()){
+ if(n==='dist/erp-reports/index.html'||n==='dist/erp-reports/privacy/index.html')continue
  if(!n.startsWith('dist/')||!/[.](html|css|js)$/.test(n))continue
  assert(!n.includes('..')&&!n.includes('\\'))
  const size=packed.readUInt32BE(offset);offset+=4
