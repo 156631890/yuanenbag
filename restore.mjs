@@ -20,7 +20,36 @@ const clarityDigest='dd70677b6e88ca40ca025e5aeae49dacfa933c69fc9d3a6c357b368b8ce
 const finalDigest='68b2e72aa57f70935d10487e72323aa10d5ad25f9cbf5c2e98d85b701baf50d0'
 const updatedUrl='/assets/measurement-'+finalDigest.slice(0,8)+'.js'
 const generated='dist'+updatedUrl
-const imports=JSON.stringify({imports:{[originalUrl]:updatedUrl}})
+// A worked packing example, separate from any product size or thermal rating.
+const collectionUrl='/assets/DKnrA8Gk.js'
+const checks=[
+ ['Measure the closed containers, including lids and clips, before specifying usable inner dimensions.',
+  'Measure each closed box across the lid and clips. For example, two 230 × 160 × 70 mm boxes stacked flat need 140 mm of height. Allow 10 mm above them for closure and the target becomes 150 mm. A bag with 145 mm of usable height falls 5 mm short even when its base fits.'],
+ ['先测量含盒盖与卡扣的封闭容器，再确认可用内尺寸。',
+  '量餐盒时把盖沿和卡扣算进去。以两个 230 × 160 × 70 mm 的封盖餐盒为例，平放叠高 140 mm。假设封口要留 10 mm，可用内高就要达到 150 mm。即使底面放得下，内高 145 mm 的袋子仍差 5 mm。'],
+ ['Mida los envases cerrados, incluidas tapas y clips, antes de fijar medidas útiles.',
+  'Mida el envase cerrado con tapa y cierres. Por ejemplo, dos envases de 230 × 160 × 70 mm apilados suman 140 mm de alto. Con 10 mm de margen para cerrar la bolsa se necesitan 150 mm. Si la altura útil es de 145 mm, faltan 5 mm aunque la base sea suficiente.'],
+ ['State packed weight, quantity, printing, destination and route. Validate loaded carrying and delivery conditions before ordering.',
+  'Give the loaded weight, order quantity, print details and route. Test the sample on that route. Record the contents, ambient temperature, probe position and readings at packing and handoff with both times. Keep the load and timing constant when comparing bags.'],
+ ['提供装载重量、数量、印刷、目的地与路线，下单前验证装载提携及配送条件。',
+  '提供装载重量、订购数量、印刷要求和配送路线。用样袋跑一次实际路线，记录装载物、环境温度、探头位置，以及打包和交接时的时间与温度。对比不同袋型时保持装载和时长一致。'],
+ ['Indique peso, cantidad, impresión, destino y ruta. Valide transporte cargado y condiciones de reparto antes del pedido.',
+  'Indique peso con carga, cantidad, impresión y ruta. Pruebe la muestra en ese recorrido. Anote el contenido, la temperatura ambiente, la posición de la sonda y la hora y temperatura al empacar y entregar. Compare las bolsas con la misma carga y duración.']
+]
+function fitText(text,expected) {
+ let replacements=0
+ for(const [before,after] of checks){
+  if(!text.includes(before))continue
+  assert.equal(text.split(before).length,2)
+  text=text.replace(before,after)
+  replacements++
+ }
+ assert.equal(replacements,expected)
+ return text
+}
+const fitUrl='/assets/boxfit-'+sha(JSON.stringify([manifest['dist'+collectionUrl],checks])).slice(0,8)+'.js'
+const fitFile='dist'+fitUrl
+const imports=JSON.stringify({imports:{[originalUrl]:updatedUrl,[collectionUrl]:fitUrl}})
 const map='<script type="importmap">'+imports+'</script>'
 const pages=[]
 let offset=0
@@ -50,10 +79,17 @@ if(fs.existsSync(generated)){
  assert.equal(sha(fs.readFileSync(generated)),finalDigest)
  fs.unlinkSync(generated)
 }
+const fitScript=fitText(fs.readFileSync('dist'+collectionUrl,'utf8'),checks.length)
+if(fs.existsSync(fitFile)){
+ assert.equal(fs.readFileSync(fitFile,'utf8'),fitScript)
+ fs.unlinkSync(fitFile)
+}
 await import('./integrity.mjs')
 
 function tagged(data,n){
- const html=data.toString('utf8')
+ let html=data.toString('utf8')
+ if(n.endsWith('/collections/insulated-takeaway-totes/index.html'))html=fitText(html,2)
+ html=html.replaceAll(collectionUrl,fitUrl)
  assert(!html.includes('ga4-measurement-id') && html.split('</head>').length===2)
  assert(html.includes('<head>') && html.includes(originalUrl))
  let headMap=map
@@ -61,6 +97,7 @@ function tagged(data,n){
   assert.equal(headMap,map)
   const existing=JSON.parse(body)
   existing.imports[originalUrl]=updatedUrl
+  existing.imports[collectionUrl]=fitUrl
   headMap=open+JSON.stringify(existing)+'</script>'
   return ''
  })
@@ -82,6 +119,7 @@ if(release){
  console.log('asset',sha(measured))
  assert.equal(sha(measured),finalDigest)
  fs.writeFileSync(generated,measured,{flag:'wx'})
+ fs.writeFileSync(fitFile,fitScript,{flag:'wx'})
  for(const n of pages){
   const original=fs.readFileSync(n)
   const output=tagged(original,n)
