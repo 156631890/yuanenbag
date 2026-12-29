@@ -23,6 +23,7 @@ const map='<script type="importmap">'+imports+'</script>'
 const pages=[]
 let offset=0
 for(const n of Object.keys(manifest).sort()){
+ if(n==='dist/yandex_b6704d26351a859f.html'){assert.equal(sha(fs.readFileSync(n)),manifest[n]);continue}
  if(n==='dist/erp-reports/index.html'||n==='dist/erp-reports/privacy/index.html')continue
  if(!n.startsWith('dist/')||!/[.](html|css|js)$/.test(n))continue
  assert(!n.includes('..')&&!n.includes('\\'))
