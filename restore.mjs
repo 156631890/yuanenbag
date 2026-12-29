@@ -15,7 +15,8 @@ const release=!process.env.VERCEL_ENV || process.env.VERCEL_ENV==='production'
 // replacement, including lazy-loaded modules. Keep the archived JS intact.
 const originalUrl='/assets/CyD6x-KE.js'
 const digest='c824854930a3d7b144fd42b381f610d1713e37a6043e1ccab82c270d6037a96c'
-const finalDigest='dd70677b6e88ca40ca025e5aeae49dacfa933c69fc9d3a6c357b368b8ce898c4'
+const clarityDigest='dd70677b6e88ca40ca025e5aeae49dacfa933c69fc9d3a6c357b368b8ce898c4'
+const finalDigest='8718e03a629941c17bca5c186ca1e733d15fcf0fa58d67c7b53c7356977f0edb'
 const updatedUrl='/assets/measurement-'+finalDigest.slice(0,8)+'.js'
 const generated='dist'+updatedUrl
 const imports=JSON.stringify({imports:{[originalUrl]:updatedUrl}})
@@ -45,7 +46,7 @@ for(const n of Object.keys(manifest).sort()){
 }
 assert.equal(offset,packed.length)
 if(fs.existsSync(generated)){
- assert.equal(sha(fs.readFileSync(generated)),digest)
+ assert.equal(sha(fs.readFileSync(generated)),finalDigest)
  fs.unlinkSync(generated)
 }
 await import('./integrity.mjs')
@@ -74,7 +75,10 @@ if(release){
                           'n.gtag(`config`,e,{...r,send_page_view:!0,allow_google_signals')
                  .replace('n.gtag(`event`,`page_view`,{...r,send_to:e})','')
  assert.equal(sha(updated),digest)
- const measured=withClarity(updated)
+ const base=withClarity(updated)
+ assert.equal(sha(base),clarityDigest)
+ const measured=withAds(base)
+ console.log('asset',sha(measured))
  assert.equal(sha(measured),finalDigest)
  fs.writeFileSync(generated,measured,{flag:'wx'})
  for(const n of pages){
@@ -144,5 +148,24 @@ if(typeof window!=="undefined"){
  once('Cambiar preferencia de estadísticas`)})})','Cambiar preferencia de estadísticas`)})]})')
  once('className:`analytics-consent`,','className:`analytics-consent`,style:{maxHeight:"85vh",overflowY:"auto"},')
  once('Puede cambiar su elección en Privacidad.`)}),','Puede cambiar su elección en Privacidad.`)}),'+option)
+ return source
+}
+
+function withAds(source){
+ const runtime=fs.readFileSync('server/consent-client.js','utf8')
+ const once=(a,z)=>{assert.equal(source.split(a).length,2,a);source=source.replace(a,()=>z)}
+ const notice=JSON.stringify([
+ 'Optional Meta Pixel and Conversions API. With ad measurement, share page visits, WhatsApp clicks and successful enquiries with Meta, including URL, cookies, IP and browser details. No form contents. Uncheck to withdraw.',
+ '可选 Meta Pixel 和转化 API。选择广告衡量后，向 Meta 分享访问、WhatsApp 点击和成功询盘事件，含网址、Cookie、IP 和浏览器信息，不发送表单内容。取消勾选即可撤回。',
+ 'Meta Pixel y API de conversiones opcionales. Con medición publicitaria se comparten visitas, clics de WhatsApp y consultas enviadas, URL, cookies, IP y navegador con Meta. Sin contenido del formulario. Desmarque para revocar.'
+ ])
+ const label='(0,b.jsxs)("label",{style:{display:"block",fontSize:"13px",marginBottom:"12px"},children:[(0,b.jsx)("input",{id:"ye-meta",type:"checkbox",defaultChecked:yeMetaAllowed(),style:{width:"auto",height:"auto",marginRight:"7px"}}),o(...'+notice+')]}),'
+ const marker='(0,b.jsxs)("label",{style:{display:"block",fontSize:"13px",lineHeight:1.5,marginBottom:"12px"},children:[(0,b.jsx)("input",{type:"checkbox",id:"ye-clarity"'
+ once(marker,label+marker)
+ once('function Er({lang:e,showSettings:t})',runtime+'function Er({lang:e,showSettings:t})')
+ once('yr(),yeReplayLoad()', 'yr(),yeReplayLoad(),yeAdsLoad()')
+ once('_r(e),yeReplayChoice(', '_r(e),yeAdChoice(e),yeReplayChoice(')
+ once('Sr.add(t),wr(', 'Sr.add(t),yeMetaEvent("Lead",t),wr(')
+ once('function wr(e,t){if(!dr','function wr(e,t){if(e==="enquiry_whatsapp_open")yeMetaEvent("Contact");if(!dr')
  return source
 }

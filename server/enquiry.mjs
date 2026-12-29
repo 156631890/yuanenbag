@@ -180,6 +180,7 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
       if (!info.accepted?.some(address => String(address).toLowerCase() === to.toLowerCase()) || info.rejected?.length) throw new Error('recipient_rejected')
       const result={ok:true,reference,mail:'accepted'}
       delivered.set(fingerprint,{result,until:time+600000})
+      await reportLead(env,req,reference).catch(()=>{})
       return reply(200,result)
     } catch {
       // Never log the form, SMTP response, credentials or customer address.
@@ -187,4 +188,23 @@ export function createEnquiryHandler({ env = process.env, createTransport = node
       return reply(502, { error: 'mail_failed', reference })
     } finally { pending.delete(fingerprint); transport?.close() }
   }
+}
+
+async function reportLead(env,req,id){
+  const token=env.META_CAPI_TOKEN
+  const h=req.headers
+  if(!token||env.VERCEL_ENV!=='production'||h.host!=='yuanenbag.com'||h.origin!=='https://yuanenbag.com'||!/(?:^|; *)__Host-ye-meta-v1=yes(?:;|$)/.test(h.cookie||''))return
+  const ip=h['x-vercel-forwarded-for']?.split(',')[0]?.trim()
+  const agent=h['user-agent']
+  if(!ip||!agent)return
+  let source
+  try{const u=new URL(h.referer);if(u.origin!==h.origin)return;source=u.origin+u.pathname}catch{return}
+  const event={event_name:'Lead',event_id:id,event_time:Math.floor(Date.now()/1000),action_source:'website',
+    event_source_url:source,user_data:{client_ip_address:ip,client_user_agent:agent}}
+  try{
+    const r=await fetch('https://graph.facebook.com/v25.0/29771663082434488/events',{
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(2200),
+      headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({data:[event]})})
+    console.info(r.ok&&(await r.json()).events_received===1?'meta_lead_received':'meta_lead_not_confirmed')
+  }catch{console.warn('meta_lead_unavailable')}
 }
