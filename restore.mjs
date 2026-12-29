@@ -36,7 +36,7 @@ for(const n of Object.keys(manifest).sort()){
  if(fs.existsSync(n)){
   const existing=fs.readFileSync(n)
   if(sha(existing)!==manifest[n]){
-   assert(eligible && existing.equals(tagged(data)),n)
+   assert(eligible && existing.equals(tagged(data,n)),n)
    fs.writeFileSync(n,data)
   }
  }
@@ -49,7 +49,7 @@ if(fs.existsSync(generated)){
 }
 await import('./integrity.mjs')
 
-function tagged(data){
+function tagged(data,n){
  const html=data.toString('utf8')
  assert(!html.includes('ga4-measurement-id') && html.split('</head>').length===2)
  assert(html.includes('<head>') && html.includes(originalUrl))
@@ -61,7 +61,8 @@ function tagged(data){
   headMap=open+JSON.stringify(existing)+'</script>'
   return ''
  })
- return Buffer.from(cleaned.replaceAll(originalUrl,updatedUrl).replace('<head>','<head>'+headMap).replace('</head>',tag+'</head>'))
+ const claim=n==='dist/index.html' ? '<meta name="p:domain_verify" content="e41c0c907ac255fecf81fcc7c12a0d3a">' : ''
+ return Buffer.from(cleaned.replaceAll(originalUrl,updatedUrl).replace('<head>','<head>'+headMap).replace('</head>',tag+claim+'</head>'))
 }
 if(release){
  assert(pages.includes('dist/index.html') && pages.includes('dist/contact/index.html'))
@@ -77,7 +78,7 @@ if(release){
  fs.writeFileSync(generated,measured,{flag:'wx'})
  for(const n of pages){
   const original=fs.readFileSync(n)
-  const output=tagged(original)
+  const output=tagged(original,n)
   fs.writeFileSync(n,output)
   assert(fs.readFileSync(n).equals(output),n)
  }
