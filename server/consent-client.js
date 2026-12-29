@@ -3,7 +3,23 @@ function yeMetaAllowed(){
  return !!pr()&&mr()==="ads-granted"&&document.cookie.split("; ").includes(yeMetaCookie+"=yes")
 }
 function yeSafeUrl(){
- return !location.search&&!location.hash&&!/[?#]/.test(document.referrer)
+ // Only known campaign identifiers and catalog slugs may reach the browser pixel.
+ for(const raw of [location.href,document.referrer]){
+  if(!raw)continue
+  let u
+  try{u=new URL(raw)}catch{return false}
+  if(u.hash||u.username||u.password)return false
+  const seen=new Set()
+  for(const [key,value] of u.searchParams){
+   if(seen.has(key))return false
+   seen.add(key)
+   if(key==="bag"&&u.hostname==="yuanenbag.com"&&yePublicBags.has(value))continue
+   if(["utm_source","utm_medium","utm_campaign","utm_id"].includes(key)&&/^[a-zA-Z0-9_-]{1,100}$/.test(value))continue
+   if(["fbclid","gclid","gbraid","wbraid"].includes(key)&&/^[a-zA-Z0-9_-]{1,256}$/.test(value))continue
+   return false
+  }
+ }
+ return true
 }
 function yeAdScript(src){
  const el=document.createElement("script")

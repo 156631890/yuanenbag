@@ -1,3 +1,4 @@
+import {products as adProducts} from './server/mail-catalog.mjs'
 import fs from 'node:fs'
 import crypto from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
@@ -16,7 +17,7 @@ const release=!process.env.VERCEL_ENV || process.env.VERCEL_ENV==='production'
 const originalUrl='/assets/CyD6x-KE.js'
 const digest='c824854930a3d7b144fd42b381f610d1713e37a6043e1ccab82c270d6037a96c'
 const clarityDigest='dd70677b6e88ca40ca025e5aeae49dacfa933c69fc9d3a6c357b368b8ce898c4'
-const finalDigest='8718e03a629941c17bca5c186ca1e733d15fcf0fa58d67c7b53c7356977f0edb'
+const finalDigest='68b2e72aa57f70935d10487e72323aa10d5ad25f9cbf5c2e98d85b701baf50d0'
 const updatedUrl='/assets/measurement-'+finalDigest.slice(0,8)+'.js'
 const generated='dist'+updatedUrl
 const imports=JSON.stringify({imports:{[originalUrl]:updatedUrl}})
@@ -152,7 +153,7 @@ if(typeof window!=="undefined"){
 }
 
 function withAds(source){
- const runtime=fs.readFileSync('server/consent-client.js','utf8')
+ const runtime='const yePublicBags=new Set('+JSON.stringify(Object.keys(adProducts))+');\n'+fs.readFileSync('server/consent-client.js','utf8')
  const once=(a,z)=>{assert.equal(source.split(a).length,2,a);source=source.replace(a,()=>z)}
  const notice=JSON.stringify([
  'Optional Meta Pixel and Conversions API. With ad measurement, share page visits, WhatsApp clicks and successful enquiries with Meta, including URL, cookies, IP and browser details. No form contents. Uncheck to withdraw.',
@@ -166,6 +167,9 @@ function withAds(source){
  once('yr(),yeReplayLoad()', 'yr(),yeReplayLoad(),yeAdsLoad()')
  once('_r(e),yeReplayChoice(', '_r(e),yeAdChoice(e),yeReplayChoice(')
  once('Sr.add(t),wr(', 'Sr.add(t),yeMetaEvent("Lead",t),wr(')
+ // React cancels draft links. Measure only the uncancelled outbound click after React handles it.
+ once('document.addEventListener(`click`,Tr,!0)','document.addEventListener(`click`,Tr,!1)')
+ once('function Tr(e){let t=e.target?.closest?.(`a[href]`)','function Tr(e){if(e.defaultPrevented)return;let t=e.target?.closest?.(`a[href]`)')
  once('function wr(e,t){if(!dr','function wr(e,t){if(e==="enquiry_whatsapp_open")yeMetaEvent("Contact");if(!dr')
  return source
 }
