@@ -17,7 +17,7 @@ const release=!process.env.VERCEL_ENV || process.env.VERCEL_ENV==='production'
 const originalUrl='/assets/CyD6x-KE.js'
 const digest='c824854930a3d7b144fd42b381f610d1713e37a6043e1ccab82c270d6037a96c'
 const clarityDigest='dd70677b6e88ca40ca025e5aeae49dacfa933c69fc9d3a6c357b368b8ce898c4'
-const finalDigest='68b2e72aa57f70935d10487e72323aa10d5ad25f9cbf5c2e98d85b701baf50d0'
+const finalDigest='2b2dc58316a8828029d36aef35fb58c09d0fb3d65c69b9fe099ecc5ac7c56894'
 const updatedUrl='/assets/measurement-'+finalDigest.slice(0,8)+'.js'
 const generated='dist'+updatedUrl
 // A worked packing example, separate from any product size or thermal rating.
@@ -209,5 +209,8 @@ function withAds(source){
  once('document.addEventListener(`click`,Tr,!0)','document.addEventListener(`click`,Tr,!1)')
  once('function Tr(e){let t=e.target?.closest?.(`a[href]`)','function Tr(e){if(e.defaultPrevented)return;let t=e.target?.closest?.(`a[href]`)')
  once('function wr(e,t){if(!dr','function wr(e,t){if(e==="enquiry_whatsapp_open")yeMetaEvent("Contact");if(!dr')
+ once("n.gtag?.(`event`,e,{send_to:dr})","yeGoogle(\"ga\",`event`,e,{send_to:dr})")
+ once("n.gtag?.(`event`,`conversion`,{send_to:cr","yeGoogle(\"form\",`event`,`conversion`,{send_to:cr")
+ once("n.gtag?.(`event`,`conversion`,{send_to:lr","yeGoogle(\"contact\",`event`,`conversion`,{send_to:lr")
  return source
 }

@@ -56,8 +56,24 @@ function yeAdChoice(value){
  yeAdsLoad()
 }
 function yeMetaEvent(event,id){
- if(yePixel&&yeMetaAllowed()&&yeSafeUrl())window.fbq("trackSingle","29771663082434488",event,{},id?{eventID:id}:{})
+ if(!yeMetaAllowed())return
+ if(!yeSafeUrl()){yeMark("meta_url_skip");return}
+ if(!yePixel){yeMark("meta_inactive");return}
+ yeDispatch("meta",()=>window.fbq("trackSingle","29771663082434488",event,{},id?{eventID:id}:{}))
 }
 window.addEventListener("storage",ev=>{
  if((ev.key===or||ev.key===null)&&(yePixel&&!yeMetaAllowed()||yeGtm&&mr()!=="ads-granted"))location.reload()
+})
+
+const yeTraceCounts=Object.create(null)
+function yeMark(key){yeTraceCounts[key]=Math.min(999,(yeTraceCounts[key]||0)+1)}
+function yeDispatch(key,fn){
+ try{fn();yeMark(key+"_called")}catch{yeMark(key+"_error")}
+}
+function yeGoogle(key,...args){
+ if(typeof window.gtag!=="function"){yeMark(key+"_missing");return}
+ yeDispatch(key,()=>window.gtag(...args))
+}
+window.addEventListener("hashchange",()=>{
+ if(!yePixel&&yeMetaAllowed()&&yeSafeUrl())yeDispatch("init",yeAdsLoad)
 })
