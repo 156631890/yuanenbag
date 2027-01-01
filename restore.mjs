@@ -214,3 +214,5 @@ function withAds(source){
  once("n.gtag?.(`event`,`conversion`,{send_to:lr","yeGoogle(\"contact\",`event`,`conversion`,{send_to:lr")
  return source
 }
+
+fs.mkdirSync('dist/lp/custom-insulated-takeaway-bags/',{recursive:true});fs.copyFileSync('lp0001.html','dist/lp/custom-insulated-takeaway-bags/index.html')

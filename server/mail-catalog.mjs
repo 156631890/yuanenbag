@@ -312,6 +312,7 @@ export const references={
 
 // Public page titles from pages.json, excluding contact, privacy and missing pages.
 export const entryPages={
+ "/lp/custom-insulated-takeaway-bags/":"Custom insulated takeaway bags",
  "/about/": "Inside our insulated packaging factory",
  "/applications/bakery-cake-packaging/": "Insulated Cake Bags for Bakeries and Cake Delivery",
  "/applications/coffee-bubble-tea-delivery/": "Insulated Coffee and Bubble Tea Delivery Bags",
